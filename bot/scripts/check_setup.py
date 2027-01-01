@@ -82,7 +82,11 @@ def main() -> None:
         from hbot.data.binance_data import BinanceFuturesPublicData
 
         try:
-            bpub = BinanceFuturesPublicData(testnet=is_testnet, quote_asset=s.binance_quote_asset)
+            bpub = BinanceFuturesPublicData(
+                testnet=is_testnet,
+                quote_asset=s.binance_quote_asset,
+                base_url=s.binance_testnet_url if is_testnet else None,
+            )
             mids = bpub.fetch_all_mids()
             prices = {sym: mids.get(sym) for sym in ("BTC", "ETH", "SOL")}
             label = "Testnet" if is_testnet else "Mainnet"

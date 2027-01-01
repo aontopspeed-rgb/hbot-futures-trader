@@ -15,7 +15,7 @@ from hbot.models import AssetMeta
 logger = logging.getLogger(__name__)
 
 MAINNET_FAPI_URL = "https://fapi.binance.com"
-TESTNET_FAPI_URL = "https://testnet.binancefuture.com"
+TESTNET_FAPI_URL = "https://demo-fapi.binance.com"
 VISION_FALLBACK_URL = "https://data-api.binance.vision"
 
 _FALLBACK_META: Dict[str, AssetMeta] = {
@@ -67,10 +67,11 @@ class BinanceFuturesPublicData:
         quote_asset: str = "USDT",
         cache_dir: Optional[Path] = None,
         timeout: float = 15.0,
+        base_url: Optional[str] = None,
     ):
         self.testnet = testnet
         self.quote_asset = quote_asset.upper()
-        self.base_url = TESTNET_FAPI_URL if testnet else MAINNET_FAPI_URL
+        self.base_url = (base_url or (TESTNET_FAPI_URL if testnet else MAINNET_FAPI_URL)).rstrip("/")
         self.cache_dir = cache_dir
         self.timeout = timeout
         if self.cache_dir is not None:

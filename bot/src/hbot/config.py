@@ -73,6 +73,7 @@ class Settings(BaseSettings):
     binance_api_key: str = ""
     binance_api_secret: str = ""
     binance_quote_asset: Literal["USDT", "USDC"] = "USDT"
+    binance_testnet_url: str = "https://demo-fapi.binance.com"
     binance_maker_fee_rate: float = 0.00018
     binance_taker_fee_rate: float = 0.00045
     binance_usdc_maker_fee_rate: float = 0.0

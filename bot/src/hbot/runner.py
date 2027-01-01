@@ -85,6 +85,7 @@ class TradingBotRunner:
             self.public = BinanceFuturesPublicData(
                 testnet=(settings.exchange_mode == "testnet"),
                 quote_asset=settings.binance_quote_asset,
+                base_url=settings.binance_testnet_url if settings.exchange_mode == "testnet" else None,
             )
         else:
             self.public = HyperliquidPublicData(testnet=(settings.exchange_mode == "testnet"))

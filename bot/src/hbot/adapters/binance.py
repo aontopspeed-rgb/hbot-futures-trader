@@ -65,12 +65,13 @@ class BinanceFuturesAdapter(ExchangeAdapter):
         self.api_key = api_key
         self._api_secret = api_secret
         self.quote_asset = settings.binance_quote_asset.upper()
-        self.base_url = TESTNET_FAPI_URL if testnet else MAINNET_FAPI_URL
         self.public_data = public_data or BinanceFuturesPublicData(
             testnet=testnet,
             quote_asset=self.quote_asset,
             timeout=timeout,
+            base_url=settings.binance_testnet_url if testnet else None,
         )
+        self.base_url = self.public_data.base_url
         self._client = client
         self.timeout = timeout
         self._meta_cache: Dict[str, AssetMeta] = {}
