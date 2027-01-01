@@ -198,6 +198,9 @@ def test_resample_4h_to_1d_incomplete_final_day_does_not_leak():
         "ema20_1d",
         "ema50_1d",
         "trend_spread_1d",
+        "adx14_1d",
+        "ema50_slope5d_1d",
+        "trend_strength_1d",
     ]
 
     day1_ms = int(datetime(2026, 1, 1, 0, 0, tzinfo=timezone.utc).timestamp() * 1000)

@@ -31,6 +31,27 @@ class Settings(BaseSettings):
         default="h1_pullback_cta,h1_donchian_48",
         validation_alias=AliasChoices("active_strategies_raw", "ACTIVE_STRATEGIES", "ACTIVE_STRATEGIES_RAW"),
     )
+    # Cross-sectional Top-K daily trend scanner & M5a gates (defaults disabled for backward compat)
+    top_k_symbols: int = Field(
+        default=0,
+        validation_alias=AliasChoices("top_k_symbols", "TOP_K_SYMBOLS"),
+    )
+    macro_min_adx_1d: float = Field(
+        default=0.0,
+        validation_alias=AliasChoices("macro_min_adx_1d", "MACRO_MIN_ADX_1D"),
+    )
+    macro_min_spread_1d: float = Field(
+        default=0.0,
+        validation_alias=AliasChoices("macro_min_spread_1d", "MACRO_MIN_SPREAD_1D"),
+    )
+    macro_require_1d_slope: bool = Field(
+        default=False,
+        validation_alias=AliasChoices("macro_require_1d_slope", "MACRO_REQUIRE_1D_SLOPE"),
+    )
+    donchian_min_adx_4h: float = Field(
+        default=22.0,
+        validation_alias=AliasChoices("donchian_min_adx_4h", "DONCHIAN_MIN_ADX_4H"),
+    )
 
     # $100 Pilot / 10,000 THB Capital & risk rules
     initial_capital: float = 100.0
@@ -154,4 +175,11 @@ class Settings(BaseSettings):
     def _validate_tp1_ratio(cls, value: float) -> float:
         if not (0.2 <= value <= 0.9):
             raise ValueError("tp1_close_ratio must be between 0.2 and 0.9")
+        return value
+
+    @field_validator("top_k_symbols")
+    @classmethod
+    def _validate_top_k(cls, value: int) -> int:
+        if value < 0:
+            raise ValueError("top_k_symbols must be >= 0")
         return value

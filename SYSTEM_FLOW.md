@@ -1,7 +1,7 @@
 # แผนผังการทำงานและคู่มือปรับจูนระบบ (System Flow & Tuning Guide)
 
-> **อัปเดตล่าสุด:** 2027-01-01  
-> **Baseline ปัจจุบัน:** Round 3 (`1h` Entry + `4h/1d` Macro Context CTA) — รัน 24/7 บน GCP Singapore (`hbot-sg-01`, **Stage 0 — Binance Demo Futures `testnet` @ `https://demo-fapi.binance.com`, `SYMBOLS=ETH,SOL,BNB`, `ADAPTIVE_MODE=STATIC`, `AI_MODE=RULE_ONLY` *(สลับ `AI_HYBRID` ได้)*, `EQUITY_CAP_USD=100.0`**)
+> **อัปเดตล่าสุด:** 2027-01-02  
+> **Baseline ปัจจุบัน:** Round 3 CTA + **`U8_NoADA` (`ETH,SOL,BNB,AVAX,LINK,DOGE,XRP,DOT`) + `Top-2 Daily Trend Scanner` + `M5a` (`Donchian ADX>=22`, `COOLDOWN_MINUTES=1440`)** — รัน 24/7 บน GCP Singapore (`hbot-sg-01`, **Stage 0 — Binance Demo Futures `testnet` @ `https://demo-fapi.binance.com`, `ADAPTIVE_MODE=STATIC`, `AI_MODE=RULE_ONLY` *(สลับ `AI_HYBRID` ได้)*, `EQUITY_CAP_USD=100.0`**)
 
 เอกสารนี้สรุปโฟลว์การทำงานจริงจากโค้ดปัจจุบัน แผนผังไฟล์ที่ใช้งานจริง vs ของเก่า ตารางปรับจูนระบบแบบเร็ว และข้อสังเกตที่ควรรู้ก่อนแก้โค้ดหรือขึ้นเงินจริง *(ถ้าอยากอ่านเฉพาะเงื่อนไขเข้า-ออกไม้แบบจบในหน้าเดียว ดู [BOT_LOGIC.md](BOT_LOGIC.md))*
 
@@ -96,14 +96,14 @@ flowchart TD
 1. **UTC daily rollover & Drawdown**: รีเซ็ต `day_start_equity` / `daily_pnl` เมื่อข้ามวัน UTC และอัปเดต `peak_equity` / `dd_pct`
 2. **`sync_config_and_commands()`**: ดึง `ai_mode`, `adaptive_mode`, `is_paused`, `kill_switch` จาก `bot_config` และเคลียร์คิว `bot_commands` ที่เป็น `PENDING` (`PAUSE`, `RESUME`, `KILL`, `MODE_HYBRID`, `MODE_RULE`)
 3. **Startup heartbeat**: ส่ง heartbeat ทันทีตั้งแต่รอบแรก (`last_regime_refresh_ts == 0.0`) ตามการแก้ `BUG-008`
-4. **`_fetch_datasets()`**: ดึงราคาสด `mids`, `asset_ctxs` (`funding`) และแท่งเทียน `1h` (14 วัน), `4h` (35 วัน) และ `1d` (resample จาก `4h` 120 วัน)
-5. **Refresh Market Regime**: ทุก `regime_refresh_minutes` (`120` นาที) คำนวณ fallback ด้วย `detect_rule_regime_from_row()` → ส่งให้ `GeminiBrain.detect_regime()` → บันทึกลง `regime_snapshots`
-6. **จัดการโพซิชันค้าง**: โหมด `PaperAdapter` เรียก `_manage_paper_position()` เช็ก SL/BE → TP1 (`45%`, เลื่อน SL กันทุน `Entry ± 0.10%`) → TP2 → Time Stop (ปิดไว้เมื่อค่าเป็น `0`) → Chandelier ATR Trailing Stop (`active_trail_mult * atr14`)
+4. **`_fetch_datasets()`**: ดึงราคาสด `mids`, `asset_ctxs` (`funding`) ผ่าน persistent keep-alive `httpx.Client` (cache server time offset `60s`, แก้ `BUG-016a`) และแท่งเทียน `1h` (`14` วัน) + **`4h` รอบเดียว (`200` วัน = `1,200` แท่ง)** เพื่อสร้าง `4h` context และ resample เป็น `1d` พร้อม `adx14_1d`, `ema50_slope5d_1d`, `trend_strength_1d`
+5. **Refresh Market Regime**: ในโหมด `RULE_ONLY` คำนวณ `detect_rule_regime_from_row()` ทุกรอบ (**ไม่เรียก Gemini**, บันทึก `RegimeSnapshot(source="RULE_ONLY")` ลง Supabase ทุก `120` นาที); ในโหมด `AI_HYBRID` ใช้ `GeminiBrain.detect_regime()` ทุก `120` นาที
+6. **จัดการโพซิชันค้าง**: `BinanceFuturesAdapter` / `PaperAdapter` จัดการ SL/BE → TP1 (`45%`, เลื่อน SL กันทุน `Entry ± 0.10%`) → TP2 → Time Stop (ปิดไว้เมื่อค่าเป็น `0`) → Chandelier ATR Trailing Stop (`2.3x ATR`)
 7. **ประเมิน Shadow Trades**: `ShadowTracker.evaluate_due()` เช็กสัญญาณที่ AI เคยปัดทิ้งเมื่อผ่านไปครบ 12 แท่ง แล้วบันทึกลง `shadow_evaluations`
 8. **ส่ง Telemetry**: อัปเดต `bot_heartbeat` และเพิ่มแถว `equity_snapshots`
-9. **New-bar gate**: ถ้า `closed_ms <= last_processed_bar_ms` จะยังไม่สแกนสัญญาณเข้าไม้ใหม่
-10. **Pre-trade Risk Gate (`RiskManager.check_can_open`)**: กัน Kill Switch, Paused, Equity Floor (`$80`), Max Open Positions (`1`), Daily Loss Limit (`-3%`), และ Consecutive Loss Cooldown (แพ้ติด `3` ไม้ พัก `120` นาที)
-11. **สแกนสัญญาณ + Bandit weight**: สแกน `BTC, ETH, SOL` ด้วยกลยุทธ์ที่ตรงกับ Regime (`h1_pullback_cta`, `h1_donchian_48`) หาก `adaptive_mode != "STATIC"` จะคูณ `StrategyBanditAllocator.get_weight()` (`0.0` ข้ามแบบ shadow-only, `1.0` ปกติ, `1.25` เมื่อร้อนแรง) แล้วเลือกสัญญาณที่ `score` สูงสุด
+9. **Synchronized New-Bar Gate (`BUG-016b`)**: `_find_synchronized_closed_indices()` ยืนยันว่าทุกเหรียญใน `U8_NoADA` ปิดแท่ง `1h` ตรง `close_time_ms` เดียวกันก่อน (กันการเทียบข้ามชั่วโมง) หากยังไม่ครบจะรอ poll ถัดไป
+10. **Pre-trade Risk Gate (`RiskManager.check_can_open`)**: กัน Kill Switch, Paused, Equity Floor (`$80`), Max Open Positions (`1`), Daily Loss Limit (`-3%`), และ Consecutive Loss Cooldown (แพ้ติด `3` ไม้ พัก **`1440` นาที = `24 ชม.`**)
+11. **`Top-2` Daily Scanner + สแกนสัญญาณ**: `filter_eligible_symbols_at_rows()` กรอง `ADX14_1d >= 20`, `|spread_1d| >= 1.0%`, `EMA50_slope5d_1d` ตรงทิศ และจัดอันดับ `trend_strength_1d` คัด **`Top-2`** ตัวนำเทรนด์ แล้วสแกนด้วย `h1_pullback_cta` & `h1_donchian_48` (`DONCHIAN_MIN_ADX_4H=22.0`) หาก `adaptive_mode != "STATIC"` คูณน้ำหนัก Bandit แล้วเลือกสัญญาณ `score` สูงสุด
 12. **Adaptive Layer 1–2 (`AdaptiveScaler`)**: ปรับ `risk_mult` (`0.35–1.25`), `sl_mult_adj` (`0.92–1.15`), `trail_mult_adj` (`0.92–1.15`) จาก Drawdown, สถิติแพ้ติด, Recent Win Rate และ `atr_pct_rank_4h`
 13. **Adaptive Layer 3 (`TacticalAiTrader`, เฉพาะ `AI_HYBRID`)**: Gemini ประเมิน `ENTER`/`SKIP` พร้อมค่าที่ clamp ในกรอบปลอดภัย (`risk_multiplier` `0.50–1.25`, `trail_atr_mult` `1.8–3.2`) ถ้า `SKIP` จะบันทึก `ai_decisions`, ส่งเข้า `ShadowTracker`, แจ้ง Telegram แล้วจบกรอบ
 14. **Position Sizing (`RiskManager.compute_position_size`)**: บังคับกรอบ SL ของ `1h` (`0.8%–6.0%`), risk clamp แข็ง (`0.3%–1.5%`), Notional ไม่เกิน `min(raw, $250, equity * leverage * 0.65)`, Margin ไม่เกิน `70%` ของ Equity, ปัดทศนิยมตาม `szDecimals`, แบ่ง TP1 (`45%`) / TP2 (`55%`)

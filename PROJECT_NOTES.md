@@ -1,8 +1,8 @@
 # สมุดจดโปรเจกต์ & คู่มือรันบอทเทรด Futures (Master Project Notes & Runbook)
 
-> **สถานะล่าสุด (2027-01-01):** **รันจริง 24/7 ในขั้น Stage 0 — Binance USDⓈ-M Futures Demo** บน GCP Singapore (`hbot-sg-01`, `35.198.212.16`, Docker `hyperliquid-hbot`)
+> **สถานะล่าสุด (2027-01-02):** **รันจริง 24/7 ในขั้น Stage 0 — Binance USDⓈ-M Futures Demo (อัปเกรดสูตร `U8_NoADA + Top-2 + M5a` ผ่าน Carbon Audit + Parity 100% กับ `EXP-011`)** บน GCP Singapore (`hbot-sg-01`, `35.198.212.16`, Docker `hyperliquid-hbot`)
 > - **กระดาน & โหมดปัจจุบัน:** `EXCHANGE_VENUE=binance` | `EXCHANGE_MODE=testnet` → `https://demo-fapi.binance.com` (`check_setup.py` เขียวครบ **`5/5 [OK]`**, ยอดเงินจำลองตั้งต้น **`\$5,000.00` USDT**, คีย์ชื่อ `hbot-demo`)
-> - **พารามิเตอร์ที่รันอยู่:** `TIMEFRAME=1h` | `SYMBOLS=ETH,SOL,BNB` | `ADAPTIVE_MODE=STATIC` | `AI_MODE=RULE_ONLY` *(สลับ `RULE_ONLY` / `AI_HYBRID` ได้ตลอดผ่าน Telegram `/mode` หรือ Dashboard)* | `ACTIVE_STRATEGIES=h1_pullback_cta,h1_donchian_48` | `EQUITY_CAP_USD=100.0` *(จำลองพอร์ต `$100` แบบ 1:1 บนยอด Demo `$5,000`)* | `MAX_NOTIONAL_USD=250` (`5x` Isolated)
+> - **พารามิเตอร์ที่รันอยู่:** `TIMEFRAME=1h` | `SYMBOLS=ETH,SOL,BNB,AVAX,LINK,DOGE,XRP,DOT` (`U8_NoADA`) | **`TOP_K_SYMBOLS=2`** + **`MACRO_MIN_ADX_1D=20.0`** + **`MACRO_MIN_SPREAD_1D=0.010`** + **`MACRO_REQUIRE_1D_SLOPE=true`** | **`DONCHIAN_MIN_ADX_4H=22.0`** | **`COOLDOWN_MINUTES=1440` (`24 ชม.`)** | `ADAPTIVE_MODE=STATIC` | `AI_MODE=RULE_ONLY` *(สลับ `AI_HYBRID` ได้ตลอดผ่าน Telegram `/mode` หรือ Dashboard)* | `ACTIVE_STRATEGIES=h1_pullback_cta,h1_donchian_48` | `EQUITY_CAP_USD=100.0` *(จำลองพอร์ต `$100` แบบ 1:1 บนยอด Demo `$5,000`)* | `MAX_NOTIONAL_USD=250` (`5x` Isolated)
 > - **Auto-Deploy:** GitHub `main` → Read-Only Deploy Key `hbot-sg-01-readonly` (ID `175173438`) → Cron ทุก 5 นาที (`bot/scripts/auto_update_gcp.sh`)
 > - **Antigravity Cloud Project:** `เทรดหุ้น (Cloud)` (ID: `18117ff7-ccbb-470c-9738-20a418dfa464`)
 > - **เอกสารที่เกี่ยวข้อง:** [AGENTS.md](AGENTS.md) | [BOT_LOGIC.md](BOT_LOGIC.md) | [EXPERIMENTS.md](EXPERIMENTS.md) | [README.md](README.md) | [SYSTEM_FLOW.md](SYSTEM_FLOW.md) | [BUG_LOG.md](BUG_LOG.md) | [bot/.env.example](bot/.env.example)
@@ -92,7 +92,7 @@
 > - **คริปโต 5 ปี (`2022–2026`, `fapi`):** ผลสวยของ `ETH,SOL,BNB` มาจากปี `2026` ปีเดียว (`4Y/5Y` ชน Floor ทุกความเสี่ยง!) แต่ **`U8_NoADA_K2 + M5a` (`Donchian ADX>=22` + `PortCD 24h`)** ทำกำไร **`5/5` ปีบวก** ทั้งที่ `Risk 1.0%` (`+$71.40, DD 13.7%`), `1.5%` (`+$106.12, DD 25.2%`), และ `2.0%` (`+$229.67, DD 29.0%`)
 > - **ตัดทิ้งได้ (ไม่คุ้ม):** `PAXGUSDT` ทองคำ (`5Y Vision -$22.92`), **Per-Symbol Cooldown** (แพ้ `PortCD 24h`), และ **Macro Calendar Blackout (`FOMC/CPI/NFP`)** (`±60m/±120m` เป็น noise/ลดกำไร)
 > - **`TradFi` (`EXP-012`, `2026` `7–12 เดือน`):** `G1_NoSatSun` ชนะชัดเจน, สหสัมพันธ์รายเดือนกับคริปโตต่ำมาก (**`corr = +0.145`**), ตัวเด่นคือ **`XAG (+$15.62)` / `NVDA (+$18.41)` / `CL (+$14.46 G2)`** (`H4_Base3_K1TF_G1` ปี `2026` `+$67.68, DD 6.1%`) — *แต่ยังเป็น Watchlist เพราะประวัติ `< 1 ปี`, `XAG` แบก `79%`, เสี่ยง Earnings Gap และ `binance_data.py` ยังไม่เปิดรับ `TRADIFI_PERPETUAL`*
-> - **ตอนนี้คง `ETH,SOL,BNB` + `Risk 1.0%` บน Stage 0 Demo ต่อไป** เพื่อเก็บ `5–10` ไม้จริง (`EXP-013`) — ก่อนนำ **`Top-2/3 + M5a`** หรือ **`TradFi`** เข้า `bot/src/` ต้องผ่าน **`Gemini Carbon (High)` Audit** เสมอ!
+> - **อัปเกรดขึ้น Stage 0 Demo เรียบร้อยแล้ว (`2027-01-02`):** ผ่าน Carbon Audit + Unit Tests `47/47` + Parity 100% กับ `EXP-011` (`608t`, `+$71.40`, `PF 1.16`, `MaxDD 13.72%`) — เริ่มเก็บ `5–10` ไม้จริงจาก **`U8_NoADA + Top-2 + M5a`** (`Risk 1.0%`) บน Demo เพื่อตรวจ `userTrades` (`EXP-013`) ก่อนขึ้น Stage 1!
 
 ---
 
@@ -104,19 +104,21 @@
 | `EXCHANGE_MODE` | `testnet` | `mainnet` | `mainnet` |
 | `BINANCE_TESTNET_URL` | `https://demo-fapi.binance.com` | *(ไม่ถูกใช้ใน mainnet)* | *(ไม่ถูกใช้ใน mainnet)* |
 | `BINANCE_QUOTE_ASSET` | `USDT` | `USDT` *(หรือ `USDC`)* | `USDT` *(หรือ `USDC`)* |
-| `SYMBOLS` | **`ETH,SOL,BNB`** | **`ETH,SOL,BNB`** *(งด BTC ชั่วคราว)* | **`BTC,ETH,SOL`** *(ปลดล็อก BTC ครบ; พิจารณาคง `BNB` เพิ่มหลังผ่าน Stage 1)* |
+| `SYMBOLS` | **`ETH,SOL,BNB,AVAX,LINK,DOGE,XRP,DOT`** (`U8_NoADA`) | **`ETH,SOL,BNB,AVAX,LINK,DOGE,XRP,DOT`** (`U8_NoADA`) | **`BTC,ETH,SOL`** *(หรือ `U8_NoADA` หลังผ่าน Stage 1)* |
+| `TOP_K_SYMBOLS` / `MACRO_MIN_ADX_1D` / `MACRO_MIN_SPREAD_1D` / `MACRO_REQUIRE_1D_SLOPE` | **`2` / `20.0` / `0.010` / `true`** | **`2` / `20.0` / `0.010` / `true`** | **`2` / `20.0` / `0.010` / `true`** |
+| `DONCHIAN_MIN_ADX_4H` | **`22.0`** (`M5a`) | **`22.0`** (`M5a`) | **`22.0`** (`M5a`) |
 | `ADAPTIVE_MODE` | **`STATIC`** | **`STATIC`** | **`STATIC`** |
-| `AI_MODE` | `RULE_ONLY` *(สลับ `AI_HYBRID` ได้)* | `AI_HYBRID` *(หรือ `RULE_ONLY`)* | `AI_HYBRID` |
+| `AI_MODE` | `RULE_ONLY` *(สลับ `AI_HYBRID` ได้)* | `RULE_ONLY` *(หรือ `AI_HYBRID`)* | `RULE_ONLY` / `AI_HYBRID` |
 | `TIMEFRAME` | `1h` | `1h` | `1h` |
 | `INITIAL_CAPITAL` | `100.0` | `100.0` | **`300.0`** |
-| `RISK_PER_TRADE_PCT` | `0.01` (`$1`/ไม้) | `0.01` *(หรือ **`0.02` แนะนำสายลุย** สูงสุด `0.025` หลังปลดเพดาน `risk.py`)* | `0.01`–`0.02` (**`$3–$6`/ไม้**) |
+| `RISK_PER_TRADE_PCT` | `0.01` (`$1`/ไม้) | `0.01`–`0.015` *(หรือ **`0.02`** หลังปลดเพดาน `risk.py`)* | `0.01`–`0.02` (**`$3–$6`/ไม้**) |
 | `LEVERAGE` | `5` (Isolated) | `5` (Isolated) | `5` (Isolated) |
 | `MAX_NOTIONAL_USD` | `250.0` | `250.0` | **`750.0`** |
 | `DAILY_LOSS_LIMIT_PCT` | `0.03` | `0.03` *(หรือ `0.06` เมื่อใช้ Risk `2%`)* | `0.03`–`0.06` (**`-$9` ถึง `-$18`/วัน**) |
-| `EQUITY_FLOOR_USD` | `80.0` | **`80.0`** *(หรือ **`65.0–70.0`** เมื่อใช้ Risk `2%`)* | **`240.0`** *(หรือ `200.0–210.0` เมื่อใช้ Risk `2%`)* |
+| `EQUITY_FLOOR_USD` | `80.0` | **`80.0`** *(หรือ **`65.0–70.0`** เมื่อใช้ Risk `1.5%–2%`)* | **`240.0`** *(หรือ `200.0–210.0` เมื่อใช้ Risk `2%`)* |
 | `EQUITY_CAP_USD` | **`100.0`** *(จำลองทุน `$100` บน Demo `$5,000`)* | `0.0` *(ใช้ทุนจริง)* | `0.0` *(ใช้ทุนจริง)* |
 | `MAX_OPEN_POSITIONS` | `1` | `1` | `1` |
-| `MAX_CONSEC_LOSSES` / `COOLDOWN_MINUTES` | `3` / `120` | `3` / `120` | `3` / `120` |
+| `MAX_CONSEC_LOSSES` / `COOLDOWN_MINUTES` | **`3` / `1440` (`24 ชม.`)** | **`3` / `1440` (`24 ชม.`)** | **`3` / `1440` (`24 ชม.`)** |
 | `TP1_CLOSE_RATIO` / `BE_FEE_BUFFER_PCT` / `RUNNER_TRAIL_ATR_MULT` | `0.45` / `0.0010` / `2.3` | `0.45` / `0.0010` / `2.3` | `0.45` / `0.0010` / `2.3` |
 
 **เกณฑ์สอบผ่านก่อนขยับขั้น:**
@@ -194,8 +196,10 @@ cd /home/tanapol/hbot-futures-trader/bot && sudo docker compose up -d
 - [x] ขยายคู่เทรด Stage 0 (Demo) เป็น `SYMBOLS=ETH,SOL,BNB` (ตัวเลือก 1, คง `ADX 22` เดิม) บน `hbot-sg-01` และซิงก์ Supabase `bot_config.symbols` แล้ว (`ENV/DB=['ETH','SOL','BNB']`, รอบแรก `Cycle clean` ครบ 3 เหรียญ)
 - [x] สร้าง [weekly_macro_brief.py](bot/scripts/weekly_macro_brief.py) + ผูก Cron ส่งสรุปข่าวตลาดโลก & พอร์ตรายสัปดาห์เข้า Telegram `@aon_hbot_2027_bot` ทุกวันจันทร์ `08:00 น.` เวลาไทย (`0 1 * * 1` UTC) บน `hbot-sg-01` *(ยิงทดสอบสดสำเร็จแล้ว: `Telegram sent: True`, `headlines=12`, `source=GEMINI`, `check_setup.py 5/5 [OK]`)*
 
+- [x] อัปเกรดโค้ดและ Stage 0 Demo เป็น **`U8_NoADA` (`ETH,SOL,BNB,AVAX,LINK,DOGE,XRP,DOT`) + `TOP_K_SYMBOLS=2` + `1d Macro Gate` + `M5a` (`Donchian ADX>=22` + `COOLDOWN_MINUTES=1440`)** พร้อมแก้ `BUG-016` (TLS keep-alive, synchronized closed-bar gate, `RULE_ONLY` zero-Gemini regime) — ผ่าน Carbon Audit, `47/47 pytest`, และ Exact Parity 5Y กับ `EXP-011` (`608t`, `+$71.40`, `PF 1.16`, `MaxDD 13.72%`)
+
 ### ขั้นตอนถัดไปที่รอทำ
-- [ ] เฝ้าสังเกต **Stage 0 (Binance Demo)** 2–4 สัปดาห์ *(เป้าขั้นต่ำ 5–10 ไม้จริงเพื่อเช็กความนิ่งโค้ด)* — ตรวจไม้แรกที่เข้าออกจริง (`GTX` → `STOP_MARKET` → `TP1` → BE `+0.10%` → Chandelier Trail → `userTrades` PnL/Fee)
-- [x] ทดสอบ **Macro Calendar Blackout Filter (`FOMC/CPI/NFP` 2022–2026) + Per-Symbol Cooldown + `Top-K + M5a`** ใน `EXP-011` ([exp011_summary.json](lab/results/exp011_summary.json)): **ตัด Macro Blackout & Per-Symbol Cooldown ทิ้ง** (ไม่คุ้ม/แพ้ `PortCD 24h`), ส่วน `U8_NoADA_K2 + M5a` ผ่าน `5/5` ปีถึง `Risk 2.0%` (`DD 29.0%`) — รอ `Gemini Carbon (High)` Audit หากจะนำเข้า `bot/src/` ก่อน Stage 1
-- [ ] **Stage 1 (`\$100` เงินจริงบน `binance.bh`):** **สลับเป็น `Gemini Carbon (High)` ทำ Audit ลอจิกและความปลอดภัยก่อนเปิดเงินจริง** *(ถ้าใช้สูตรสายลุย `Risk 2.0%` ให้ปลดเพดาน `0.015` ใน [risk.py](bot/src/hbot/risk.py) + ปรับ `EQUITY_FLOOR_USD=65–70` และ `DAILY_LOSS_LIMIT_PCT=0.06` ก่อนและให้ Carbon Audit ด้วย)* → สร้าง API Key จริง (ติ๊กเฉพาะ `Enable Futures`, **ห้ามเปิด Withdraw**, IP Whitelist `35.198.212.16`) แล้วสลับ `.env` เป็นชุด Stage 1 (`EXCHANGE_MODE=mainnet`, `SYMBOLS=ETH,SOL,BNB`, `ADAPTIVE_MODE=STATIC`, `EQUITY_CAP_USD=0.0`)
+- [ ] เฝ้าสังเกต **Stage 0 (Binance Demo — `U8_NoADA + Top-2 + M5a`)** 2–4 สัปดาห์ *(เป้าขั้นต่ำ 5–10 ไม้จริงเพื่อเช็กความนิ่งโค้ด)* — ตรวจไม้แรกที่เข้าออกจริง (`GTX` → `STOP_MARKET` → `TP1` → BE `+0.10%` → Chandelier Trail → `userTrades` PnL/Fee) (`EXP-013`)
+- [x] ทดสอบ **Macro Calendar Blackout Filter (`FOMC/CPI/NFP` 2022–2026) + Per-Symbol Cooldown + `Top-K + M5a`** ใน `EXP-011` ([exp011_summary.json](lab/results/exp011_summary.json)): **ตัด Macro Blackout & Per-Symbol Cooldown ทิ้ง** (ไม่คุ้ม/แพ้ `PortCD 24h`)
+- [ ] **Stage 1 (`\$100` เงินจริงบน `binance.bh`):** **สลับเป็น `Gemini Carbon (High)` ทำ Audit ลอจิกและความปลอดภัยก่อนเปิดเงินจริง** *(เริ่ม `1.0%`–`1.5%`; หากจะใช้ `Risk 2.0%` ให้ปลดเพดาน `0.015` ใน [risk.py](bot/src/hbot/risk.py) + ปรับ `EQUITY_FLOOR_USD=65–70` และ `DAILY_LOSS_LIMIT_PCT=0.06`)* → สร้าง API Key จริง (ติ๊กเฉพาะ `Enable Futures`, **ห้ามเปิด Withdraw**, IP Whitelist `35.198.212.16`) แล้วสลับ `.env` เป็นชุด Stage 1 (`EXCHANGE_MODE=mainnet`, `U8_NoADA + Top-2 + M5a`, `ADAPTIVE_MODE=STATIC`, `EQUITY_CAP_USD=0.0`)
 - [ ] **Stage 2 (`\$300` เต็มงบ 10,000฿):** **สลับเป็น `Gemini Carbon (High)` ทำ Audit อีกรอบก่อนเติมทุน** → ปลดล็อก `SYMBOLS=BTC,ETH,SOL`, `INITIAL_CAPITAL=300.0`, `MAX_NOTIONAL_USD=750.0`, `EQUITY_FLOOR_USD=240.0` เฉพาะเมื่อ Stage 1 ผ่าน `PF >= 1.25` และ `MaxDD < 10%` (30–50 ไม้)

@@ -234,6 +234,9 @@ def resample_4h_to_1d(df_4h: pd.DataFrame) -> pd.DataFrame:
                 "ema20_1d",
                 "ema50_1d",
                 "trend_spread_1d",
+                "adx14_1d",
+                "ema50_slope5d_1d",
+                "trend_strength_1d",
             ]
         )
     tmp = df_4h.copy()
@@ -260,6 +263,10 @@ def resample_4h_to_1d(df_4h: pd.DataFrame) -> pd.DataFrame:
     daily["ema20_1d"] = ema(daily["close"], 20)
     daily["ema50_1d"] = ema(daily["close"], 50)
     daily["trend_spread_1d"] = (daily["ema20_1d"] - daily["ema50_1d"]) / daily["ema50_1d"].replace(0.0, np.nan)
+    daily["adx14_1d"] = adx(daily, 14)
+    ema50_prev5 = daily["ema50_1d"].shift(5).replace(0.0, np.nan)
+    daily["ema50_slope5d_1d"] = (daily["ema50_1d"] - ema50_prev5) / ema50_prev5
+    daily["trend_strength_1d"] = daily["trend_spread_1d"].abs() * daily["adx14_1d"]
     return daily
 
 
@@ -307,7 +314,11 @@ def align_htf_to_1h(df_1h: pd.DataFrame, df_4h: pd.DataFrame, df_1d: pd.DataFram
         "ema20_1d",
         "ema50_1d",
         "trend_spread_1d",
+        "adx14_1d",
+        "ema50_slope5d_1d",
+        "trend_strength_1d",
     ]
+    cols_1d = [c for c in cols_1d if c in df_1d.columns]
     left = df_1h.sort_values("close_time_ms").reset_index(drop=True)
     right_4h = df_4h[cols_4h].sort_values("close_time_ms").reset_index(drop=True)
     right_1d = df_1d[cols_1d].sort_values("close_time_ms").reset_index(drop=True)

@@ -50,6 +50,13 @@ class H1Donchian48Strategy(BaseStrategy):
             return None
 
         pb = getattr(settings, "playbook", None)
+        donch_cfg = float(getattr(settings, "donchian_min_adx_4h", 22.0) or 0.0)
+        adx_min = float(pb.adx_min_4h) if (pb is not None and donch_cfg > 0.0) else donch_cfg
+        if adx_min > 0.0:
+            adx4h_raw = row.get("adx14_4h")
+            if pd.isna(adx4h_raw) or float(adx4h_raw) < adx_min:
+                return None
+
         sl_atr_mult = float(pb.donchian_sl_atr_mult) if pb is not None else 2.2
         tp1_rr = float(pb.donchian_tp1_rr) if pb is not None else 1.80
 

@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import Dict, List, Sequence
+from typing import Any, Dict, List, Sequence
 
 import pandas as pd
 
@@ -75,4 +75,72 @@ def select_strategies_for_regime(regime: Regime, enabled_names: Sequence[str]) -
         strat = ALL_STRATEGIES.get(name)
         if strat and regime in strat.allowed_regimes:
             selected.append(strat)
+    return selected
+
+
+def filter_eligible_symbols_at_rows(
+    rows_by_symbol: Dict[str, pd.Series],
+    regimes_by_symbol: Dict[str, Regime],
+    settings: Any,
+) -> List[str]:
+    """
+    Strictly causal cross-sectional Top-K daily trend scanner & 1d macro anti-chop gate.
+    Preserves insertion-order tie breaking (matching pandas rank(method='first')).
+    """
+    top_k = int(getattr(settings, "top_k_symbols", 0) or 0)
+    min_adx_1d = float(getattr(settings, "macro_min_adx_1d", 0.0) or 0.0)
+    min_spread_1d = float(getattr(settings, "macro_min_spread_1d", 0.0) or 0.0)
+    require_slope = bool(getattr(settings, "macro_require_1d_slope", False))
+
+    if top_k <= 0 and min_adx_1d <= 0.0 and min_spread_1d <= 0.0 and not require_slope:
+        return list(rows_by_symbol.keys())
+
+    passed: List[str] = []
+    for sym, row in rows_by_symbol.items():
+        if min_adx_1d > 0.0:
+            adx_val = row.get("adx14_1d")
+            if pd.isna(adx_val) or float(adx_val) < min_adx_1d:
+                continue
+        if min_spread_1d > 0.0:
+            sp_val = row.get("trend_spread_1d")
+            if pd.isna(sp_val) or abs(float(sp_val)) < min_spread_1d:
+                continue
+        if require_slope:
+            sp_val = row.get("trend_spread_1d")
+            sl_val = row.get("ema50_slope5d_1d")
+            if pd.isna(sp_val) or pd.isna(sl_val):
+                continue
+            sp_f = float(sp_val)
+            sl_f = float(sl_val)
+            if not ((sp_f > 0.0 and sl_f > 0.0) or (sp_f < 0.0 and sl_f < 0.0)):
+                continue
+        passed.append(sym)
+
+    if top_k > 0:
+        ranked: List[tuple[float, int, str]] = []
+        for order_idx, sym in enumerate(passed):
+            strength_val = rows_by_symbol[sym].get("trend_strength_1d")
+            if pd.isna(strength_val):
+                continue
+            ranked.append((float(strength_val), order_idx, sym))
+        ranked.sort(key=lambda item: (-item[0], item[1]))
+        selected = [sym for _, _, sym in ranked[:top_k]]
+    else:
+        selected = passed
+
+    if require_slope:
+        final: List[str] = []
+        for sym in selected:
+            sl_val = rows_by_symbol[sym].get("ema50_slope5d_1d")
+            if pd.isna(sl_val):
+                continue
+            sl_f = float(sl_val)
+            reg = regimes_by_symbol.get(sym, Regime.RANGING)
+            if reg == Regime.TRENDING_UP and sl_f <= 0.0:
+                continue
+            if reg == Regime.TRENDING_DOWN and sl_f >= 0.0:
+                continue
+            final.append(sym)
+        return final
+
     return selected

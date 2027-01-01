@@ -6,7 +6,7 @@ import logging
 import time
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
-from typing import Dict, List, Optional
+from typing import Dict, List, Optional, Tuple
 
 import pandas as pd
 
@@ -44,12 +44,17 @@ from hbot.models import (
     Position,
     PositionSizePlan,
     Regime,
+    RegimeSnapshot,
     Side,
     Signal,
     TradeRecord,
 )
 from hbot.risk import RiskManager, round_price_to_tick
-from hbot.strategies.registry import detect_rule_regime_from_row, select_strategies_for_regime
+from hbot.strategies.registry import (
+    detect_rule_regime_from_row,
+    filter_eligible_symbols_at_rows,
+    select_strategies_for_regime,
+)
 
 logging.basicConfig(
     level=logging.INFO,
@@ -361,8 +366,9 @@ class TradingBotRunner:
         for sym in self.settings.symbols:
             if self.settings.timeframe == "1h":
                 df1h = enrich_1h_entry(self.public.fetch_candles(sym, "1h", lookback_days=14.0))
-                df4h = enrich_4h_context(self.public.fetch_candles(sym, "4h", lookback_days=35.0))
-                df1d = resample_4h_to_1d(self.public.fetch_candles(sym, "4h", lookback_days=120.0))
+                df4h_raw = self.public.fetch_candles(sym, "4h", lookback_days=200.0)
+                df4h = enrich_4h_context(df4h_raw)
+                df1d = resample_4h_to_1d(df4h_raw)
                 datasets[sym] = align_htf_to_1h(df1h, df4h, df1d)
             elif self.settings.timeframe == "15m":
                 df15 = enrich_15m_entry(self.public.fetch_candles(sym, "15m", lookback_days=4.0))
@@ -374,6 +380,36 @@ class TradingBotRunner:
                 df15 = enrich_15m(self.public.fetch_candles(sym, "15m", lookback_days=5.0))
                 datasets[sym] = align_15m_to_5m(df5, df15)
         return datasets
+
+    def _latest_closed_index(self, df: pd.DataFrame, now_ms: int) -> Optional[int]:
+        for idx in range(len(df) - 1, -1, -1):
+            if int(df.iloc[idx]["close_time_ms"]) <= now_ms:
+                return idx
+        return None
+
+    def _find_synchronized_closed_indices(
+        self,
+        datasets: Dict[str, object],
+        now_ms: int,
+        min_idx: int = 60,
+    ) -> Optional[Tuple[int, Dict[str, int]]]:
+        """Ensure every configured symbol shares the exact same latest closed candle before Top-K ranking."""
+        idx_map: Dict[str, int] = {}
+        closed_ms_map: Dict[str, int] = {}
+        for sym in self.settings.symbols:
+            df = datasets.get(sym)
+            if not isinstance(df, pd.DataFrame) or len(df) <= min_idx:
+                return None
+            idx = self._latest_closed_index(df, now_ms)
+            if idx is None or idx < min_idx:
+                return None
+            idx_map[sym] = idx
+            closed_ms_map[sym] = int(df.iloc[idx]["close_time_ms"])
+        unique_ts = set(closed_ms_map.values())
+        if len(unique_ts) != 1:
+            logger.info("Waiting for synchronized bar close across symbols: %s", closed_ms_map)
+            return None
+        return next(iter(unique_ts)), idx_map
 
     def sync_config_and_commands(self) -> None:
         cfg = self.store.fetch_config()
@@ -654,11 +690,36 @@ class TradingBotRunner:
         asset_ctxs = self.public.fetch_asset_contexts()
         datasets = self._fetch_datasets()
 
-        if (time.time() - self.last_regime_refresh_ts) >= self.settings.regime_refresh_minutes * 60:
+        now_ms = int(now.timestamp() * 1000)
+        is_rule_only = self.ai_mode == AIMode.RULE_ONLY.value
+        need_regime_persist = (time.time() - self.last_regime_refresh_ts) >= self.settings.regime_refresh_minutes * 60
+        if is_rule_only:
             for sym, df in datasets.items():
-                if len(df) < 5:
+                if not isinstance(df, pd.DataFrame) or len(df) < 5:
                     continue
-                row = df.iloc[-2]
+                c_idx = self._latest_closed_index(df, now_ms)
+                if c_idx is None:
+                    c_idx = len(df) - 2
+                reg = detect_rule_regime_from_row(df.iloc[c_idx])
+                self.regime_map[sym] = reg
+                if need_regime_persist:
+                    self.store.record_regime(
+                        RegimeSnapshot(
+                            symbol=sym,
+                            regime=reg,
+                            confidence=0.70,
+                            summary_th="ประเมินตามกฎ EMA/ATR อัตโนมัติ (RULE_ONLY)",
+                            source="RULE_ONLY",
+                        )
+                    )
+            if need_regime_persist:
+                self.last_regime_refresh_ts = time.time()
+        elif need_regime_persist:
+            for sym, df in datasets.items():
+                if not isinstance(df, pd.DataFrame) or len(df) < 5:
+                    continue
+                c_idx = self._latest_closed_index(df, now_ms)
+                row = df.iloc[c_idx if c_idx is not None else len(df) - 2]
                 fallback = detect_rule_regime_from_row(row)
                 ctx = asset_ctxs.get(sym, {})
                 metrics = {
@@ -719,11 +780,10 @@ class TradingBotRunner:
         )
         self.store.record_equity(equity, self.daily_pnl, dd_pct, 1 if self.active_position else 0)
 
-        sample_df = datasets.get(self.settings.symbols[0])
-        if sample_df is None or len(sample_df) < 65:
+        sync_closed = self._find_synchronized_closed_indices(datasets, now_ms)
+        if sync_closed is None:
             return
-        closed_idx = len(sample_df) - 2
-        closed_ms = int(sample_df.iloc[closed_idx]["close_time_ms"])
+        closed_ms, closed_idx_map = sync_closed
         if closed_ms <= self.last_processed_bar_ms:
             return
         self.last_processed_bar_ms = closed_ms
@@ -747,15 +807,20 @@ class TradingBotRunner:
             logger.info("Skip scan (%s) | venue=%s | Equity=$%.2f", reason, self.settings.exchange_venue, equity)
             return
 
+        rows_for_gate = {s: datasets[s].iloc[closed_idx_map[s]] for s in self.settings.symbols}
+        eligible_syms = filter_eligible_symbols_at_rows(rows_for_gate, self.regime_map, self.settings)
+        eligible_set = set(eligible_syms)
+
         candidates = []
-        for sym, df in datasets.items():
-            if len(df) < 65:
+        for sym in self.settings.symbols:
+            if sym not in eligible_set:
                 continue
+            df = datasets[sym]
             regime = self.regime_map.get(sym, Regime.RANGING)
             if regime == Regime.HIGH_RISK:
                 continue
             for strat in select_strategies_for_regime(regime, self.settings.active_strategies):
-                sig = strat.generate_signal(df, len(df) - 2, sym, regime, self.settings)
+                sig = strat.generate_signal(df, closed_idx_map[sym], sym, regime, self.settings)
                 if sig is not None:
                     if self.adaptive_mode != "STATIC":
                         w = self.bandit.get_weight(sig.strategy)
@@ -768,10 +833,11 @@ class TradingBotRunner:
 
         if not candidates:
             logger.info(
-                "Cycle clean — no signal | venue=%s tf=%s adaptive=%s | Equity=$%.2f | Regimes=%s",
+                "Cycle clean — no signal | venue=%s tf=%s adaptive=%s TopK=%s | Equity=$%.2f | Regimes=%s",
                 self.settings.exchange_venue,
                 self.settings.timeframe,
                 self.adaptive_mode,
+                eligible_syms,
                 equity,
                 {k: v.value for k, v in self.regime_map.items()},
             )
@@ -795,9 +861,13 @@ class TradingBotRunner:
 
         risk_mult = 1.0
         sl_adj = 1.0
-        trail_mult = base_trail_atr
+        trail_mult = (
+            self.settings.runner_trail_atr_mult
+            if (self.adaptive_mode == "STATIC" and self.settings.runner_trail_atr_mult > 0)
+            else base_trail_atr
+        )
         sym_df = datasets[best.symbol]
-        last_row = sym_df.iloc[-2]
+        last_row = sym_df.iloc[closed_idx_map[best.symbol]]
         atr_val = float(last_row.get("atr14", 0.0) or 0.0)
         if self.adaptive_mode != "STATIC":
             atr_rank = float(last_row.get("atr_pct_rank_4h", last_row.get("atr_pct_rank_1h", 0.5)) or 0.5)

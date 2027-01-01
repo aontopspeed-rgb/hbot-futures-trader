@@ -12,7 +12,7 @@ from hbot.config import Settings
 from hbot.models import AssetMeta, BacktestMetrics, EntryType, Regime, Side, Signal
 from hbot.risk import RiskManager
 from hbot.strategies.base import BaseStrategy
-from hbot.strategies.registry import detect_rule_regime_from_row
+from hbot.strategies.registry import detect_rule_regime_from_row, filter_eligible_symbols_at_rows
 
 
 @dataclass
@@ -241,13 +241,25 @@ class WalkForwardBacktester:
             if consec_losses >= self.settings.max_consec_losses and ts_ms < cooldown_until_ms:
                 continue
 
-            candidates: List[Signal] = []
+            rows_at_ts: Dict[str, pd.Series] = {}
+            regimes_at_ts: Dict[str, Regime] = {}
+            idx_at_ts: Dict[str, int] = {}
             for sym, df in datasets.items():
                 row_idx = idx_lookup.get(sym, {}).get(ts_ms)
                 if row_idx is None:
                     continue
                 row = df.loc[row_idx]
-                regime = detect_rule_regime_from_row(row)
+                rows_at_ts[sym] = row
+                regimes_at_ts[sym] = detect_rule_regime_from_row(row)
+                idx_at_ts[sym] = row_idx
+
+            eligible_set = set(filter_eligible_symbols_at_rows(rows_at_ts, regimes_at_ts, self.settings))
+            candidates: List[Signal] = []
+            for sym, df in datasets.items():
+                if sym not in eligible_set:
+                    continue
+                row_idx = idx_at_ts[sym]
+                regime = regimes_at_ts[sym]
                 if regime == Regime.HIGH_RISK:
                     continue
                 for strat in strategies:

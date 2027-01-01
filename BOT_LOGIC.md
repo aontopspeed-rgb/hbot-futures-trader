@@ -1,7 +1,7 @@
 # สรุปลอจิกการเทรดบอท HBot Futures (One-Page Bot Logic)
 
 > **สถานะที่รันจริงตอนนี้ (Stage 0 — Binance Demo `testnet` @ `https://demo-fapi.binance.com`):**  
-> `SYMBOLS=ETH,SOL,BNB` | `TIMEFRAME=1h` (+ เทรนด์ `4h/1d`) | `ADAPTIVE_MODE=STATIC` | `AI_MODE=RULE_ONLY` *(สลับ `AI_HYBRID` ได้)* | `EQUITY_CAP_USD=100.0` | `RISK=1.0%` | `5x` Isolated  
+> `SYMBOLS=ETH,SOL,BNB,AVAX,LINK,DOGE,XRP,DOT` (`U8_NoADA`) | **`TOP_K_SYMBOLS=2`** + **`1d Macro Gate`** (`ADX_1d >= 20`, `|spread_1d| >= 1.0%`, `EMA50_1d slope` aligned) | **`M5a`** (`Donchian ADX >= 22`, `COOLDOWN_MINUTES=1440` = `24 ชม.`) | `TIMEFRAME=1h` (+ เทรนด์ `4h/1d`) | `ADAPTIVE_MODE=STATIC` | `AI_MODE=RULE_ONLY` *(สลับ `AI_HYBRID` ได้)* | `EQUITY_CAP_USD=100.0` | `RISK=1.0%` | `5x` Isolated  
 > **เอกสารที่เกี่ยวข้อง:** [PROJECT_NOTES.md](PROJECT_NOTES.md) | [EXPERIMENTS.md](EXPERIMENTS.md) | [SYSTEM_FLOW.md](SYSTEM_FLOW.md) | [BUG_LOG.md](BUG_LOG.md) | [AGENTS.md](AGENTS.md)
 
 ---
@@ -20,6 +20,12 @@
 | **`TRENDING_DOWN`** | `spread_1d <= -0.3%` และ `spread_4h <= -0.2%` | เปิดรับเฉพาะฝั่ง **`SHORT`** |
 | **`RANGING`** | นอกเหนือเงื่อนไขด้านบน | **งดเทรดทุกสูตร** (กันตลาดไซด์เวย์) |
 
+- **ตัวคัด `Top-2 Daily Trend Scanner` & `1d Macro Gate` (`EXP-009`–`EXP-011`, [registry.py](bot/src/hbot/strategies/registry.py)):**
+  - รอให้ทุกเหรียญใน `U8_NoADA` (`ETH,SOL,BNB,AVAX,LINK,DOGE,XRP,DOT`) ปิดแท่ง `1h` **ตรงกันทุกตัว** (`_find_synchronized_closed_indices`)
+  - กรองเฉพาะเหรียญที่ผ่าน `ADX14_1d >= 20.0`, `|spread_1d| >= 1.0%`, และ `EMA50_slope5d_1d` ชี้ทางเดียวกับ `spread_1d` / `Regime`
+  - จัดอันดับด้วย `trend_strength_1d = |spread_1d| × ADX14_1d` (tie-break ตามลำดับรายชื่อใน `SYMBOLS`) แล้วคัดเข้าสแกนเฉพาะ **`Top-2`** ตัวนำเทรนด์
+  - ในโหมด `RULE_ONLY` บอทคำนวณ `Regime` จากแท่งปิดแบบ Deterministic ทุกรอบ (**ไม่เรียก Gemini**) ให้ตรงกับ Backtest 100%
+
 ---
 
 ## 2. เงื่อนไขเข้าเทรด 2 กลยุทธ์ (กราฟ `1h`, ระยะ SL `0.8%–6.0%`)
@@ -29,13 +35,13 @@
 | หัวข้อ | สูตร 1: **`h1_pullback_cta`** (ย่อรับตามเทรนด์) | สูตร 2: **`h1_donchian_48`** (ทะลุกรอบ 48 ชม.) |
 |---|---|---|
 | ไฟล์โค้ด | [h1_pullback_cta.py](bot/src/hbot/strategies/h1_pullback_cta.py) | [h1_donchian_48.py](bot/src/hbot/strategies/h1_donchian_48.py) |
-| ตัวกรองหลัก | **`ADX14 (4h) >= 22`** *(ไม่คลายลง `18`)* | **`vol_ratio >= 1.20`** (โวลุ่ม ≥ ค่าเฉลี่ย 24 ชม. +20%) |
+| ตัวกรองหลัก | **`ADX14 (4h) >= 22`** *(ไม่คลายลง `18`)* | **`ADX14 (4h) >= 22`** (`DONCHIAN_MIN_ADX_4H=22.0`) + **`vol_ratio >= 1.20`** (โวลุ่ม ≥ ค่าเฉลี่ย 24 ชม. +20%) |
 | เงื่อนไข `LONG` | `spread_1d > +0.5%`, `spread_4h > +0.3%`, `low <= EMA50 × 1.003`, `close > EMA21`, `close > open` (แท่งเขียว), `RSI14` ช่วง `38–56` | `spread_1d > +0.5%`, `spread_4h > +0.3%`, `close > prev_high_48`, `close > open` (แท่งเขียว) |
 | เงื่อนไข `SHORT` | `spread_1d < -0.5%`, `spread_4h < -0.3%`, `high >= EMA50 × 0.997`, `close < EMA21`, `close < open` (แท่งแดง), `RSI14` ช่วง `44–62` | `spread_1d < -0.5%`, `spread_4h < -0.3%`, `close < prev_low_48`, `close < open` (แท่งแดง) |
 | วิธีเข้าออเดอร์ | **Post-Only Maker Limit (`GTX`)** ที่ `close ∓ 0.08 × ATR14` (TTL `2` แท่ง = `2 ชม.`, ไม่แมตช์ยกเลิกเอง) | **`MARKET` Order** เข้าทันทีตอนแท่ง `1h` ปิด |
 | SL / TP1 / TP2 | `SL = 1.8 × ATR14` \| `TP1 = 1.8R` \| `TP2 = 8.0R` | `SL = 2.2 × ATR14` \| `TP1 = 1.8R` \| `TP2 = 8.0R` |
 
-- **กติกาคัดไม้เมื่อมีหลายสัญญาณพร้อมกัน:** รวมทุกคู่ (`ETH,SOL,BNB`) และทั้ง 2 กลยุทธ์ แล้วเลือก **เพียง 1 ไม้ที่มี `score` สูงสุด**
+- **กติกาคัดไม้เมื่อมีหลายสัญญาณพร้อมกัน:** จากเหรียญ `Top-2` ที่ผ่าน `1d Macro Gate` และทั้ง 2 กลยุทธ์ เลือก **เพียง 1 ไม้ที่มี `score` สูงสุด**
 
 ---
 
@@ -50,7 +56,7 @@
 - **ด่านตัดไฟ 4 ชั้น:**
   1. **`MAX_OPEN_POSITIONS=1`**: ถือสูงสุด 1 ไม้พร้อมกัน
   2. **Daily Loss Limit `-3%`**: ขาดทุนสะสมวันนี้ถึง `-$3` (บนพอร์ต `$100`) → หยุดเปิดไม้ใหม่ทั้งวัน (UTC)
-  3. **Consecutive Loss Cooldown**: แพ้ติดกัน `3 ไม้` → พักเครื่อง `120 นาที` (`2 ชม.`)
+  3. **Consecutive Loss Cooldown (`M5a`)**: แพ้ติดกัน `3 ไม้` → พักเครื่องทั้งพอร์ต **`1440 นาที` (`24 ชม.`)**
   4. **Equity Floor `-20%`**: พอร์ตลดต่ำกว่า `$80` → หยุดบอทอัตโนมัติ
 
 > **หมายเหตุสำคัญก่อนขยับ `Risk` เกิน `1.5%` (สำหรับ Stage 1 `$100`):**  

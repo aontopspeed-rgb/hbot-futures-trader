@@ -226,6 +226,7 @@ def make_research_settings(
     daily_loss_limit_pct: float = 0.03,
     leverage: int = 5,
     quote_asset: str = "USDT",
+    donchian_min_adx_4h: float = 0.0,
 ) -> Settings:
     return Settings(
         _env_file=None,
@@ -245,6 +246,7 @@ def make_research_settings(
         be_fee_buffer_pct=0.0010,
         time_stop_minutes=0,
         runner_trail_atr_mult=2.3,
+        donchian_min_adx_4h=donchian_min_adx_4h,
     )
 
 

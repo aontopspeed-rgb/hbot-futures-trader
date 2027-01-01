@@ -46,6 +46,60 @@ _FALLBACK_META: Dict[str, AssetMeta] = {
         tick_size=0.01,
         min_qty=0.01,
     ),
+    "BNB": AssetMeta(
+        symbol="BNB",
+        sz_decimals=2,
+        max_leverage=20,
+        min_notional=5.0,
+        price_decimals=2,
+        tick_size=0.01,
+        min_qty=0.01,
+    ),
+    "AVAX": AssetMeta(
+        symbol="AVAX",
+        sz_decimals=0,
+        max_leverage=20,
+        min_notional=5.0,
+        price_decimals=3,
+        tick_size=0.001,
+        min_qty=1.0,
+    ),
+    "LINK": AssetMeta(
+        symbol="LINK",
+        sz_decimals=2,
+        max_leverage=20,
+        min_notional=20.0,
+        price_decimals=3,
+        tick_size=0.001,
+        min_qty=0.01,
+    ),
+    "DOGE": AssetMeta(
+        symbol="DOGE",
+        sz_decimals=0,
+        max_leverage=20,
+        min_notional=5.0,
+        price_decimals=5,
+        tick_size=0.00001,
+        min_qty=1.0,
+    ),
+    "XRP": AssetMeta(
+        symbol="XRP",
+        sz_decimals=1,
+        max_leverage=20,
+        min_notional=5.0,
+        price_decimals=4,
+        tick_size=0.0001,
+        min_qty=0.1,
+    ),
+    "DOT": AssetMeta(
+        symbol="DOT",
+        sz_decimals=1,
+        max_leverage=20,
+        min_notional=5.0,
+        price_decimals=3,
+        tick_size=0.001,
+        min_qty=0.1,
+    ),
 }
 
 
@@ -74,6 +128,9 @@ class BinanceFuturesPublicData:
         self.base_url = (base_url or (TESTNET_FAPI_URL if testnet else MAINNET_FAPI_URL)).rstrip("/")
         self.cache_dir = cache_dir
         self.timeout = timeout
+        self._client = httpx.Client(timeout=self.timeout)
+        self._server_offset_ms: int = 0
+        self._server_offset_mono: float = 0.0
         if self.cache_dir is not None:
             self.cache_dir.mkdir(parents=True, exist_ok=True)
 
@@ -90,28 +147,38 @@ class BinanceFuturesPublicData:
         return None
 
     def _get_json(self, url: str, params: Optional[Dict[str, Any]] = None) -> Any:
-        with httpx.Client(timeout=self.timeout) as client:
-            resp = client.get(url, params=params)
-            resp.raise_for_status()
-            return resp.json()
+        resp = self._client.get(url, params=params)
+        resp.raise_for_status()
+        return resp.json()
 
     def _is_geo_blocked(self, exc: httpx.HTTPStatusError) -> bool:
         return not self.testnet and exc.response.status_code == 451
 
     def get_server_time_ms(self) -> int:
+        now_mono = time.monotonic()
+        if self._server_offset_mono > 0.0 and (now_mono - self._server_offset_mono) < 60.0:
+            return int(time.time() * 1000) + self._server_offset_ms
+
+        server_ms: Optional[int] = None
         try:
             data = self._get_json(f"{self.base_url}/fapi/v1/time")
-            return int(data["serverTime"])
+            server_ms = int(data["serverTime"])
         except httpx.HTTPStatusError as exc:
             if self._is_geo_blocked(exc):
                 try:
                     data = self._get_json(f"{VISION_FALLBACK_URL}/api/v3/time")
-                    return int(data["serverTime"])
+                    server_ms = int(data["serverTime"])
                 except Exception:
                     pass
         except Exception:
             pass
-        return int(time.time() * 1000)
+
+        local_ms = int(time.time() * 1000)
+        if server_ms is not None:
+            self._server_offset_ms = server_ms - local_ms
+            self._server_offset_mono = now_mono
+            return server_ms
+        return local_ms + self._server_offset_ms
 
     def fetch_meta(self) -> Dict[str, AssetMeta]:
         try:
