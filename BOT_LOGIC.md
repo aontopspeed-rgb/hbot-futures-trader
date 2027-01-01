@@ -2,7 +2,7 @@
 
 > **สถานะที่รันจริงตอนนี้ (Stage 0 — Binance Demo `testnet` @ `https://demo-fapi.binance.com`):**  
 > `SYMBOLS=ETH,SOL,BNB,AVAX,LINK,DOGE,XRP,DOT` (`U8_NoADA`) | **`TOP_K_SYMBOLS=2`** + **`1d Macro Gate`** (`ADX_1d >= 20`, `|spread_1d| >= 1.0%`, `EMA50_1d slope` aligned) | **`M5a`** (`Donchian ADX >= 22`, `COOLDOWN_MINUTES=1440` = `24 ชม.`) | `TIMEFRAME=1h` (+ เทรนด์ `4h/1d`) | `ADAPTIVE_MODE=STATIC` | `AI_MODE=RULE_ONLY` *(สลับ `AI_HYBRID` ได้)* | `EQUITY_CAP_USD=100.0` | `RISK=1.0%` | `5x` Isolated  
-> **เอกสารที่เกี่ยวข้อง:** [PROJECT_NOTES.md](PROJECT_NOTES.md) | [EXPERIMENTS.md](EXPERIMENTS.md) | [SYSTEM_FLOW.md](SYSTEM_FLOW.md) | [BUG_LOG.md](BUG_LOG.md) | [AGENTS.md](AGENTS.md)
+> **เอกสารที่เกี่ยวข้อง:** [PROJECT_NOTES.md](PROJECT_NOTES.md) | [EXPERIMENTS.md](EXPERIMENTS.md) | [CARBON_AUDIT_LOG.md](CARBON_AUDIT_LOG.md) | [SYSTEM_FLOW.md](SYSTEM_FLOW.md) | [BUG_LOG.md](BUG_LOG.md) | [AGENTS.md](AGENTS.md)
 
 ---
 
@@ -51,7 +51,7 @@
 
 - **สูตรขนาดออเดอร์:**
   `Notional = min((Equity × Risk%) ÷ SL%, MAX_NOTIONAL_USD, Equity × Leverage × 0.65)`
-  - ตรวจ `Margin <= Equity × 70%` และตรวจขั้นต่ำ `minQty` / `minNotional` ของ Binance (`ETH: $20`, `SOL: $5`, `BNB: $5`)
+  - ตรวจ `Margin <= Equity × 70%` และตรวจขั้นต่ำ `minQty` / `minNotional` ของ Binance ครบทั้ง 8 เหรียญ `U8_NoADA` (`ETH/LINK: $20`, `SOL/BNB/AVAX/DOGE/XRP/DOT: $5`)
 - **โหมด AI:** ตอนนี้ตั้ง `RULE_ONLY` (เข้าตามสูตรล้วน) — หากสลับเป็น `AI_HYBRID` จะส่งให้ Gemini Flash ตรวจซ้ำ (`ENTER` / `SKIP`) ก่อนเปิดออเดอร์
 - **ด่านตัดไฟ 4 ชั้น:**
   1. **`MAX_OPEN_POSITIONS=1`**: ถือสูงสุด 1 ไม้พร้อมกัน

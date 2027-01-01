@@ -71,15 +71,15 @@ flowchart TD
     S1 --> S2["2. sync_config_and_commands (อ่าน bot_config และคำสั่ง PENDING)"]
     S2 --> S3["3. Startup Heartbeat ทันทีในรอบแรก (กันสถานะ OFFLINE)"]
     S3 --> S4["4. ดึงราคา mids, Funding และแท่งเทียน 1h / 4h / 1d"]
-    S4 --> S5["5. รีเฟรช Market Regime ทุก 120 นาที (Rule fallback + Gemini)"]
-    S5 --> S6["6. จัดการโพซิชันที่เปิดอยู่ (Paper: SL/BE, TP1 45%, TP2, TimeStop, ATR Trail)"]
+    S4 --> S5["5. อัปเดต Market Regime (RULE_ONLY คำนวณจากกฎทุกรอบ / AI_HYBRID เรียก Gemini ทุก 120 นาที)"]
+    S5 --> S6["6. จัดการโพซิชันที่เปิดอยู่ (Binance/Paper: SL/BE, TP1 45%, TP2, TimeStop, ATR Trail)"]
     S6 --> S7["7. ประเมินไม้ Shadow ที่ครบ 12 แท่ง (shadow_evaluations)"]
     S7 --> S8["8. บันทึก bot_heartbeat และ equity_snapshots ลง Supabase"]
     S8 --> S9{"9. มีแท่ง 1h ปิดใหม่หรือไม่?"}
     S9 -->|"ไม่มี"| END_SKIP["จบกรอบ รอรอบ 60 วิถัดไป"]
     S9 -->|"มีแท่งใหม่"| S10{"10. RiskManager.check_can_open"}
     S10 -->|"ไม่ผ่าน (Pause/Kill/Floor/DailyLoss/Cooldown/มีไม้ค้าง)"| END_SKIP
-    S10 -->|"ผ่าน"| S11["11. สแกน ETH, SOL, BNB (ตาม SYMBOLS) ด้วยกลยุทธ์ที่ตรง Regime + คูณน้ำหนัก Bandit"]
+    S10 -->|"ผ่าน"| S11["11. กรอง 1d Macro Gate แล้วคัด Top-2 จาก U8_NoADA สแกนด้วยกลยุทธ์ที่ตรง Regime"]
     S11 --> S12{"พบสัญญาณหรือไม่?"}
     S12 -->|"ไม่พบ"| END_SKIP
     S12 -->|"เลือกตัว score สูงสุด"| S13["12. AdaptiveScaler (ปรับ risk_mult, sl_mult_adj, trail_mult_adj)"]
@@ -133,8 +133,8 @@ flowchart TD
 | `bot/src/hbot/ai/gemini_client.py` | `GeminiBrain` ตัวเชื่อม Google GenAI, JSON parser, fallback chain และ timeout ไม่บล็อก |
 | `bot/src/hbot/ai/shadow_tracker.py` | `ShadowTracker` จำลอง What-If ไม้ที่ AI สั่ง `SKIP` เพื่อเทียบผลย้อนหลัง |
 | `bot/src/hbot/adapters/base.py` | Interface กลางสำหรับ Exchange Adapter |
-| `bot/src/hbot/adapters/paper.py` | **[ใช้งานจริง Stage 0]** จำลองเทรดบนราคาสด + Fee/Slippage จริง |
-| `bot/src/hbot/adapters/binance.py` | **[พร้อมเชื่อม Testnet/Mainnet]** Adapter สำหรับ Binance USDⓈ-M Futures (`GTX` Post-Only, `/fapi/v1/algoOrder` `STOP_MARKET`, TP1/TP2 `reduceOnly`, BE + Chandelier Trail, `userTrades` reconcile, `-2021` safety guard) |
+| `bot/src/hbot/adapters/paper.py` | **[โหมดจำลอง Paper / Backtest]** จำลองเทรดบนราคาสด + Fee/Slippage จริง |
+| `bot/src/hbot/adapters/binance.py` | **[ใช้งานจริง Stage 0 Demo / พร้อมขึ้น Mainnet]** Adapter สำหรับ Binance USDⓈ-M Futures (`GTX` Post-Only, `/fapi/v1/algoOrder` `STOP_MARKET`, TP1/TP2 `reduceOnly`, BE + Chandelier Trail, `userTrades` reconcile, `-2021` safety guard) |
 | `bot/src/hbot/adapters/hyperliquid.py` | Adapter สำหรับ Hyperliquid Testnet / Mainnet (ยังไม่มี Live Sync loop — ดู `KNOWN-002`) |
 | `bot/src/hbot/adapters/lighter.py` | โครง skeleton สำหรับ Lighter 0% Fee (ดู `KNOWN-001` ใน `BUG_LOG.md`) |
 | `bot/src/hbot/data/binance_data.py` | ดึง `exchangeInfo`, `premiumIndex` (Mark/Funding), และ `klines` สดจาก Binance USDⓈ-M Futures (พร้อม fallback `data-api.binance.vision` เมื่อติด HTTP 451) |
@@ -196,9 +196,9 @@ flowchart TD
 
 | อยากปรับจูนเรื่องนี้ | ไฟล์ / ตัวแปร | ค่าตั้งต้นปัจจุบัน / กรอบปลอดภัย | วิธี Deploy |
 |---|---|---|---|
-| ทุน, Risk/ไม้, Leverage, Notional, Daily Loss, Cooldown, Equity Floor, TP1 Ratio, BE Buffer, Trail ATR | `bot/src/hbot/config.py` (และ `bot/.env` บน VM ถ้า override ไว้) | ทุน `$100`, Risk `1%` (clamp `0.3%–1.5%`), Lev `5x`, Max Notional `$250`, Floor `$80`, Daily Loss `3%`, แพ้ติด `3` ไม้พัก `120` นาที, TP1 `45%`, BE `+0.10%`, Trail `2.3x ATR` | Push `main` → Auto-deploy ใน 5 นาที (ถ้าแก้ `.env` บน VM ต้องรีสตาร์ต container เอง) |
+| ทุน, Risk/ไม้, Leverage, Notional, Daily Loss, Cooldown, Equity Floor, TP1 Ratio, BE Buffer, Trail ATR | `bot/src/hbot/config.py` (และ `bot/.env` บน VM ถ้า override ไว้) | ทุน `$100`, Risk `1%` (clamp `0.3%–1.5%`), Lev `5x`, Max Notional `$250`, Floor `$80`, Daily Loss `3%`, แพ้ติด `3` ไม้พัก `1440` นาที (`24 ชม.`), TP1 `45%`, BE `+0.10%`, Trail `2.3x ATR` | Push `main` → Auto-deploy ใน 5 นาที (ถ้าแก้ `.env` บน VM ต้องรีสตาร์ต container เอง) |
 | เงื่อนไขเข้าไม้ `h1_pullback_cta` | `bot/src/hbot/strategies/h1_pullback_cta.py` + `bot/src/hbot/adaptive/playbook.py` | `adx4h >= 22`, `sp1d > 0.005`, `sp4h > 0.003`, ย่อแตะ `EMA50`, ปิดพ้น `EMA21`, `RSI` (`38–56` Long / `44–62` Short), `SL 1.8x ATR`, `TP1 1.8R`, `MAKER_LIMIT` | รัน `pytest` + `stress_365d` → Push `main` |
-| เงื่อนไขเข้าไม้ `h1_donchian_48` | `bot/src/hbot/strategies/h1_donchian_48.py` + `bot/src/hbot/adaptive/playbook.py` | `vol_ratio >= 1.20`, ปิดทะลุกรอบ 48h, `sp1d > 0.005`, `sp4h > 0.003`, `SL 2.2x ATR`, `TP1 1.8R`, `TAKER_MARKET` | รัน `pytest` + `stress_365d` → Push `main` |
+| เงื่อนไขเข้าไม้ `h1_donchian_48` | `bot/src/hbot/strategies/h1_donchian_48.py` + `bot/src/hbot/adaptive/playbook.py` | `DONCHIAN_MIN_ADX_4H=22.0` (`M5a`), `vol_ratio >= 1.20`, ปิดทะลุกรอบ 48h, `sp1d > 0.005`, `sp4h > 0.003`, `SL 2.2x ATR`, `TP1 1.8R`, `TAKER_MARKET` | รัน `pytest` + `stress_365d` → Push `main` |
 | เกณฑ์ตัดสิน Market Regime | `bot/src/hbot/strategies/registry.py` (`detect_rule_regime_from_row`) | `TRENDING` เมื่อ `|sp1d| >= 0.003` และ `|sp4h| >= 0.002`; `HIGH_RISK` เมื่อ `atr_pct_rank_4h >= 0.98` และ `atr_pct_4h >= 3.5%` | รัน `pytest` → Push `main` |
 | กฎ `AdaptiveScaler` และเพดานแข็ง `DynamicPlaybook` | `bot/src/hbot/adaptive/playbook.py` | DD `>= 4%` หรือแพ้ติด `2` → `0.70x`; DD `>= 8%` หรือแพ้ติด `3` → `0.50x`; `LOW_VOL < 0.30` กระชับ `0.92x`; `HIGH_VOL > 0.85` เผื่อ `1.15x` และลดไซส์ `0.75x`; `base_risk_pct` เพดานแข็ง `0.5%–1.5%` | รัน `pytest` + `compare_adaptive` → Push `main` |
 | กฎสลับน้ำหนัก `StrategyBanditAllocator` | `bot/src/hbot/adaptive/bandit.py` | `window=12`, `min_samples=6`, ลดเป็น shadow-only ที่ `PF < 0.75`, โปรโมตกลับที่ `shadow PF >= 1.05` (ครบ `>= 4` ไม้), บูสต์ `1.25x` ที่ `PF >= 1.35` | รัน `pytest` → Push `main` |

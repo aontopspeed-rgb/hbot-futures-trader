@@ -47,7 +47,7 @@
 
 ## 3. บันทึกผลการทดสอบกลยุทธ์แบบตรงไปตรงมา (Empirical Strategy Audit Log)
 
-> **สมุดแล็บฉบับเต็ม & รอบใหม่ทั้งหมด:** แยกเก็บแบบเป็นระบบ (`EXP-001`–`EXP-007+`, พร้อม Backlog และแม่แบบ) ไว้ที่ **[EXPERIMENTS.md](EXPERIMENTS.md)**
+> **สมุดแล็บฉบับเต็ม & รอบใหม่ทั้งหมด:** แยกเก็บแบบเป็นระบบ (`EXP-001`–`EXP-012+`, พร้อม Backlog และแม่แบบ) ไว้ที่ **[EXPERIMENTS.md](EXPERIMENTS.md)**
 
 | รอบ | กลยุทธ์ / Timeframe | ช่วงข้อมูล | ผลจริง (Hyperliquid vs Lighter 0% vs Binance USDⓈ-M) | สรุปบทเรียน |
 |---|---|---|---|---|

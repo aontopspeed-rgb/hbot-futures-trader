@@ -32,7 +32,7 @@
 
 ## 2. ผลจำลองจริง 365 วันบน Binance USDⓈ-M Futures (2026-01-01 → 2027-01-01)
 
-> **สมุดแล็บฉบับเต็มทุกรอบ (`EXP-001`–`EXP-007` + Backlog):** ดู **[EXPERIMENTS.md](EXPERIMENTS.md)**
+> **สมุดแล็บฉบับเต็มทุกรอบ (`EXP-001`–`EXP-012` + Backlog):** ดู **[EXPERIMENTS.md](EXPERIMENTS.md)**
 
 จำลองด้วย `round3_combined` (`h1_pullback_cta` + `h1_donchian_48`), สเปกเหรียญจริงจาก `fapi.binance.com` (`BTC: stepSize 0.001 / minNotional \$50`, `ETH: 0.001 / \$20`, `SOL: 0.01 / \$5`), และค่า Fee `USDT-M` (หักส่วนลด BNB `10%`: **`0.018%` Maker / `0.045%` Taker**):
 
@@ -56,11 +56,11 @@
 | ตัวเลือก | ชุดเหรียญ / เงื่อนไข | จำนวนไม้ (เฉลี่ย/สัปดาห์) | กำไรสุทธิ (1 ปี) | Profit Factor | MaxDD | Untouched OOS | ข้อสังเกต |
 |---|---|---:|---:|---:|---:|---:|---|
 | Baseline *(ค่าเดิม)* | `ETH,SOL` (`ADX 22`) | `115` (`2.2/สัปดาห์`) | `+$37.22` | `1.46` | `10.17%` | `+$5.22` (`PF 1.21`) | ค่าตั้งต้นเดิมก่อนเพิ่ม BNB |
-| **ตัวเลือก 1 *(ใช้งานจริงแล้ว)*** | **`ETH,SOL,BNB`** (`ADX 22`) | `130` (`2.5/สัปดาห์`) | `+$54.02` | `1.57` | **`8.86%`** | `+$11.11` (`PF 1.41`) | **ปลอดภัยสุด** ลด MaxDD ลงได้จริง *(เปิดรันใน Stage 0 Demo แล้ว)* |
+| **ตัวเลือก 1 *(ค่าเดิมก่อนอัปเกรด `U8_NoADA`)*** | **`ETH,SOL,BNB`** (`ADX 22`) | `130` (`2.5/สัปดาห์`) | `+$54.02` | `1.57` | **`8.86%`** | `+$11.11` (`PF 1.41`) | **ผล 1 ปี 2026 ดี** *(แต่ผล 4Y–5Y ชน Floor ตาม `EXP-008`)* |
 | **ตัวเลือก 2** | `ETH,SOL,BNB,AVAX` (`ADX 22`) | `139` (`2.6/สัปดาห์`) | `+$64.87` | `1.62` | `9.36%` | `+$16.15` (`PF 1.53`) | ระวัง **selection bias** จากการคัดเหรียญ |
 | **ตัวเลือก 3** | `ETH,SOL,BNB,AVAX` + `ADX 18` | `154` (`2.9/สัปดาห์`) | `+$82.41` | `1.68` | `12.55%` | `+$25.18` (`PF 1.83`) | DD สูงขึ้น (`ADX 16` พุ่ง `17.65% DD` ไม่แนะนำ) |
 
-> **ข้อควรระวัง:** หลีกเลี่ยง `XRP` (`OOS -$6.24` ในชุดรวม / `-$7.17` เดี่ยว) และ `DOGE` (`DD 16.27%`) — ปัจจุบันเปิดใช้ **ตัวเลือก 1 (`ETH,SOL,BNB`, `ADX 22`)** บน Stage 0 Demo (`hbot-sg-01` + Supabase) เรียบร้อยแล้ว
+> **หมายเหตุประวัติการอัปเกรด:** เดิมเคยเปิดใช้ **ตัวเลือก 1 (`ETH,SOL,BNB`, `ADX 22`)** เป็น Stage 0 Baseline รอบแรก ต่อมาหลังผลวิจัย 5 ปี `fapi` (`EXP-008`–`EXP-011`) จึงอัปเกรด Stage 0 Demo ขึ้นเป็นสูตรปัจจุบัน **`U8_NoADA + Top-2 + 1d Macro Gate + M5a`** (`ETH,SOL,BNB,AVAX,LINK,DOGE,XRP,DOT`, `DONCHIAN_MIN_ADX_4H=22.0`, `COOLDOWN_MINUTES=1440`) ซึ่งคุมความเสี่ยงและผ่าน `5/5` ปีบวกได้ดีกว่าการถือรายตัวเดิม *(ในชุด `U8_NoADA` ตัว `XRP`/`DOGE` ถูกคัดผ่าน `Top-2 + 1d Macro Gate` ไม่ได้เปิดเทรดทุกจังหวะ)*
 
 ### ผลจำลอง 365 วัน + Monte Carlo 2,000 รอบ: เปรียบเทียบ Risk ต่อไม้ (`1.0%`–`10.0%`, `ETH,SOL,BNB`, เริ่ม `$100`)
 
@@ -186,7 +186,7 @@ cd /home/tanapol/hbot-futures-trader/bot && sudo docker compose up -d
 - [x] จัดทำแผนผังระบบ [SYSTEM_FLOW.md](SYSTEM_FLOW.md) และตรวจแก้ลอจิกรอบที่ 1 (`BUG-009`..`BUG-014`) + รอบที่ 2 (`BUG-015` circular import)
 - [x] พัฒนา `BinanceFuturesPublicData` ([binance_data.py](bot/src/hbot/data/binance_data.py)) + `BinanceFuturesAdapter` ([binance.py](bot/src/hbot/adapters/binance.py)) + Live Sync Loop ใน [runner.py](bot/src/hbot/runner.py) (`GTX`, `/fapi/v1/algoOrder` `STOP_MARKET`, `reduceOnly` TP1/TP2, `-2021` safety guard, `userTrades` reconcile, tick/minNotional guards)
 - [x] อัปเดต Testnet endpoint ให้ตรงกับ Unified Demo Trading ใหม่ (`https://demo-fapi.binance.com`)
-- [x] รัน Unit Tests ผ่านครบ **`42/42 passed`** (รวม [test_binance_adapter.py](bot/tests/test_binance_adapter.py) และ [test_weekly_macro_brief.py](bot/tests/test_weekly_macro_brief.py))
+- [x] รัน Unit Tests ผ่านครบ **`42/42 passed`** *(รอบแรก; ปัจจุบันขยายเป็น **`52/52 passed`** ตามข้อล่าสุดด้านล่าง)* (รวม [test_binance_adapter.py](bot/tests/test_binance_adapter.py) และ [test_weekly_macro_brief.py](bot/tests/test_weekly_macro_brief.py))
 - [x] สร้างคีย์ Binance Demo (`hbot-demo`), ผูกเข้า `bot/.env` บน `hbot-sg-01` อย่างปลอดภัย (ลบไฟล์ชั่วคราวแล้ว), ซิงก์ Supabase `bot_config` (`testnet`, `STATIC`), สตาร์ตบอท **Stage 0 Live Demo 24/7** สำเร็จ (`check_setup.py` **`5/5 [OK]`**, ยอด **`\$5,000.00` USDT**)
 - [x] รัน Live Binance Demo Smoke Test ([smoke_test_binance_demo.py](bot/scripts/smoke_test_binance_demo.py)) ผ่านครบทุกขั้นตอน (`GTX`, `MARKET` + `/fapi/v1/algoOrder` `STOP_MARKET` + `reduceOnly` TP1/TP2, `move_stop_loss` และ `userTrades` PnL/Fee reconcile)
 - [x] เพิ่ม `EQUITY_CAP_USD=100.0` (Virtual Sub-Account) ให้บอทเทรด/คำนวณ `1%` Risk, `-3%` Daily Loss, `-20%` Floor และกราฟ Dashboard ตรงกับพอร์ต `$100` แบบ 1:1 บน Binance Demo `$5,000` (เพราะ `demo.binance.com` ไม่มีปุ่ม `Transfer`)
