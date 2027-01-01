@@ -9,10 +9,15 @@ WORKDIR /app
 RUN adduser --disabled-password --gecos "" botuser
 
 COPY pyproject.toml ./
+RUN mkdir -p src/hbot && touch src/hbot/__init__.py \
+    && pip install --upgrade pip setuptools wheel \
+    && pip install . \
+    && rm -rf src/hbot
+
 COPY src ./src
 COPY scripts ./scripts
 
-RUN pip install --upgrade pip && pip install . \
+RUN pip install --no-deps --no-build-isolation . \
     && mkdir -p /app/data/cache /app/reports \
     && chown -R botuser:botuser /app
 
