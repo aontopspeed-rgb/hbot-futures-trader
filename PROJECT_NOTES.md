@@ -173,7 +173,7 @@ cd /home/tanapol/hbot-futures-trader/bot && sudo docker compose up -d
 - [x] รัน Supabase SQL Migration [20270101000200_add_binance_venue.sql](supabase/migrations/20270101000200_add_binance_venue.sql), ซิงก์ `bot_config` / `bot_heartbeat` (`exchange_venue='binance'`, `symbols=['ETH','SOL']`), และล้าง snapshot `$5,000` เก่าออกแล้ว
 - [x] สร้างไฟล์กฎอัตโนมัติ [AGENTS.md](AGENTS.md) (Auto-Load ทุกแชตใหม่) + บันทึกสูตรเลือกโมเดล **Neon vs Carbon** และระบบแจ้งเตือนทำ Audit ก่อนลงเงินจริง
 - [x] ขยายคู่เทรด Stage 0 (Demo) เป็น `SYMBOLS=ETH,SOL,BNB` (ตัวเลือก 1, คง `ADX 22` เดิม) บน `hbot-sg-01` และซิงก์ Supabase `bot_config.symbols` แล้ว (`ENV/DB=['ETH','SOL','BNB']`, รอบแรก `Cycle clean` ครบ 3 เหรียญ)
-- [x] สร้าง [weekly_macro_brief.py](bot/scripts/weekly_macro_brief.py) + ผูก Cron ส่งสรุปข่าวตลาดโลก & พอร์ตรายสัปดาห์เข้า Telegram `@aon_hbot_2027_bot` ทุกวันจันทร์ `08:00 น.` เวลาไทย (`0 1 * * 1` UTC) บน `hbot-sg-01` *(รอตรวจผลยิงทดสอบสดหลัง deploy)*
+- [x] สร้าง [weekly_macro_brief.py](bot/scripts/weekly_macro_brief.py) + ผูก Cron ส่งสรุปข่าวตลาดโลก & พอร์ตรายสัปดาห์เข้า Telegram `@aon_hbot_2027_bot` ทุกวันจันทร์ `08:00 น.` เวลาไทย (`0 1 * * 1` UTC) บน `hbot-sg-01` *(ยิงทดสอบสดสำเร็จแล้ว: `Telegram sent: True`, `headlines=12`, `source=GEMINI`, `check_setup.py 5/5 [OK]`)*
 
 ### ขั้นตอนถัดไปที่รอทำ
 - [ ] เฝ้าสังเกต **Stage 0 (Binance Demo)** 2–4 สัปดาห์ *(เป้าขั้นต่ำ 5–10 ไม้จริงเพื่อเช็กความนิ่งโค้ด)* — ตรวจไม้แรกที่เข้าออกจริง (`GTX` → `STOP_MARKET` → `TP1` → BE `+0.10%` → Chandelier Trail → `userTrades` PnL/Fee)
