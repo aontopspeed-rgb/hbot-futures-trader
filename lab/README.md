@@ -1,0 +1,27 @@
+# HBot Quant Research Lab (`lab/`)
+
+โฟลเดอร์เครื่องมือทดสอบย้อนหลัง (`1–5 ปี`) แบบถาวร ใช้เครื่องยนต์เทรดตัวเดียวกับบอทจริง (`bot/src/hbot/backtest/engine.py`) และ **แยกอยู่นอก `bot/src/` / `bot/scripts/`** เพื่อให้ Push ขึ้น GitHub ใช้ร่วมกันได้ทั้ง Mac Local และ Cloud (`เทรดหุ้น (Cloud)`) **โดยไม่กระตุ้น Auto-Deploy รีสตาร์ตบอทบน `hbot-sg-01`**
+
+## โครงสร้างไฟล์
+- `data_loader.py` — ดึงและแคชแท่งเทียน 5 ปีจาก Binance Futures จริง (`fapi.binance.com`) หรือ `data-api.binance.vision` (fallback อัตโนมัติเมื่อเจอ `HTTP 451`), เติมอินดิเคเตอร์ด้วย `hbot.indicators` + ฟีเจอร์ `1d` แบบไม่มองอนาคต (`adx14_1d`, `ema50_slope5d_1d`, `trend_strength_1d`)
+- `multi_year_cli.py` — CLI กลางสำหรับเทส `1→5 ปี` + รายปี `2022–2026` + `70/30 IS/OOS` + `Top-K` และตัวกรอง `1d`
+- `exp009_universe_scanner.py` — สคริปต์วิจัย `EXP-009` เทียบ 3 เหรียญ vs 6/12 เหรียญ (เปิดเทรดตั้งแต่ก่อนปี 2021) + Dynamic Top-K Scanner + Daily Anti-Chop Filter
+
+## วิธีใช้งาน (Mac Local หรือ Cloud)
+
+```bash
+# เทสสูตรปัจจุบันบนกราฟ Binance Futures จริง 1→5 ปี + รายปี 2022-2026
+bot/.venv/bin/python -m lab.multi_year_cli \
+  --symbols ETH,SOL,BNB --years 1,2,3,4,5 --calendar-years 2022,2023,2024,2025,2026 --source fapi
+
+# เทสตะกร้ากว้าง 12 เหรียญ + คัด Top-3 ตัวนำเทรนด์ + ตัวกรอง 1d
+bot/.venv/bin/python -m lab.multi_year_cli \
+  --symbols ETH,SOL,NEAR,XRP,BNB,DOGE,ADA,LINK,UNI,AVAX,LTC,TRX \
+  --top-k 3 --min-adx-1d 18 --min-spread-1d 0.008 --require-1d-slope \
+  --years 5 --calendar-years 2022,2023,2024,2025,2026 --out lab/output/custom_run.json
+
+# รัน EXP-009 ครบทั้ง 8 รูปแบบ
+bot/.venv/bin/python -m lab.exp009_universe_scanner
+```
+
+> **หมายเหตุ:** ไฟล์แคชเก็บไว้ใน `bot/data/cache/` และผลลัพธ์ JSON ดิบเก็บใน `lab/output/` (ทั้งคู่ถูก `.gitignore` ไม่นำขึ้น Git) — หลังจบการทดลองแต่ละรอบให้สรุปผลลง [EXPERIMENTS.md](../EXPERIMENTS.md) เสมอ

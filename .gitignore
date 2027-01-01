@@ -21,6 +21,7 @@
 
 # Local runtime caches & databases
 bot/data/cache/
+lab/output/
 *.db
 *.sqlite3
 *.log
