@@ -8,6 +8,7 @@ export interface BotConfig {
   initial_capital: number;
   daily_loss_limit_pct: number;
   equity_floor_usd: number;
+  symbols?: string[];
 }
 
 export interface Heartbeat {

@@ -162,7 +162,7 @@ export default function App() {
               title={demoMode ? "Equity Curve — Round 3 365d CTA h1_pullback_cta (Real Data)" : "Live Equity Curve ($)"}
             />
           </div>
-          <OpenPositionCard position={position} />
+          <OpenPositionCard position={position} symbols={config.symbols} />
         </div>
 
         <AdaptiveBrainPanel />
