@@ -230,12 +230,12 @@ flowchart TD
 
 ## 6. สถานะการตรวจลอจิกและจุดที่ต้องทำก่อนขึ้นเงินจริง (Audit Status)
 
-- **แก้ไขครบแล้วในรอบที่ 1–2 (`BUG-009` ถึง `BUG-015` — ดูรายละเอียดใน `BUG_LOG.md`):**
+- **แก้ไขครบแล้วในรอบที่ 1–3 (`BUG-009` ถึง `BUG-017` — ดูรายละเอียดใน `BUG_LOG.md`):**
   1. `runner.py` รองรับคิว `PendingMakerOrder` สำหรับ `MAKER_LIMIT` ในโหมด Paper (รอราคาแตะ/ยกเลิกเมื่อครบ `ttl_bars`), กู้คืน Equity / Open Position / `daily_pnl` / `consec_losses` / `peak_equity` / `Bandit` จาก Supabase ตอนรีสตาร์ต, และเลื่อน Paper Chandelier Trail เฉพาะตอนปิดแท่ง `1h` พร้อม sync ลงฐานข้อมูล
   2. `AdaptiveScaler` และ `TacticalAiTrader` ปรับ SL ในกรอบ `[min_sl, max_sl]` พร้อมขยับ `tp1_price` รักษา R:R, ส่งค่า default ตรงตามกลยุทธ์ (`pullback` vs `donchian`), และนำ `sl_atr_mult` / `tp1_rr` ที่ AI เสนอไปใช้จริงเมื่ออยู่ในกรอบปลอดภัย
   3. `StrategyBanditAllocator` ส่งสัญญาณที่โดนพักเข้า `ShadowTracker` (`source="BANDIT_DEMOTED"`) เพื่อให้ฟื้นกลับมาเทรดเองได้โดยไม่ปนตาราง `shadow_evaluations` และฝั่ง Backtest เปลี่ยนเป็นคิวรอเวลาจริง (ไม่มี look-ahead)
   4. `ShadowTracker` ใช้ horizon ตาม TF (`24` แท่งบน `1h`), คิด fee/slippage/ATR trail จริง, และข้ามออเดอร์ `UNFILLED`; `TelegramNotifier` escape HTML + fallback plain-text เมื่อเจอ `HTTP 400`; `resample_4h_to_1d()` clamp เวลาปิดสิ้นวัน UTC; และ Dashboard ดึง `equity_snapshots` 100 จุดล่าสุด, `trades` 200 ไม้, ตัดวัน UTC และปรับเกณฑ์ `ONLINE` เป็น `240s` ตรงกับ Watchdog
-  5. **`BinanceFuturesAdapter` + Live Sync (`BUG-015` + Stage 0–2)**: แก้ circular import ใน `meta_coach.py` และสร้าง `binance_data.py` + `adapters/binance.py` + live sync loop ใน `runner.py` (รอ `GTX` Post-Only fill ก่อนวาง `/fapi/v1/algoOrder` `STOP_MARKET` และ TP1/TP2 `reduceOnly`, ยกเลิกเมื่อครบ `ttl_bars` / `PAUSE` / `KILL`, TP1 → BE `+0.10%` → Chandelier Trail เฉพาะแท่งปิด, กัน `-2021` พอร์ตเปลือย, และ reconcile `userTrades` PnL/Fee ตอนปิดไม้)
+  5. **`BinanceFuturesAdapter` + Live Sync (`BUG-015`–`BUG-017` + Stage 0–2)**: แก้ circular import ใน `meta_coach.py`, เพิ่ม persistent keep-alive `httpx.Client` + `TransportError` 1-retry ทั้ง public data และ order adapter, `_find_synchronized_closed_indices()` + `_latest_closed_index()` ปิดช่อง race condition ต้นชั่วโมง, `GTX PARTIALLY_FILLED` ยกเลิกเศษและวาง `STOP_MARKET` ทันที, Startup กวาด `hbot_ent_*` ที่ค้าง + วาง SL ให้ `recovered_live`, และ `reconcile_position_fills` เก็บ `order_created_ms` + chunk `<= 6d` + dedup + retry 1 รอบ + fallback PnL + ติดป้าย `"TP1"` (ผ่าน `Gemini Carbon (High)` Post-Deploy Audit, `52/52 pytest`, บังคับ `AI_MODE=RULE_ONLY`)
 - **ข้อจำกัดที่ยังเปิดอยู่:**
   1. **`KNOWN-002` — `HyperliquidAdapter` Live Sync**: ฝั่ง **Binance พร้อมเชื่อม Testnet/Mainnet แล้ว** แต่ `HyperliquidAdapter` ยังไม่มี Live Sync loop แบบเดียวกัน
   2. **`KNOWN-001` — `LighterAdapter`**: ยังเป็นโครง skeleton รอเชื่อมและทดสอบบน Lighter Testnet

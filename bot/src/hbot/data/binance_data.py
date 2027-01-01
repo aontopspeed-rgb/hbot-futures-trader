@@ -147,7 +147,15 @@ class BinanceFuturesPublicData:
         return None
 
     def _get_json(self, url: str, params: Optional[Dict[str, Any]] = None) -> Any:
-        resp = self._client.get(url, params=params)
+        try:
+            resp = self._client.get(url, params=params)
+        except httpx.TransportError:
+            try:
+                self._client.close()
+            except Exception:
+                pass
+            self._client = httpx.Client(timeout=self.timeout)
+            resp = self._client.get(url, params=params)
         resp.raise_for_status()
         return resp.json()
 

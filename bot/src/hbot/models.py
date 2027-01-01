@@ -107,6 +107,7 @@ class Position:
     exit_qty_sum: float = 0.0
     current_price: float = 0.0
     db_id: Optional[int] = None
+    order_created_ms: int = 0
 
 
 @dataclass

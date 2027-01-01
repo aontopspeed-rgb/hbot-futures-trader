@@ -387,6 +387,7 @@ def test_binance_runner_full_lifecycle_pending_tp1_trail_and_close() -> None:
     runner.last_trail_bar_ms = 0
     runner.kill_switch = False
     runner.is_paused = False
+    runner.adaptive_mode = "STATIC"
     runner.daily_pnl = 0.0
     runner.cumulative_net_pnl = 0.0
     runner.recent_outcomes = []
@@ -458,9 +459,10 @@ def test_binance_runner_full_lifecycle_pending_tp1_trail_and_close() -> None:
 
     # 3. Closed-bar Chandelier ATR trail advances stop loss
     events.clear()
-    future_close_ms = int(now.timestamp() * 1000) + 3_600_000
-    trail_df = _dummy_df(last_high=2660.0, last_low=2580.0, atr14=20.0, close_ms=future_close_ms)
-    runner._manage_binance_position(2650.0, trail_df, now)
+    bar_close_ms = int(now.timestamp() * 1000) + 3_600_000
+    now_after = now + timedelta(hours=1, minutes=5)
+    trail_df = _dummy_df(last_high=2660.0, last_low=2580.0, atr14=20.0, close_ms=bar_close_ms)
+    runner._manage_binance_position(2650.0, trail_df, now_after)
     # Candidate = 2660.0 - 2.0 * 20.0 = 2620.0
     assert runner.active_position.stop_loss == pytest.approx(2620.0)
     algo_trails = [e for e in events if e[0] == "POST" and e[1] == "/fapi/v1/algoOrder"]
@@ -619,4 +621,440 @@ def test_equity_cap_usd_simulates_100_subaccount_on_5000_demo() -> None:
     # Disabled when equity_cap_usd=0.0
     runner.settings = _make_settings(equity_cap_usd=0.0)
     assert runner._effective_equity() == pytest.approx(5000.0)
+
+
+def test_partial_fill_gtx_cancels_remainder_protects_and_preserves_order_created_ms() -> None:
+    events: List[Tuple[str, str, Dict[str, str]]] = []
+    now = datetime.now(timezone.utc)
+    placed_at = now - timedelta(seconds=60)
+    placed_ms = int(placed_at.timestamp() * 1000)
+    fill_ms = int(now.timestamp() * 1000)
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        parsed = urlparse(str(request.url))
+        qs = {k: v[0] for k, v in parse_qs(parsed.query, keep_blank_values=True).items()}
+        events.append((request.method, parsed.path, qs))
+        if parsed.path == "/fapi/v1/order" and request.method == "GET":
+            return httpx.Response(200, json={
+                "orderId": 601,
+                "status": "PARTIALLY_FILLED",
+                "executedQty": "0.010",
+                "avgPrice": "2500.00",
+                "price": "2500.00",
+                "time": placed_ms,
+                "updateTime": fill_ms,
+            })
+        if parsed.path == "/fapi/v1/order" and request.method == "DELETE":
+            return httpx.Response(200, json={
+                "orderId": 601,
+                "status": "CANCELED",
+                "executedQty": "0.012",
+                "avgPrice": "2500.00",
+                "price": "2500.00",
+                "time": placed_ms,
+                "updateTime": fill_ms,
+            })
+        if parsed.path == "/fapi/v1/algoOrder" and request.method == "POST":
+            return httpx.Response(200, json={"algoId": 701, "status": "NEW"})
+        if parsed.path == "/fapi/v1/order" and request.method == "POST":
+            return httpx.Response(200, json={"orderId": 801, "status": "NEW"})
+        if parsed.path == "/fapi/v1/userTrades" and request.method == "GET":
+            return httpx.Response(200, json=[
+                {"id": 1, "side": "BUY", "qty": "0.012", "price": "2500.00", "realizedPnl": "0", "commission": "0.0054", "commissionAsset": "USDT"},
+                {"id": 2, "side": "SELL", "qty": "0.012", "price": "2590.00", "realizedPnl": "1.08", "commission": "0.0056", "commissionAsset": "USDT"},
+            ])
+        return httpx.Response(404, json={"code": -1, "msg": parsed.path})
+
+    settings = _make_settings()
+    pub = BinanceFuturesPublicData(testnet=True)
+    pub.get_server_time_ms = lambda: fill_ms  # type: ignore[method-assign]
+    pub.fetch_meta = _make_meta_map  # type: ignore[method-assign]
+    adapter = BinanceFuturesAdapter(
+        settings,
+        testnet=True,
+        public_data=pub,
+        client=httpx.Client(transport=httpx.MockTransport(handler)),
+    )
+    runner = TradingBotRunner.__new__(TradingBotRunner)
+    runner.settings = settings
+    runner.adapter = adapter
+    runner.public = pub
+    runner.meta_map = _make_meta_map()
+    runner.store = _DummyStore()  # type: ignore[assignment]
+    runner.tg = _DummyTG()  # type: ignore[assignment]
+    runner.active_position = None
+    runner.active_trail_mult = 2.3
+    runner.last_trail_bar_ms = 0
+    runner.kill_switch = False
+    runner.is_paused = False
+    runner.adaptive_mode = "STATIC"
+
+    sig = Signal(
+        symbol="ETH",
+        side=Side.LONG,
+        strategy="h1_pullback_cta",
+        regime=Regime.TRENDING_UP,
+        entry_type=EntryType.MAKER_LIMIT,
+        entry_price=2500.0,
+        stop_loss=2450.0,
+        tp1_price=2590.0,
+        tp2_price=2750.0,
+        score=1.0,
+        reason="partial_test",
+        timestamp_ms=0,
+    )
+    plan = PositionSizePlan("ETH", Side.LONG, 0.020, 0.009, 0.011, 50.0, 10.0, 1.0, 0.02, 5)
+    runner.pending_order = PendingMakerOrder(
+        signal=sig,
+        plan=plan,
+        ai_mode="RULE_ONLY",
+        risk_mult=1.0,
+        trail_mult=2.3,
+        ai_decision=None,
+        created_bar_ms=1000,
+        expires_at=now + timedelta(hours=2),
+        exchange_order_id=601,
+        placed_entry_price=2500.0,
+        placed_at=placed_at,
+        order_created_ms=placed_ms,
+    )
+
+    runner._process_pending_order({"ETH": 2501.0}, {"ETH": _dummy_df()}, now, 100.0)
+    assert runner.pending_order is None
+    assert runner.active_position is not None
+    assert runner.active_position.qty_initial == pytest.approx(0.012)
+    assert runner.active_position.order_created_ms == placed_ms
+    assert any(e[0] == "DELETE" and e[1] == "/fapi/v1/order" for e in events)
+    assert any(e[0] == "POST" and e[1] == "/fapi/v1/algoOrder" for e in events)
+
+    # Confirm userTrades uses order_created_ms - 5000ms so entry fee from 60s earlier is captured
+    events.clear()
+    close_cnt = adapter.reconcile_position_fills(runner.active_position, expect_close=True)
+    assert close_cnt == 1
+    assert runner.active_position.fees_paid_usd == pytest.approx(0.011)
+    ut_calls = [e for e in events if e[0] == "GET" and e[1] == "/fapi/v1/userTrades"]
+    assert len(ut_calls) == 1
+    assert int(ut_calls[0][2]["startTime"]) == placed_ms - 5000
+
+
+def test_reconcile_position_fills_chunks_over_6_days_and_deduplicates() -> None:
+    calls: List[Dict[str, str]] = []
+    now = datetime.now(timezone.utc)
+    opened_at = now - timedelta(days=10)
+    max_window_ms = 6 * 86_400 * 1000
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        parsed = urlparse(str(request.url))
+        qs = {k: v[0] for k, v in parse_qs(parsed.query, keep_blank_values=True).items()}
+        if parsed.path == "/fapi/v1/userTrades":
+            calls.append(qs)
+            assert "endTime" in qs
+            assert int(qs["endTime"]) - int(qs["startTime"]) <= max_window_ms
+            if len(calls) == 1:
+                return httpx.Response(200, json=[
+                    {"id": 101, "side": "BUY", "qty": "0.020", "price": "2500.0", "realizedPnl": "0", "commission": "0.009", "commissionAsset": "USDT"},
+                ])
+            # Repeat id=101 on chunk boundary to confirm deduplication
+            return httpx.Response(200, json=[
+                {"id": 101, "side": "BUY", "qty": "0.020", "price": "2500.0", "realizedPnl": "0", "commission": "0.009", "commissionAsset": "USDT"},
+                {"id": 102, "side": "SELL", "qty": "0.020", "price": "2600.0", "realizedPnl": "2.00", "commission": "0.010", "commissionAsset": "USDT"},
+            ])
+        return httpx.Response(404, json={"code": -1, "msg": parsed.path})
+
+    pub = BinanceFuturesPublicData(testnet=True)
+    pub.get_server_time_ms = lambda: int(now.timestamp() * 1000)  # type: ignore[method-assign]
+    adapter = BinanceFuturesAdapter(
+        _make_settings(),
+        testnet=True,
+        public_data=pub,
+        client=httpx.Client(transport=httpx.MockTransport(handler)),
+    )
+    pos = Position(
+        symbol="ETH",
+        side=Side.LONG,
+        strategy="h1_donchian_48",
+        ai_mode="RULE_ONLY",  # type: ignore[arg-type]
+        regime=Regime.TRENDING_UP,
+        entry_type=EntryType.TAKER_MARKET,
+        entry_price=2500.0,
+        qty_initial=0.020,
+        qty_remaining=0.020,
+        notional_usd=50.0,
+        margin_usd=10.0,
+        leverage=5,
+        stop_loss=2450.0,
+        tp1_price=2590.0,
+        tp2_price=2800.0,
+        opened_at=opened_at,
+        time_stop_at=now + timedelta(hours=1),
+    )
+    close_cnt = adapter.reconcile_position_fills(pos, expect_close=True)
+    assert len(calls) == 2
+    assert close_cnt == 1
+    assert pos.realized_gross_pnl == pytest.approx(2.00)
+    assert pos.fees_paid_usd == pytest.approx(0.019)
+
+
+def test_exchange_close_empty_user_trades_fallback_and_avax_tp1_label(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr("hbot.adapters.binance.time.sleep", lambda _s: None)
+    now = datetime.now(timezone.utc)
+    meta_map = {
+        **_make_meta_map(),
+        "AVAX": AssetMeta("AVAX", sz_decimals=0, max_leverage=20, min_notional=5.0, price_decimals=3, tick_size=0.001, min_qty=1.0),
+    }
+    world: Dict[str, Any] = {"user_trades": []}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        parsed = urlparse(str(request.url))
+        if parsed.path == "/fapi/v2/account":
+            return httpx.Response(200, json={"totalMarginBalance": "100.00", "assets": [{"asset": "USDT", "marginBalance": "100.00"}]})
+        if parsed.path == "/fapi/v2/positionRisk":
+            return httpx.Response(200, json=[])
+        if parsed.path in ("/fapi/v1/allOpenOrders", "/fapi/v1/algoOpenOrders"):
+            return httpx.Response(200, json={"msg": "ok"})
+        if parsed.path == "/fapi/v1/userTrades":
+            return httpx.Response(200, json=world["user_trades"])
+        return httpx.Response(404, json={"code": -1, "msg": parsed.path})
+
+    from hbot.adaptive.bandit import StrategyBanditAllocator
+
+    settings = _make_settings(symbols_raw="ETH,AVAX")
+    pub = BinanceFuturesPublicData(testnet=True)
+    pub.get_server_time_ms = lambda: int(now.timestamp() * 1000)  # type: ignore[method-assign]
+    pub.fetch_meta = lambda: meta_map  # type: ignore[method-assign]
+    adapter = BinanceFuturesAdapter(
+        settings,
+        testnet=True,
+        public_data=pub,
+        client=httpx.Client(transport=httpx.MockTransport(handler)),
+    )
+
+    runner = TradingBotRunner.__new__(TradingBotRunner)
+    runner.settings = settings
+    runner.adapter = adapter
+    runner.public = pub
+    runner.meta_map = meta_map
+    runner.store = _DummyStore()  # type: ignore[assignment]
+    runner.tg = _DummyTG()  # type: ignore[assignment]
+    runner.bandit = StrategyBanditAllocator()
+    runner.active_trail_mult = 2.3
+    runner.last_trail_bar_ms = 0
+    runner.daily_pnl = 0.0
+    runner.cumulative_net_pnl = 0.0
+    runner.recent_outcomes = []
+    runner.consec_losses = 0
+    runner.cooldown_until = None
+
+    # Case A: Integer-lot AVAX closes 100% at TP1 -> labeled TP1 (not SL)
+    world["user_trades"] = [
+        {"id": 1, "side": "BUY", "qty": "2", "price": "20.000", "realizedPnl": "0", "commission": "0.0072", "commissionAsset": "USDT"},
+        {"id": 2, "side": "SELL", "qty": "2", "price": "20.720", "realizedPnl": "1.44", "commission": "0.0075", "commissionAsset": "USDT"},
+    ]
+    runner.active_position = Position(
+        symbol="AVAX",
+        side=Side.LONG,
+        strategy="h1_pullback_cta",
+        ai_mode="RULE_ONLY",  # type: ignore[arg-type]
+        regime=Regime.TRENDING_UP,
+        entry_type=EntryType.MAKER_LIMIT,
+        entry_price=20.0,
+        qty_initial=2.0,
+        qty_remaining=2.0,
+        notional_usd=40.0,
+        margin_usd=8.0,
+        leverage=5,
+        stop_loss=19.6,
+        tp1_price=20.72,
+        tp2_price=23.2,
+        opened_at=now - timedelta(hours=1),
+        time_stop_at=now + timedelta(hours=1),
+        tp1_filled=False,
+    )
+    runner._manage_binance_position(20.72, None, now)
+    assert len(runner.store.trades) == 1
+    assert runner.store.trades[0].exit_reason == "TP1"
+    assert runner.store.trades[0].tp1_hit is True
+
+    # Case B: Exchange SL close with empty userTrades even after retry -> fallback PnL (no $0.00 corruption)
+    world["user_trades"] = []
+    runner.active_position = Position(
+        symbol="ETH",
+        side=Side.LONG,
+        strategy="h1_pullback_cta",
+        ai_mode="RULE_ONLY",  # type: ignore[arg-type]
+        regime=Regime.TRENDING_UP,
+        entry_type=EntryType.MAKER_LIMIT,
+        entry_price=2500.0,
+        qty_initial=0.020,
+        qty_remaining=0.020,
+        notional_usd=50.0,
+        margin_usd=10.0,
+        leverage=5,
+        stop_loss=2450.0,
+        tp1_price=2590.0,
+        tp2_price=2750.0,
+        opened_at=now - timedelta(hours=1),
+        time_stop_at=now + timedelta(hours=1),
+        fees_paid_usd=0.009,
+        tp1_filled=False,
+    )
+    runner._manage_binance_position(2448.0, None, now)
+    assert len(runner.store.trades) == 2
+    tr_fb = runner.store.trades[1]
+    assert tr_fb.exit_reason == "SL"
+    assert tr_fb.gross_pnl == pytest.approx(-1.0)
+    assert tr_fb.net_pnl < -1.0
+
+
+def test_startup_restore_cancels_orphan_entries_and_protects_recovered_live() -> None:
+    events: List[Tuple[str, str, Dict[str, str]]] = []
+    open_order_gets: List[Dict[str, str]] = []
+    meta_map = {
+        **_make_meta_map(),
+        "AVAX": AssetMeta("AVAX", sz_decimals=0, max_leverage=20, min_notional=5.0, price_decimals=3, tick_size=0.001, min_qty=1.0),
+    }
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        parsed = urlparse(str(request.url))
+        qs = {k: v[0] for k, v in parse_qs(parsed.query, keep_blank_values=True).items()}
+        events.append((request.method, parsed.path, qs))
+        if parsed.path == "/fapi/v2/account":
+            return httpx.Response(200, json={"totalMarginBalance": "100.00", "assets": [{"asset": "USDT", "marginBalance": "100.00"}]})
+        if parsed.path == "/fapi/v1/openOrders" and request.method == "GET":
+            open_order_gets.append(qs)
+            if "symbol" not in qs:
+                return httpx.Response(200, json=[
+                    {"symbol": "SOLUSDT", "orderId": 444, "clientOrderId": "hbot_ent_123", "type": "LIMIT"},
+                    {"symbol": "SOLUSDT", "orderId": 445, "clientOrderId": "manual_1", "type": "LIMIT"},
+                ])
+            return httpx.Response(200, json=[])
+        if parsed.path == "/fapi/v1/order" and request.method == "DELETE":
+            return httpx.Response(200, json={"orderId": int(qs["orderId"]), "status": "CANCELED"})
+        if parsed.path == "/fapi/v2/positionRisk":
+            return httpx.Response(200, json=[
+                {"symbol": "AVAXUSDT", "positionSide": "BOTH", "positionAmt": "3", "entryPrice": "25.0", "markPrice": "25.5", "leverage": "5"},
+            ])
+        if parsed.path == "/fapi/v1/algoOpenOrders" and request.method == "DELETE":
+            return httpx.Response(200, json={"msg": "ok"})
+        if parsed.path == "/fapi/v1/algoOrder" and request.method == "POST":
+            return httpx.Response(200, json={"algoId": 991, "status": "NEW"})
+        return httpx.Response(404, json={"code": -1, "msg": parsed.path})
+
+    class _EnabledStore(_DummyStore):
+        enabled = True
+
+        def fetch_recent_trades(self, limit: int = 500) -> List[Any]:
+            return []
+
+        def fetch_open_position(self) -> Any:
+            return None
+
+        def fetch_peak_equity(self) -> Any:
+            return None
+
+    from hbot.adaptive.bandit import StrategyBanditAllocator
+
+    settings = _make_settings(symbols_raw="ETH,SOL,AVAX")
+    pub = BinanceFuturesPublicData(testnet=True)
+    pub.get_server_time_ms = lambda: int(datetime.now(timezone.utc).timestamp() * 1000)  # type: ignore[method-assign]
+    pub.fetch_meta = lambda: meta_map  # type: ignore[method-assign]
+    adapter = BinanceFuturesAdapter(
+        settings,
+        testnet=True,
+        public_data=pub,
+        client=httpx.Client(transport=httpx.MockTransport(handler)),
+    )
+
+    runner = TradingBotRunner.__new__(TradingBotRunner)
+    runner.settings = settings
+    runner.adapter = adapter
+    runner.public = pub
+    runner.meta_map = meta_map
+    runner.store = _EnabledStore()  # type: ignore[assignment]
+    runner.bandit = StrategyBanditAllocator()
+    runner.day_key = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    runner.ai_mode = "RULE_ONLY"
+    runner.regime_map = {s: Regime.RANGING for s in settings.symbols}
+    runner.active_position = None
+    runner.consec_losses = 0
+    runner.cooldown_until = None
+
+    runner._restore_state_from_store()
+
+    assert len(open_order_gets) >= 1 and "symbol" not in open_order_gets[0]
+    del_orders = [e for e in events if e[0] == "DELETE" and e[1] == "/fapi/v1/order"]
+    assert len(del_orders) == 1
+    assert del_orders[0][2]["symbol"] == "SOLUSDT"
+    assert del_orders[0][2]["orderId"] == "444"
+
+    algo_posts = [e for e in events if e[0] == "POST" and e[1] == "/fapi/v1/algoOrder"]
+    assert len(algo_posts) == 1
+    assert algo_posts[0][2]["symbol"] == "AVAXUSDT"
+    assert algo_posts[0][2]["triggerPrice"] == "24.500"
+    assert runner.active_position is not None
+    assert runner.active_position.symbol == "AVAX"
+    assert len(runner.store.inserted_positions) == 1
+
+
+def test_binance_adapter_and_public_data_transport_retry(monkeypatch: pytest.MonkeyPatch) -> None:
+    created_adapter: List[Any] = []
+
+    class _FakeClient:
+        def __init__(self, timeout: float = 15.0, fail_first: bool = False) -> None:
+            self.timeout = timeout
+            self.fail_first = fail_first
+            self.closed = False
+            self.calls = 0
+
+        def close(self) -> None:
+            self.closed = True
+
+        def request(self, method: str, url: str, headers: Any = None, timeout: Any = None) -> httpx.Response:
+            self.calls += 1
+            if self.fail_first:
+                raise httpx.ConnectError("transient TLS reset")
+            return httpx.Response(
+                200,
+                json={"totalMarginBalance": "101.00", "assets": [{"asset": "USDT", "marginBalance": "101.00"}]},
+            )
+
+        def get(self, url: str, params: Any = None) -> httpx.Response:
+            self.calls += 1
+            if self.fail_first:
+                raise httpx.ConnectError("transient public reset")
+            return httpx.Response(
+                200,
+                json={"serverTime": 1_700_000_000_000},
+                request=httpx.Request("GET", url),
+            )
+
+    def _adapter_client_factory(timeout: float = 15.0) -> _FakeClient:
+        inst = _FakeClient(timeout=timeout, fail_first=(len(created_adapter) == 0))
+        created_adapter.append(inst)
+        return inst
+
+    pub = BinanceFuturesPublicData(testnet=True)
+    pub.get_server_time_ms = lambda: 1_700_000_000_000  # type: ignore[method-assign]
+    monkeypatch.setattr("hbot.adapters.binance.httpx.Client", _adapter_client_factory)
+    adapter = BinanceFuturesAdapter(_make_settings(), testnet=True, public_data=pub)
+    assert adapter._owns_client is True
+    assert adapter.get_equity() == pytest.approx(101.00)
+    assert len(created_adapter) == 2
+    assert created_adapter[0].closed is True
+    assert created_adapter[1].calls == 1
+
+    created_pub: List[Any] = []
+
+    def _pub_client_factory(timeout: float = 15.0) -> _FakeClient:
+        inst = _FakeClient(timeout=timeout, fail_first=(len(created_pub) == 0))
+        created_pub.append(inst)
+        return inst
+
+    monkeypatch.setattr("hbot.data.binance_data.httpx.Client", _pub_client_factory)
+    pub2 = BinanceFuturesPublicData(testnet=True)
+    data = pub2._get_json("https://demo-fapi.binance.com/fapi/v1/time")
+    assert data == {"serverTime": 1_700_000_000_000}
+    assert len(created_pub) == 2
+    assert created_pub[0].closed is True
+    assert created_pub[1].calls == 1
 

@@ -72,7 +72,8 @@ class BinanceFuturesAdapter(ExchangeAdapter):
             base_url=settings.binance_testnet_url if testnet else None,
         )
         self.base_url = self.public_data.base_url
-        self._client = client
+        self._owns_client: bool = client is None
+        self._client: httpx.Client = client if client is not None else httpx.Client(timeout=timeout)
         self.timeout = timeout
         self._meta_cache: Dict[str, AssetMeta] = {}
         self._time_offset_ms: int = 0
@@ -102,10 +103,17 @@ class BinanceFuturesAdapter(ExchangeAdapter):
         url: str,
         headers: Dict[str, str],
     ) -> httpx.Response:
-        if self._client is not None:
+        try:
             return self._client.request(method, url, headers=headers, timeout=self.timeout)
-        with httpx.Client(timeout=self.timeout) as client:
-            return client.request(method, url, headers=headers)
+        except httpx.TransportError:
+            if not self._owns_client:
+                raise
+            try:
+                self._client.close()
+            except Exception:
+                pass
+            self._client = httpx.Client(timeout=self.timeout)
+            return self._client.request(method, url, headers=headers, timeout=self.timeout)
 
     def _request(
         self,
@@ -308,8 +316,11 @@ class BinanceFuturesAdapter(ExchangeAdapter):
         tp1_price: float,
         tp2_price: float,
         current_market_price: float,
+        opened_at: Optional[datetime] = None,
+        order_created_ms: int = 0,
     ) -> Position:
         now = datetime.now(timezone.utc)
+        opened_ts = opened_at or now
         maker_fee, taker_fee, _slip_bps = self.settings.effective_fee_profile()
         fee_rate = maker_fee if entry_type == EntryType.MAKER_LIMIT else taker_fee
         est_entry_fee = executed_qty * fill_price * fee_rate
@@ -329,10 +340,11 @@ class BinanceFuturesAdapter(ExchangeAdapter):
             stop_loss=stop_loss,
             tp1_price=tp1_price,
             tp2_price=tp2_price,
-            opened_at=now,
+            opened_at=opened_ts,
             time_stop_at=now + timedelta(minutes=self.settings.time_stop_minutes),
             fees_paid_usd=est_entry_fee,
             current_price=current_market_price,
+            order_created_ms=order_created_ms or int(opened_ts.timestamp() * 1000),
         )
 
     def open_position(
@@ -344,12 +356,31 @@ class BinanceFuturesAdapter(ExchangeAdapter):
     ) -> Optional[Position]:
         meta = self.get_meta()[signal.symbol]
         pair = self.public_data.to_pair(signal.symbol)
+        pre_order_ms = int(time.time() * 1000) + self._time_offset_ms
 
         if signal.entry_type == EntryType.MAKER_LIMIT:
             resp = self.place_maker_entry_order(signal, plan)
             status = str(resp.get("status", "")).upper()
             exec_qty = float(resp.get("executedQty", 0.0) or 0.0)
-            if status != "FILLED" or exec_qty <= 0:
+            if status == "PARTIALLY_FILLED" and exec_qty > 0:
+                order_id = resp.get("orderId")
+                if order_id is not None:
+                    try:
+                        cancel_resp = self.cancel_order(signal.symbol, int(order_id))
+                        if float(cancel_resp.get("executedQty", 0.0) or 0.0) >= exec_qty:
+                            resp = cancel_resp
+                            exec_qty = float(resp.get("executedQty", 0.0) or 0.0)
+                    except BinanceAPIError as exc:
+                        if exc.code == -2011:
+                            resp = self.get_order(signal.symbol, int(order_id))
+                            exec_qty = float(resp.get("executedQty", 0.0) or 0.0)
+                        else:
+                            logger.warning(
+                                "Failed canceling remainder of partial MAKER_LIMIT %s: %s",
+                                order_id,
+                                exc,
+                            )
+            elif status != "FILLED" or exec_qty <= 0:
                 logger.info(
                     "Maker entry %s resting with status=%s (protective orders deferred until fill).",
                     pair,
@@ -382,6 +413,10 @@ class BinanceFuturesAdapter(ExchangeAdapter):
             fill_px = float(resp.get("avgPrice", 0.0) or 0.0) or current_market_price
             logger.info("Filled Binance MARKET %s %s qty=%s avgPx=%.4f", pair, side, exec_qty, fill_px)
 
+        ord_time_ms = int(resp.get("time", 0) or resp.get("updateTime", 0) or pre_order_ms)
+        upd_ms = int(resp.get("updateTime", 0) or 0)
+        opened_dt = datetime.fromtimestamp(upd_ms / 1000.0, tz=timezone.utc) if upd_ms > 0 else None
+
         pos = self.build_position_from_fill(
             symbol=signal.symbol,
             side=signal.side,
@@ -396,6 +431,8 @@ class BinanceFuturesAdapter(ExchangeAdapter):
             tp1_price=signal.tp1_price,
             tp2_price=signal.tp2_price,
             current_market_price=current_market_price,
+            opened_at=opened_dt,
+            order_created_ms=ord_time_ms,
         )
         self.place_protective_orders(pos, meta)
         return pos
@@ -462,7 +499,11 @@ class BinanceFuturesAdapter(ExchangeAdapter):
 
         qty_tp1, qty_tp2 = self._split_tp_qtys(position.qty_remaining, asset_meta)
         now_ms = int(time.time() * 1000)
-        if not position.tp1_filled and qty_tp1 > 0:
+        if (
+            not position.tp1_filled
+            and qty_tp1 > 0
+            and (asset_meta.min_qty <= 0 or qty_tp1 >= asset_meta.min_qty)
+        ):
             self._request(
                 "POST",
                 "/fapi/v1/order",
@@ -478,7 +519,7 @@ class BinanceFuturesAdapter(ExchangeAdapter):
                 },
                 signed=True,
             )
-        if qty_tp2 > 0:
+        if qty_tp2 > 0 and (asset_meta.min_qty <= 0 or qty_tp2 >= asset_meta.min_qty):
             self._request(
                 "POST",
                 "/fapi/v1/order",
@@ -547,9 +588,11 @@ class BinanceFuturesAdapter(ExchangeAdapter):
         pair = self.public_data.to_pair(symbol)
         return self._request("DELETE", "/fapi/v1/order", params={"symbol": pair, "orderId": order_id}, signed=True)
 
-    def get_open_orders(self, symbol: str) -> List[Dict[str, Any]]:
-        pair = self.public_data.to_pair(symbol)
-        resp = self._request("GET", "/fapi/v1/openOrders", params={"symbol": pair}, signed=True)
+    def get_open_orders(self, symbol: Optional[str] = None) -> List[Dict[str, Any]]:
+        params: Dict[str, Any] = {}
+        if symbol:
+            params["symbol"] = self.public_data.to_pair(symbol)
+        resp = self._request("GET", "/fapi/v1/openOrders", params=params, signed=True)
         return resp if isinstance(resp, list) else []
 
     def get_position_risk(self, symbol: Optional[str] = None) -> List[Dict[str, Any]]:
@@ -594,48 +637,111 @@ class BinanceFuturesAdapter(ExchangeAdapter):
             pass
         return cached_px or 600.0
 
-    def reconcile_position_fills(self, position: Position) -> int:
+    def reconcile_position_fills(self, position: Position, expect_close: bool = False) -> int:
         pair = self.public_data.to_pair(position.symbol)
-        start_ms = max(0, int(position.opened_at.timestamp() * 1000) - 5000)
+        base_ms = (
+            position.order_created_ms
+            if position.order_created_ms > 0
+            else int(position.opened_at.timestamp() * 1000)
+        )
+        start_ms = max(0, base_ms - 5000)
+        max_window_ms = 6 * 86_400 * 1000
+
+        def _fetch_trades() -> List[Dict[str, Any]]:
+            now_ms = int(time.time() * 1000) + self._time_offset_ms + 5000
+            if now_ms - start_ms <= max_window_ms:
+                resp = self._request(
+                    "GET",
+                    "/fapi/v1/userTrades",
+                    params={"symbol": pair, "startTime": start_ms, "limit": 1000},
+                    signed=True,
+                )
+                return resp if isinstance(resp, list) else []
+
+            collected: List[Dict[str, Any]] = []
+            seen: set[Any] = set()
+            cursor = start_ms
+            while cursor < now_ms:
+                chunk_end = min(cursor + max_window_ms, now_ms)
+                resp = self._request(
+                    "GET",
+                    "/fapi/v1/userTrades",
+                    params={
+                        "symbol": pair,
+                        "startTime": cursor,
+                        "endTime": chunk_end,
+                        "limit": 1000,
+                    },
+                    signed=True,
+                )
+                if isinstance(resp, list):
+                    for tr in resp:
+                        tr_id = tr.get("id")
+                        key = (
+                            ("id", tr_id)
+                            if tr_id is not None
+                            else (
+                                "sig",
+                                tr.get("orderId"),
+                                tr.get("time"),
+                                tr.get("qty"),
+                                tr.get("price"),
+                            )
+                        )
+                        if key in seen:
+                            continue
+                        seen.add(key)
+                        collected.append(tr)
+                cursor = chunk_end + 1
+            return collected
+
+        def _parse_trades(
+            trades: List[Dict[str, Any]],
+        ) -> Tuple[float, float, float, float, int]:
+            close_side = "SELL" if position.side == Side.LONG else "BUY"
+            total_realized = 0.0
+            total_fees_usd = 0.0
+            exit_w_sum = 0.0
+            exit_q_sum = 0.0
+            close_count = 0
+
+            for tr in trades:
+                qty = float(tr.get("qty", 0.0) or 0.0)
+                px = float(tr.get("price", 0.0) or 0.0)
+                realized = float(tr.get("realizedPnl", 0.0) or 0.0)
+                comm = float(tr.get("commission", 0.0) or 0.0)
+                comm_asset = str(tr.get("commissionAsset", self.quote_asset)).upper()
+
+                if comm > 0:
+                    if comm_asset == "BNB":
+                        total_fees_usd += comm * self._get_bnb_usdt_price()
+                    else:
+                        total_fees_usd += comm
+
+                total_realized += realized
+                if str(tr.get("side", "")).upper() == close_side and qty > 0 and px > 0:
+                    exit_w_sum += px * qty
+                    exit_q_sum += qty
+                    close_count += 1
+            return (total_realized, total_fees_usd, exit_w_sum, exit_q_sum, close_count)
+
         try:
-            trades = self._request(
-                "GET",
-                "/fapi/v1/userTrades",
-                params={"symbol": pair, "startTime": start_ms, "limit": 200},
-                signed=True,
-            )
+            trades = _fetch_trades()
         except BinanceAPIError as exc:
             logger.warning("reconcile_position_fills failed for %s: %s", pair, exc)
             return 0
 
-        if not isinstance(trades, list) or not trades:
-            return 0
+        total_realized, total_fees_usd, exit_w_sum, exit_q_sum, close_count = _parse_trades(trades)
 
-        close_side = "SELL" if position.side == Side.LONG else "BUY"
-        total_realized = 0.0
-        total_fees_usd = 0.0
-        exit_w_sum = 0.0
-        exit_q_sum = 0.0
-        close_count = 0
-
-        for tr in trades:
-            qty = float(tr.get("qty", 0.0) or 0.0)
-            px = float(tr.get("price", 0.0) or 0.0)
-            realized = float(tr.get("realizedPnl", 0.0) or 0.0)
-            comm = float(tr.get("commission", 0.0) or 0.0)
-            comm_asset = str(tr.get("commissionAsset", self.quote_asset)).upper()
-
-            if comm > 0:
-                if comm_asset == "BNB":
-                    total_fees_usd += comm * self._get_bnb_usdt_price()
-                else:
-                    total_fees_usd += comm
-
-            total_realized += realized
-            if str(tr.get("side", "")).upper() == close_side and qty > 0 and px > 0:
-                exit_w_sum += px * qty
-                exit_q_sum += qty
-                close_count += 1
+        if expect_close and close_count == 0:
+            time.sleep(0.4)
+            try:
+                trades_retry = _fetch_trades()
+                total_realized, total_fees_usd, exit_w_sum, exit_q_sum, close_count = _parse_trades(
+                    trades_retry
+                )
+            except BinanceAPIError as exc:
+                logger.warning("reconcile_position_fills retry failed for %s: %s", pair, exc)
 
         if close_count > 0:
             position.realized_gross_pnl = total_realized
@@ -680,7 +786,7 @@ class BinanceFuturesAdapter(ExchangeAdapter):
             if avg_px > 0:
                 fill_px = avg_px
 
-        close_count = self.reconcile_position_fills(position)
+        close_count = self.reconcile_position_fills(position, expect_close=True)
         if close_count == 0 and qty_abs > 0:
             gross = (
                 (fill_px - position.entry_price)

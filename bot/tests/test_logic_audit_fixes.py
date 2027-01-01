@@ -502,20 +502,23 @@ def test_paper_trailing_stop_updates_once_per_closed_bar_and_syncs_store(monkeyp
     runner.active_trail_mult = 2.0
     runner.last_trail_bar_ms = opened_ms
 
+    t1_now = datetime.fromtimestamp((bar1_close + 1_800_000) / 1000.0, tz=timezone.utc)
+    t2_now = datetime.fromtimestamp((bar2_close + 1_800_000) / 1000.0, tz=timezone.utc)
+
     df_t1 = pd.DataFrame(
         [
             {"close_time_ms": bar1_close, "high": 106.0, "low": 102.0, "atr14": 1.0},
             {"close_time_ms": bar1_close + 3_600_000, "high": 106.5, "low": 104.5, "atr14": 1.0},
         ]
     )
-    runner._manage_paper_position(105.5, df_t1, now)
+    runner._manage_paper_position(105.5, df_t1, t1_now)
     assert runner.active_position.stop_loss == 104.0
     assert len(store.updated_positions) == 1
 
     # Same closed bar timestamp with higher wick MUST NOT re-advance trailing stop
     df_t1_changed = df_t1.copy()
     df_t1_changed.loc[0, "high"] = 108.0
-    runner._manage_paper_position(107.0, df_t1_changed, now)
+    runner._manage_paper_position(107.0, df_t1_changed, t1_now)
     assert runner.active_position.stop_loss == 104.0
     assert len(store.updated_positions) == 1
 
@@ -526,7 +529,7 @@ def test_paper_trailing_stop_updates_once_per_closed_bar_and_syncs_store(monkeyp
             {"close_time_ms": bar2_close + 3_600_000, "high": 108.5, "low": 106.0, "atr14": 1.0},
         ]
     )
-    runner._manage_paper_position(107.0, df_t2, now)
+    runner._manage_paper_position(107.0, df_t2, t2_now)
     assert runner.active_position.stop_loss == 106.0
     assert len(store.updated_positions) == 2
 
