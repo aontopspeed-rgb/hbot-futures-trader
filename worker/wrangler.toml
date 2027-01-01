@@ -1,0 +1,16 @@
+name = "hbot-control-worker"
+account_id = "5ee58b6444a5be865c91a05a238eeffd"
+main = "src/index.ts"
+compatibility_date = "2026-01-01"
+
+[triggers]
+# Watchdog checks Supabase bot_heartbeat every 5 minutes
+crons = ["*/5 * * * *"]
+
+# Set secrets with `wrangler secret put <NAME>`:
+#   SUPABASE_URL
+#   SUPABASE_SERVICE_ROLE_KEY
+#   BOT_OWNER_ID
+#   TELEGRAM_BOT_TOKEN
+#   ALLOWED_TELEGRAM_CHAT_ID
+#   TELEGRAM_WEBHOOK_SECRET

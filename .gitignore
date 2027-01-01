@@ -1,0 +1,29 @@
+# Environment & Secrets (NEVER commit real keys)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.secret
+
+# Python
+**/.venv/
+**/__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Node / Cloudflare / Vite
+**/node_modules/
+**/dist/
+**/.wrangler/
+.dev.vars
+
+# Local runtime caches & databases
+bot/data/cache/
+*.db
+*.sqlite3
+*.log
+
+# OS
+.DS_Store
