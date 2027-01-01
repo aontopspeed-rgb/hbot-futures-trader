@@ -16,7 +16,7 @@ BOT_SRC = REPO_ROOT / "bot" / "src"
 if str(BOT_SRC) not in sys.path:
     sys.path.insert(0, str(BOT_SRC))
 
-from hbot.data.binance_data import BinanceFuturesPublicData, _klines_to_df
+from hbot.data.binance_data import BinanceFuturesPublicData, _klines_to_df, decimals_from_step
 from hbot.data.historical_data import BINANCE_VISION_URL, INTERVAL_MS, klines_to_df
 from hbot.indicators import (
     adx,
@@ -50,17 +50,70 @@ _FALLBACK_16_META: Dict[str, AssetMeta] = {
     "PAXG": AssetMeta("PAXG", sz_decimals=3, max_leverage=20, min_notional=5.0, price_decimals=2, tick_size=0.01, min_qty=0.001),
 }
 
+_FALLBACK_TRADFI_META: Dict[str, AssetMeta] = {
+    "XAU": AssetMeta("XAU", sz_decimals=3, max_leverage=20, min_notional=5.0, price_decimals=2, tick_size=0.01, min_qty=0.001),
+    "XAG": AssetMeta("XAG", sz_decimals=3, max_leverage=20, min_notional=5.0, price_decimals=2, tick_size=0.01, min_qty=0.001),
+    "CL": AssetMeta("CL", sz_decimals=2, max_leverage=20, min_notional=5.0, price_decimals=2, tick_size=0.01, min_qty=0.01),
+    "TSLA": AssetMeta("TSLA", sz_decimals=2, max_leverage=20, min_notional=5.0, price_decimals=2, tick_size=0.01, min_qty=0.01),
+    "MSTR": AssetMeta("MSTR", sz_decimals=2, max_leverage=20, min_notional=5.0, price_decimals=2, tick_size=0.01, min_qty=0.01),
+    "NVDA": AssetMeta("NVDA", sz_decimals=2, max_leverage=20, min_notional=5.0, price_decimals=2, tick_size=0.01, min_qty=0.01),
+    "MU": AssetMeta("MU", sz_decimals=2, max_leverage=20, min_notional=5.0, price_decimals=2, tick_size=0.01, min_qty=0.01),
+    "SNDK": AssetMeta("SNDK", sz_decimals=2, max_leverage=20, min_notional=5.0, price_decimals=2, tick_size=0.01, min_qty=0.01),
+    "SOXL": AssetMeta("SOXL", sz_decimals=2, max_leverage=20, min_notional=5.0, price_decimals=2, tick_size=0.01, min_qty=0.01),
+    "QQQ": AssetMeta("QQQ", sz_decimals=2, max_leverage=20, min_notional=5.0, price_decimals=2, tick_size=0.01, min_qty=0.01),
+}
 
-def fetch_binance_meta(cache_dir: Path = DEFAULT_CACHE_DIR) -> Dict[str, AssetMeta]:
-    """Fetch live USD-M Perp metadata from Binance fapi, falling back to static 16-coin specs on HTTP 451."""
+
+def fetch_binance_meta(
+    cache_dir: Path = DEFAULT_CACHE_DIR,
+    include_tradfi: bool = False,
+) -> Dict[str, AssetMeta]:
+    """Fetch live USD-M Perp metadata from Binance fapi, falling back to static specs on HTTP 451."""
     pub = BinanceFuturesPublicData(testnet=False, cache_dir=cache_dir)
+    merged = dict(_FALLBACK_16_META)
+    if include_tradfi:
+        merged.update(_FALLBACK_TRADFI_META)
+
     try:
         live = pub.fetch_meta()
-        merged = dict(_FALLBACK_16_META)
         merged.update(live)
-        return merged
     except Exception:
-        return dict(_FALLBACK_16_META)
+        pass
+
+    if include_tradfi:
+        try:
+            with httpx.Client(timeout=15.0) as client:
+                r = client.get("https://fapi.binance.com/fapi/v1/exchangeInfo")
+                r.raise_for_status()
+                for item in r.json().get("symbols", []):
+                    ct = str(item.get("contractType", "")).upper()
+                    if ct not in ("PERPETUAL", "TRADIFI_PERPETUAL"):
+                        continue
+                    if str(item.get("status", "")).upper() != "TRADING":
+                        continue
+                    if str(item.get("quoteAsset", "")).upper() != "USDT":
+                        continue
+                    base = str(item.get("baseAsset", "")).upper()
+                    if not base:
+                        continue
+                    filters = {str(f.get("filterType", "")): f for f in item.get("filters", [])}
+                    lot = filters.get("LOT_SIZE", {})
+                    price_f = filters.get("PRICE_FILTER", {})
+                    notional_f = filters.get("MIN_NOTIONAL") or filters.get("NOTIONAL") or {}
+                    step_s = str(lot.get("stepSize", "0.01"))
+                    tick_s = str(price_f.get("tickSize", "0.01"))
+                    merged[base] = AssetMeta(
+                        symbol=base,
+                        sz_decimals=decimals_from_step(step_s),
+                        max_leverage=20,
+                        min_notional=float(notional_f.get("notional") or notional_f.get("minNotional") or 5.0),
+                        price_decimals=decimals_from_step(tick_s),
+                        tick_size=float(tick_s),
+                        min_qty=float(lot.get("minQty", step_s)),
+                    )
+        except Exception:
+            pass
+    return merged
 
 
 def get_server_time_ms(source: str = "fapi", cache_dir: Path = DEFAULT_CACHE_DIR) -> int:
@@ -83,6 +136,7 @@ def fetch_klines_cached(
     end_ms: int,
     cache_dir: Path = DEFAULT_CACHE_DIR,
     cache_ttl_sec: int = 86400,
+    allow_vision_fallback: bool = True,
 ) -> pd.DataFrame:
     """
     Fetch multi-year OHLCV klines and cache them in bot/data/cache/ (reuses EXP-008 cache naming).
@@ -118,6 +172,8 @@ def fetch_klines_cached(
                 },
             )
             if resp.status_code == 451 and active_source == "fapi":
+                if not allow_vision_fallback:
+                    resp.raise_for_status()
                 print(
                     f"[WARN] HTTP 451 on fapi for {pair}; falling back to Binance Vision Spot.",
                     flush=True,
@@ -159,6 +215,7 @@ def load_enriched_1h_datasets(
     end_ms: Optional[int] = None,
     cache_dir: Path = DEFAULT_CACHE_DIR,
     verbose: bool = True,
+    allow_vision_fallback: bool = True,
 ) -> Dict[str, pd.DataFrame]:
     """
     Load 1h/4h/1d-aligned datasets using production hbot.indicators plus strictly causal
@@ -172,9 +229,15 @@ def load_enriched_1h_datasets(
         if verbose:
             print(f"Loading {source} {s} ({days_1h}d 1h / {days_4h}d 4h)...", flush=True)
         df1h = enrich_1h_entry(
-            fetch_klines_cached(source, s, "1h", days_1h, ref_end_ms, cache_dir=cache_dir)
+            fetch_klines_cached(
+                source, s, "1h", days_1h, ref_end_ms,
+                cache_dir=cache_dir, allow_vision_fallback=allow_vision_fallback,
+            )
         )
-        df4h_raw = fetch_klines_cached(source, s, "4h", days_4h, ref_end_ms, cache_dir=cache_dir)
+        df4h_raw = fetch_klines_cached(
+            source, s, "4h", days_4h, ref_end_ms,
+            cache_dir=cache_dir, allow_vision_fallback=allow_vision_fallback,
+        )
         df4h = enrich_4h_context(df4h_raw)
         df1d = resample_4h_to_1d(df4h_raw)
 

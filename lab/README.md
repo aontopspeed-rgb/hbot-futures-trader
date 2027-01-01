@@ -9,7 +9,8 @@
 - `exp010_topk_robustness.py` — สคริปต์วิจัย `EXP-010` 4 ส่วน: Leave-One-Out (`No_ADA`), Sensitivity Grid 48 ช่อง, ผ่าตัด `LStr=17` + ตัวลดความเสี่ยง, และทดสอบทองคำ `PAXGUSDT` (`fapi` + `Vision` 5Y)
 - `macro_calendar.py` — ดึงและแคชปฏิทินข่าวแดงสหรัฐฯ ทางการ `2022–2026` จาก `federalreserve.gov` (`FOMC: 40`) และ `bls.gov` (`CPI: 59`, `NFP: 59`)
 - `exp011_symbol_cooldown_macro_blackout.py` — สคริปต์วิจัย `EXP-011` พร้อม `LabFastBacktester` (ตรวจ `EXACT_MATCH` กับ `WalkForwardBacktester` 100%) ทดสอบ Per-Symbol Cooldown, Macro Calendar Blackout, และ Stress Test `Risk 1.0%/1.5%/2.0%`
-- `results/` — โฟลเดอร์เก็บผลเทสสรุปและปฏิทินทางการที่นำขึ้น Git (`us_macro_calendar_2022_2026.json`, `exp011_summary.json`) เพื่อแชร์ข้าม Mac Local ↔ Cloud
+- `exp012_tradfi_study.py` — สคริปต์วิจัย `EXP-012` ทดสอบ Binance `TradFi` Perpetuals (`TRADIFI_PERPETUAL` 10 สัญญา), Weekend/US Session Guards (`G0/G1/G2`), และพอร์ตผสม `Crypto + TradFi`
+- `results/` — คลังผลเทสสรุปถาวรและปฏิทินทางการที่นำขึ้น Git (`exp009_summary.json`, `exp010_summary.json`, `exp011_summary.json`, `exp012_tradfi_summary.json`, `us_macro_calendar_2022_2026.json`) เพื่อแชร์ครบข้าม Mac Local ↔ Cloud
 
 ## วิธีใช้งาน (Mac Local หรือ Cloud)
 
@@ -33,6 +34,9 @@ PYTHONUNBUFFERED=1 bot/.venv/bin/python -m lab.exp010_topk_robustness
 # ดึง/รีเฟรชปฏิทินข่าวสหรัฐฯ ทางการ 2022-2026 & รัน EXP-011
 bot/.venv/bin/python -m lab.macro_calendar
 PYTHONUNBUFFERED=1 bot/.venv/bin/python -m lab.exp011_symbol_cooldown_macro_blackout
+
+# รัน EXP-012 ทดสอบ TradFi Perpetuals 10 สัญญา + Hybrid Crypto/TradFi
+PYTHONUNBUFFERED=1 bot/.venv/bin/python -m lab.exp012_tradfi_study
 ```
 
 > **หมายเหตุ:** ไฟล์แคชเก็บไว้ใน `bot/data/cache/` และผลลัพธ์ JSON ดิบเก็บใน `lab/output/` (ทั้งคู่ถูก `.gitignore`) ส่วนผลสรุปถาวรและปฏิทินทางการเก็บใน `lab/results/` (ขึ้น Git เพื่อให้ทั้ง Mac Local และ Cloud ใช้งานร่วมกันได้) — หลังจบการทดลองแต่ละรอบให้สรุปผลลง [EXPERIMENTS.md](../EXPERIMENTS.md) เสมอ

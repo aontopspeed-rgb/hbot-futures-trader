@@ -1,0 +1,3923 @@
+{
+  "experiment": "EXP-012",
+  "generated_at_utc": "2027-01-01T16:51:27.361114+00:00",
+  "elapsed_sec": 82.1,
+  "funding_assumption_note": "Used conservative crypto 0.01%/8h funding across all symbols; live TradFi 200-period avg_abs is lower (XAU/XAG/CL 4h 0.0020%-0.0045%, stocks 8h 0.0009%-0.0137%).",
+  "sync_window_utc": {
+    "start": "2026-06-01",
+    "end": "2027-01-01",
+    "years": 0.588
+  },
+  "full26_window_utc": {
+    "start": "2026-01-01",
+    "end": "2027-01-01",
+    "years": 1.002
+  },
+  "selected_best_tradfi_guard": "G1_NoSatSun",
+  "part_a_microstructure": [
+    {
+      "symbol": "XAU",
+      "first_1h_utc": "2025-12-11",
+      "first_valid_1d_utc": "2025-12-16",
+      "valid_days": 380.7,
+      "weekday_avg_1h_range_pct": 0.449,
+      "weekend_avg_1h_range_pct": 0.122,
+      "trend_bars_pass_sl080_pct": 22.7
+    },
+    {
+      "symbol": "XAG",
+      "first_1h_utc": "2026-01-07",
+      "first_valid_1d_utc": "2026-01-12",
+      "valid_days": 353.7,
+      "weekday_avg_1h_range_pct": 0.977,
+      "weekend_avg_1h_range_pct": 0.238,
+      "trend_bars_pass_sl080_pct": 76.7
+    },
+    {
+      "symbol": "TSLA",
+      "first_1h_utc": "2026-01-28",
+      "first_valid_1d_utc": "2026-02-02",
+      "valid_days": 332.7,
+      "weekday_avg_1h_range_pct": 0.666,
+      "weekend_avg_1h_range_pct": 0.21,
+      "trend_bars_pass_sl080_pct": 61.0
+    },
+    {
+      "symbol": "MSTR",
+      "first_1h_utc": "2026-02-09",
+      "first_valid_1d_utc": "2026-02-14",
+      "valid_days": 320.7,
+      "weekday_avg_1h_range_pct": 1.342,
+      "weekend_avg_1h_range_pct": 0.634,
+      "trend_bars_pass_sl080_pct": 94.2
+    },
+    {
+      "symbol": "NVDA",
+      "first_1h_utc": "2026-03-26",
+      "first_valid_1d_utc": "2026-03-31",
+      "valid_days": 275.7,
+      "weekday_avg_1h_range_pct": 0.722,
+      "weekend_avg_1h_range_pct": 0.277,
+      "trend_bars_pass_sl080_pct": 57.9
+    },
+    {
+      "symbol": "CL",
+      "first_1h_utc": "2026-04-01",
+      "first_valid_1d_utc": "2026-04-06",
+      "valid_days": 269.7,
+      "weekday_avg_1h_range_pct": 0.863,
+      "weekend_avg_1h_range_pct": 0.419,
+      "trend_bars_pass_sl080_pct": 82.4
+    },
+    {
+      "symbol": "QQQ",
+      "first_1h_utc": "2026-04-06",
+      "first_valid_1d_utc": "2026-04-11",
+      "valid_days": 264.7,
+      "weekday_avg_1h_range_pct": 0.366,
+      "weekend_avg_1h_range_pct": 0.164,
+      "trend_bars_pass_sl080_pct": 21.2
+    },
+    {
+      "symbol": "MU",
+      "first_1h_utc": "2026-04-07",
+      "first_valid_1d_utc": "2026-04-12",
+      "valid_days": 263.7,
+      "weekday_avg_1h_range_pct": 1.397,
+      "weekend_avg_1h_range_pct": 0.467,
+      "trend_bars_pass_sl080_pct": 89.0
+    },
+    {
+      "symbol": "SNDK",
+      "first_1h_utc": "2026-04-07",
+      "first_valid_1d_utc": "2026-04-12",
+      "valid_days": 263.7,
+      "weekday_avg_1h_range_pct": 1.698,
+      "weekend_avg_1h_range_pct": 0.523,
+      "trend_bars_pass_sl080_pct": 92.3
+    },
+    {
+      "symbol": "SOXL",
+      "first_1h_utc": "2026-05-15",
+      "first_valid_1d_utc": "2026-05-20",
+      "valid_days": 225.7,
+      "weekday_avg_1h_range_pct": 2.756,
+      "weekend_avg_1h_range_pct": 0.97,
+      "trend_bars_pass_sl080_pct": 98.7
+    }
+  ],
+  "part_a_single_symbols": [
+    {
+      "label": "XAU_Raw_24x7",
+      "trades": 47,
+      "trades_per_week": 0.86,
+      "win_rate_pct": 34.0,
+      "end_equity": 95.13,
+      "net_pnl_usd": -4.87,
+      "cagr_pct": -4.67,
+      "profit_factor": 0.86,
+      "max_dd_pct": 11.44,
+      "losing_streak": 7,
+      "fee_usd": 3.53,
+      "funding_usd": 1.34,
+      "win_months": "5/12",
+      "signals_skipped_unfilled": 0,
+      "floor_hit": false,
+      "floor_net_usd": -4.87,
+      "per_symbol": {
+        "XAU": {
+          "trades": 47,
+          "win_rate_pct": 34.0,
+          "net_pnl_usd": -4.87
+        }
+      },
+      "is_pf": 0.81,
+      "is_net_pnl": -5.01,
+      "oos_pf": 1.01,
+      "oos_net_pnl": 0.06,
+      "oos_dd_pct": 4.33,
+      "symbol": "XAU",
+      "variant": "Raw_24x7",
+      "valid_days": 380.7
+    },
+    {
+      "label": "XAU_M5a_24x7",
+      "trades": 40,
+      "trades_per_week": 0.74,
+      "win_rate_pct": 37.5,
+      "end_equity": 100.3,
+      "net_pnl_usd": 0.3,
+      "cagr_pct": 0.29,
+      "profit_factor": 1.01,
+      "max_dd_pct": 8.65,
+      "losing_streak": 7,
+      "fee_usd": 3.04,
+      "funding_usd": 1.28,
+      "win_months": "6/12",
+      "signals_skipped_unfilled": 0,
+      "floor_hit": false,
+      "floor_net_usd": 0.3,
+      "per_symbol": {
+        "XAU": {
+          "trades": 40,
+          "win_rate_pct": 37.5,
+          "net_pnl_usd": 0.3
+        }
+      },
+      "is_pf": 0.96,
+      "is_net_pnl": -0.91,
+      "oos_pf": 1.17,
+      "oos_net_pnl": 1.16,
+      "oos_dd_pct": 3.28,
+      "symbol": "XAU",
+      "variant": "M5a_24x7",
+      "valid_days": 380.7
+    },
+    {
+      "label": "XAU_M5a_NoSatSun",
+      "trades": 39,
+      "trades_per_week": 0.72,
+      "win_rate_pct": 38.5,
+      "end_equity": 101.37,
+      "net_pnl_usd": 1.37,
+      "cagr_pct": 1.31,
+      "profit_factor": 1.05,
+      "max_dd_pct": 8.65,
+      "losing_streak": 7,
+      "fee_usd": 2.95,
+      "funding_usd": 1.27,
+      "win_months": "6/12",
+      "signals_skipped_unfilled": 0,
+      "floor_hit": false,
+      "floor_net_usd": 1.37,
+      "per_symbol": {
+        "XAU": {
+          "trades": 39,
+          "win_rate_pct": 38.5,
+          "net_pnl_usd": 1.37
+        }
+      },
+      "is_pf": 0.96,
+      "is_net_pnl": -0.91,
+      "oos_pf": 1.41,
+      "oos_net_pnl": 2.35,
+      "oos_dd_pct": 3.24,
+      "symbol": "XAU",
+      "variant": "M5a_NoSatSun",
+      "valid_days": 380.7
+    },
+    {
+      "label": "XAU_M5a_USSessionGuard",
+      "trades": 36,
+      "trades_per_week": 0.66,
+      "win_rate_pct": 41.7,
+      "end_equity": 105.41,
+      "net_pnl_usd": 5.41,
+      "cagr_pct": 5.18,
+      "profit_factor": 1.22,
+      "max_dd_pct": 8.54,
+      "losing_streak": 7,
+      "fee_usd": 2.73,
+      "funding_usd": 1.28,
+      "win_months": "6/12",
+      "signals_skipped_unfilled": 0,
+      "floor_hit": false,
+      "floor_net_usd": 5.41,
+      "per_symbol": {
+        "XAU": {
+          "trades": 36,
+          "win_rate_pct": 41.7,
+          "net_pnl_usd": 5.41
+        }
+      },
+      "is_pf": 1.16,
+      "is_net_pnl": 2.85,
+      "oos_pf": 1.41,
+      "oos_net_pnl": 2.35,
+      "oos_dd_pct": 3.24,
+      "symbol": "XAU",
+      "variant": "M5a_USSessionGuard",
+      "valid_days": 380.7
+    },
+    {
+      "label": "XAU_M5a_TightSL050_G2",
+      "trades": 64,
+      "trades_per_week": 1.18,
+      "win_rate_pct": 39.1,
+      "end_equity": 97.05,
+      "net_pnl_usd": -2.95,
+      "cagr_pct": -2.83,
+      "profit_factor": 0.93,
+      "max_dd_pct": 12.31,
+      "losing_streak": 6,
+      "fee_usd": 5.53,
+      "funding_usd": 1.88,
+      "win_months": "4/12",
+      "signals_skipped_unfilled": 3,
+      "floor_hit": false,
+      "floor_net_usd": -2.95,
+      "per_symbol": {
+        "XAU": {
+          "trades": 64,
+          "win_rate_pct": 39.1,
+          "net_pnl_usd": -2.95
+        }
+      },
+      "is_pf": 0.94,
+      "is_net_pnl": -2.22,
+      "oos_pf": 0.8,
+      "oos_net_pnl": -2.06,
+      "oos_dd_pct": 4.62,
+      "symbol": "XAU",
+      "variant": "M5a_TightSL050_G2",
+      "valid_days": 380.7
+    },
+    {
+      "label": "XAG_Raw_24x7",
+      "trades": 80,
+      "trades_per_week": 1.58,
+      "win_rate_pct": 42.5,
+      "end_equity": 111.05,
+      "net_pnl_usd": 11.05,
+      "cagr_pct": 11.42,
+      "profit_factor": 1.22,
+      "max_dd_pct": 11.55,
+      "losing_streak": 5,
+      "fee_usd": 3.55,
+      "funding_usd": 1.3,
+      "win_months": "6/12",
+      "signals_skipped_unfilled": 4,
+      "floor_hit": false,
+      "floor_net_usd": 11.05,
+      "per_symbol": {
+        "XAG": {
+          "trades": 80,
+          "win_rate_pct": 42.5,
+          "net_pnl_usd": 11.05
+        }
+      },
+      "is_pf": 0.99,
+      "is_net_pnl": -0.47,
+      "oos_pf": 1.78,
+      "oos_net_pnl": 11.59,
+      "oos_dd_pct": 5.36,
+      "symbol": "XAG",
+      "variant": "Raw_24x7",
+      "valid_days": 353.7
+    },
+    {
+      "label": "XAG_M5a_24x7",
+      "trades": 70,
+      "trades_per_week": 1.39,
+      "win_rate_pct": 44.3,
+      "end_equity": 115.58,
+      "net_pnl_usd": 15.58,
+      "cagr_pct": 16.12,
+      "profit_factor": 1.36,
+      "max_dd_pct": 8.54,
+      "losing_streak": 4,
+      "fee_usd": 2.96,
+      "funding_usd": 1.17,
+      "win_months": "7/10",
+      "signals_skipped_unfilled": 3,
+      "floor_hit": false,
+      "floor_net_usd": 15.58,
+      "per_symbol": {
+        "XAG": {
+          "trades": 70,
+          "win_rate_pct": 44.3,
+          "net_pnl_usd": 15.58
+        }
+      },
+      "is_pf": 1.08,
+      "is_net_pnl": 2.81,
+      "oos_pf": 2.24,
+      "oos_net_pnl": 12.41,
+      "oos_dd_pct": 4.29,
+      "symbol": "XAG",
+      "variant": "M5a_24x7",
+      "valid_days": 353.7
+    },
+    {
+      "label": "XAG_M5a_NoSatSun",
+      "trades": 70,
+      "trades_per_week": 1.39,
+      "win_rate_pct": 44.3,
+      "end_equity": 115.62,
+      "net_pnl_usd": 15.62,
+      "cagr_pct": 16.16,
+      "profit_factor": 1.36,
+      "max_dd_pct": 8.54,
+      "losing_streak": 4,
+      "fee_usd": 2.92,
+      "funding_usd": 1.16,
+      "win_months": "7/10",
+      "signals_skipped_unfilled": 4,
+      "floor_hit": false,
+      "floor_net_usd": 15.62,
+      "per_symbol": {
+        "XAG": {
+          "trades": 70,
+          "win_rate_pct": 44.3,
+          "net_pnl_usd": 15.62
+        }
+      },
+      "is_pf": 1.09,
+      "is_net_pnl": 2.86,
+      "oos_pf": 2.24,
+      "oos_net_pnl": 12.41,
+      "oos_dd_pct": 4.29,
+      "symbol": "XAG",
+      "variant": "M5a_NoSatSun",
+      "valid_days": 353.7
+    },
+    {
+      "label": "XAG_M5a_USSessionGuard",
+      "trades": 60,
+      "trades_per_week": 1.19,
+      "win_rate_pct": 45.0,
+      "end_equity": 114.78,
+      "net_pnl_usd": 14.78,
+      "cagr_pct": 15.29,
+      "profit_factor": 1.41,
+      "max_dd_pct": 8.54,
+      "losing_streak": 4,
+      "fee_usd": 2.45,
+      "funding_usd": 1.04,
+      "win_months": "7/10",
+      "signals_skipped_unfilled": 2,
+      "floor_hit": false,
+      "floor_net_usd": 14.78,
+      "per_symbol": {
+        "XAG": {
+          "trades": 60,
+          "win_rate_pct": 45.0,
+          "net_pnl_usd": 14.78
+        }
+      },
+      "is_pf": 1.07,
+      "is_net_pnl": 1.96,
+      "oos_pf": 2.43,
+      "oos_net_pnl": 12.58,
+      "oos_dd_pct": 4.29,
+      "symbol": "XAG",
+      "variant": "M5a_USSessionGuard",
+      "valid_days": 353.7
+    },
+    {
+      "label": "TSLA_Raw_24x7",
+      "trades": 56,
+      "trades_per_week": 1.18,
+      "win_rate_pct": 35.7,
+      "end_equity": 96.61,
+      "net_pnl_usd": -3.39,
+      "cagr_pct": -3.71,
+      "profit_factor": 0.91,
+      "max_dd_pct": 8.95,
+      "losing_streak": 6,
+      "fee_usd": 3.06,
+      "funding_usd": 1.19,
+      "win_months": "5/11",
+      "signals_skipped_unfilled": 0,
+      "floor_hit": false,
+      "floor_net_usd": -3.39,
+      "per_symbol": {
+        "TSLA": {
+          "trades": 56,
+          "win_rate_pct": 35.7,
+          "net_pnl_usd": -3.39
+        }
+      },
+      "is_pf": 0.88,
+      "is_net_pnl": -3.11,
+      "oos_pf": 1.05,
+      "oos_net_pnl": 0.61,
+      "oos_dd_pct": 4.09,
+      "symbol": "TSLA",
+      "variant": "Raw_24x7",
+      "valid_days": 332.7
+    },
+    {
+      "label": "TSLA_M5a_24x7",
+      "trades": 47,
+      "trades_per_week": 0.99,
+      "win_rate_pct": 40.4,
+      "end_equity": 99.82,
+      "net_pnl_usd": -0.18,
+      "cagr_pct": -0.2,
+      "profit_factor": 0.99,
+      "max_dd_pct": 7.43,
+      "losing_streak": 5,
+      "fee_usd": 2.56,
+      "funding_usd": 0.95,
+      "win_months": "5/11",
+      "signals_skipped_unfilled": 0,
+      "floor_hit": false,
+      "floor_net_usd": -0.18,
+      "per_symbol": {
+        "TSLA": {
+          "trades": 47,
+          "win_rate_pct": 40.4,
+          "net_pnl_usd": -0.18
+        }
+      },
+      "is_pf": 1.03,
+      "is_net_pnl": 0.65,
+      "oos_pf": 0.93,
+      "oos_net_pnl": -0.79,
+      "oos_dd_pct": 3.78,
+      "symbol": "TSLA",
+      "variant": "M5a_24x7",
+      "valid_days": 332.7
+    },
+    {
+      "label": "TSLA_M5a_NoSatSun",
+      "trades": 46,
+      "trades_per_week": 0.97,
+      "win_rate_pct": 39.1,
+      "end_equity": 98.3,
+      "net_pnl_usd": -1.7,
+      "cagr_pct": -1.86,
+      "profit_factor": 0.94,
+      "max_dd_pct": 7.43,
+      "losing_streak": 5,
+      "fee_usd": 2.49,
+      "funding_usd": 0.89,
+      "win_months": "4/11",
+      "signals_skipped_unfilled": 0,
+      "floor_hit": false,
+      "floor_net_usd": -1.7,
+      "per_symbol": {
+        "TSLA": {
+          "trades": 46,
+          "win_rate_pct": 39.1,
+          "net_pnl_usd": -1.7
+        }
+      },
+      "is_pf": 1.03,
+      "is_net_pnl": 0.65,
+      "oos_pf": 0.78,
+      "oos_net_pnl": -2.31,
+      "oos_dd_pct": 4.59,
+      "symbol": "TSLA",
+      "variant": "M5a_NoSatSun",
+      "valid_days": 332.7
+    },
+    {
+      "label": "TSLA_M5a_USSessionGuard",
+      "trades": 42,
+      "trades_per_week": 0.88,
+      "win_rate_pct": 31.0,
+      "end_equity": 91.49,
+      "net_pnl_usd": -8.51,
+      "cagr_pct": -9.3,
+      "profit_factor": 0.72,
+      "max_dd_pct": 12.07,
+      "losing_streak": 6,
+      "fee_usd": 2.12,
+      "funding_usd": 0.8,
+      "win_months": "3/11",
+      "signals_skipped_unfilled": 1,
+      "floor_hit": false,
+      "floor_net_usd": -8.51,
+      "per_symbol": {
+        "TSLA": {
+          "trades": 42,
+          "win_rate_pct": 31.0,
+          "net_pnl_usd": -8.51
+        }
+      },
+      "is_pf": 0.96,
+      "is_net_pnl": -0.68,
+      "oos_pf": 0.35,
+      "oos_net_pnl": -7.96,
+      "oos_dd_pct": 7.96,
+      "symbol": "TSLA",
+      "variant": "M5a_USSessionGuard",
+      "valid_days": 332.7
+    },
+    {
+      "label": "MSTR_Raw_24x7",
+      "trades": 71,
+      "trades_per_week": 1.55,
+      "win_rate_pct": 40.8,
+      "end_equity": 105.34,
+      "net_pnl_usd": 5.34,
+      "cagr_pct": 6.1,
+      "profit_factor": 1.12,
+      "max_dd_pct": 9.83,
+      "losing_streak": 7,
+      "fee_usd": 2.16,
+      "funding_usd": 0.66,
+      "win_months": "7/11",
+      "signals_skipped_unfilled": 1,
+      "floor_hit": false,
+      "floor_net_usd": 5.34,
+      "per_symbol": {
+        "MSTR": {
+          "trades": 71,
+          "win_rate_pct": 40.8,
+          "net_pnl_usd": 5.34
+        }
+      },
+      "is_pf": 1.0,
+      "is_net_pnl": -0.04,
+      "oos_pf": 1.51,
+      "oos_net_pnl": 5.37,
+      "oos_dd_pct": 3.09,
+      "symbol": "MSTR",
+      "variant": "Raw_24x7",
+      "valid_days": 320.7
+    },
+    {
+      "label": "MSTR_M5a_24x7",
+      "trades": 59,
+      "trades_per_week": 1.29,
+      "win_rate_pct": 37.3,
+      "end_equity": 95.64,
+      "net_pnl_usd": -4.36,
+      "cagr_pct": -4.95,
+      "profit_factor": 0.88,
+      "max_dd_pct": 13.26,
+      "losing_streak": 6,
+      "fee_usd": 1.7,
+      "funding_usd": 0.49,
+      "win_months": "4/11",
+      "signals_skipped_unfilled": 1,
+      "floor_hit": false,
+      "floor_net_usd": -4.36,
+      "per_symbol": {
+        "MSTR": {
+          "trades": 59,
+          "win_rate_pct": 37.3,
+          "net_pnl_usd": -4.36
+        }
+      },
+      "is_pf": 0.81,
+      "is_net_pnl": -5.42,
+      "oos_pf": 1.11,
+      "oos_net_pnl": 1.03,
+      "oos_dd_pct": 4.09,
+      "symbol": "MSTR",
+      "variant": "M5a_24x7",
+      "valid_days": 320.7
+    },
+    {
+      "label": "MSTR_M5a_NoSatSun",
+      "trades": 54,
+      "trades_per_week": 1.18,
+      "win_rate_pct": 38.9,
+      "end_equity": 98.71,
+      "net_pnl_usd": -1.29,
+      "cagr_pct": -1.47,
+      "profit_factor": 0.96,
+      "max_dd_pct": 11.2,
+      "losing_streak": 6,
+      "fee_usd": 1.42,
+      "funding_usd": 0.45,
+      "win_months": "3/10",
+      "signals_skipped_unfilled": 0,
+      "floor_hit": false,
+      "floor_net_usd": -1.29,
+      "per_symbol": {
+        "MSTR": {
+          "trades": 54,
+          "win_rate_pct": 38.9,
+          "net_pnl_usd": -1.29
+        }
+      },
+      "is_pf": 0.85,
+      "is_net_pnl": -3.91,
+      "oos_pf": 1.33,
+      "oos_net_pnl": 2.75,
+      "oos_dd_pct": 2.03,
+      "symbol": "MSTR",
+      "variant": "M5a_NoSatSun",
+      "valid_days": 320.7
+    },
+    {
+      "label": "MSTR_M5a_USSessionGuard",
+      "trades": 43,
+      "trades_per_week": 0.94,
+      "win_rate_pct": 37.2,
+      "end_equity": 99.25,
+      "net_pnl_usd": -0.75,
+      "cagr_pct": -0.85,
+      "profit_factor": 0.97,
+      "max_dd_pct": 8.07,
+      "losing_streak": 5,
+      "fee_usd": 1.0,
+      "funding_usd": 0.37,
+      "win_months": "5/10",
+      "signals_skipped_unfilled": 1,
+      "floor_hit": false,
+      "floor_net_usd": -0.75,
+      "per_symbol": {
+        "MSTR": {
+          "trades": 43,
+          "win_rate_pct": 37.2,
+          "net_pnl_usd": -0.75
+        }
+      },
+      "is_pf": 0.75,
+      "is_net_pnl": -5.59,
+      "oos_pf": 1.97,
+      "oos_net_pnl": 5.13,
+      "oos_dd_pct": 1.03,
+      "symbol": "MSTR",
+      "variant": "M5a_USSessionGuard",
+      "valid_days": 320.7
+    },
+    {
+      "label": "NVDA_Raw_24x7",
+      "trades": 51,
+      "trades_per_week": 1.29,
+      "win_rate_pct": 49.0,
+      "end_equity": 112.65,
+      "net_pnl_usd": 12.65,
+      "cagr_pct": 17.08,
+      "profit_factor": 1.45,
+      "max_dd_pct": 8.51,
+      "losing_streak": 5,
+      "fee_usd": 2.44,
+      "funding_usd": 1.08,
+      "win_months": "5/9",
+      "signals_skipped_unfilled": 2,
+      "floor_hit": false,
+      "floor_net_usd": 12.65,
+      "per_symbol": {
+        "NVDA": {
+          "trades": 51,
+          "win_rate_pct": 49.0,
+          "net_pnl_usd": 12.65
+        }
+      },
+      "is_pf": 0.95,
+      "is_net_pnl": -1.03,
+      "oos_pf": 2.57,
+      "oos_net_pnl": 13.71,
+      "oos_dd_pct": 2.01,
+      "symbol": "NVDA",
+      "variant": "Raw_24x7",
+      "valid_days": 275.7
+    },
+    {
+      "label": "NVDA_M5a_24x7",
+      "trades": 44,
+      "trades_per_week": 1.12,
+      "win_rate_pct": 54.5,
+      "end_equity": 118.41,
+      "net_pnl_usd": 18.41,
+      "cagr_pct": 25.07,
+      "profit_factor": 1.82,
+      "max_dd_pct": 7.35,
+      "losing_streak": 4,
+      "fee_usd": 1.99,
+      "funding_usd": 0.99,
+      "win_months": "7/9",
+      "signals_skipped_unfilled": 2,
+      "floor_hit": false,
+      "floor_net_usd": 18.41,
+      "per_symbol": {
+        "NVDA": {
+          "trades": 44,
+          "win_rate_pct": 54.5,
+          "net_pnl_usd": 18.41
+        }
+      },
+      "is_pf": 1.31,
+      "is_net_pnl": 4.05,
+      "oos_pf": 2.57,
+      "oos_net_pnl": 13.71,
+      "oos_dd_pct": 2.01,
+      "symbol": "NVDA",
+      "variant": "M5a_24x7",
+      "valid_days": 275.7
+    },
+    {
+      "label": "NVDA_M5a_NoSatSun",
+      "trades": 41,
+      "trades_per_week": 1.04,
+      "win_rate_pct": 51.2,
+      "end_equity": 112.36,
+      "net_pnl_usd": 12.36,
+      "cagr_pct": 16.68,
+      "profit_factor": 1.56,
+      "max_dd_pct": 7.35,
+      "losing_streak": 4,
+      "fee_usd": 1.85,
+      "funding_usd": 0.97,
+      "win_months": "7/9",
+      "signals_skipped_unfilled": 2,
+      "floor_hit": false,
+      "floor_net_usd": 12.36,
+      "per_symbol": {
+        "NVDA": {
+          "trades": 41,
+          "win_rate_pct": 51.2,
+          "net_pnl_usd": 12.36
+        }
+      },
+      "is_pf": 1.31,
+      "is_net_pnl": 4.05,
+      "oos_pf": 1.92,
+      "oos_net_pnl": 7.75,
+      "oos_dd_pct": 4.08,
+      "symbol": "NVDA",
+      "variant": "M5a_NoSatSun",
+      "valid_days": 275.7
+    },
+    {
+      "label": "NVDA_M5a_USSessionGuard",
+      "trades": 37,
+      "trades_per_week": 0.94,
+      "win_rate_pct": 48.6,
+      "end_equity": 110.61,
+      "net_pnl_usd": 10.61,
+      "cagr_pct": 14.28,
+      "profit_factor": 1.52,
+      "max_dd_pct": 10.06,
+      "losing_streak": 4,
+      "fee_usd": 1.62,
+      "funding_usd": 0.91,
+      "win_months": "6/9",
+      "signals_skipped_unfilled": 2,
+      "floor_hit": false,
+      "floor_net_usd": 10.61,
+      "per_symbol": {
+        "NVDA": {
+          "trades": 37,
+          "win_rate_pct": 48.6,
+          "net_pnl_usd": 10.61
+        }
+      },
+      "is_pf": 0.95,
+      "is_net_pnl": -0.74,
+      "oos_pf": 2.72,
+      "oos_net_pnl": 11.32,
+      "oos_dd_pct": 1.04,
+      "symbol": "NVDA",
+      "variant": "M5a_USSessionGuard",
+      "valid_days": 275.7
+    },
+    {
+      "label": "CL_Raw_24x7",
+      "trades": 72,
+      "trades_per_week": 1.87,
+      "win_rate_pct": 40.3,
+      "end_equity": 106.72,
+      "net_pnl_usd": 6.72,
+      "cagr_pct": 9.2,
+      "profit_factor": 1.15,
+      "max_dd_pct": 9.15,
+      "losing_streak": 6,
+      "fee_usd": 3.38,
+      "funding_usd": 1.05,
+      "win_months": "3/9",
+      "signals_skipped_unfilled": 6,
+      "floor_hit": false,
+      "floor_net_usd": 6.72,
+      "per_symbol": {
+        "CL": {
+          "trades": 72,
+          "win_rate_pct": 40.3,
+          "net_pnl_usd": 6.72
+        }
+      },
+      "is_pf": 1.05,
+      "is_net_pnl": 1.55,
+      "oos_pf": 1.36,
+      "oos_net_pnl": 5.08,
+      "oos_dd_pct": 5.22,
+      "symbol": "CL",
+      "variant": "Raw_24x7",
+      "valid_days": 269.7
+    },
+    {
+      "label": "CL_M5a_24x7",
+      "trades": 57,
+      "trades_per_week": 1.48,
+      "win_rate_pct": 35.1,
+      "end_equity": 99.0,
+      "net_pnl_usd": -1.0,
+      "cagr_pct": -1.35,
+      "profit_factor": 0.97,
+      "max_dd_pct": 11.1,
+      "losing_streak": 8,
+      "fee_usd": 2.53,
+      "funding_usd": 0.78,
+      "win_months": "3/9",
+      "signals_skipped_unfilled": 6,
+      "floor_hit": false,
+      "floor_net_usd": -1.0,
+      "per_symbol": {
+        "CL": {
+          "trades": 57,
+          "win_rate_pct": 35.1,
+          "net_pnl_usd": -1.0
+        }
+      },
+      "is_pf": 0.79,
+      "is_net_pnl": -6.02,
+      "oos_pf": 1.52,
+      "oos_net_pnl": 5.29,
+      "oos_dd_pct": 3.3,
+      "symbol": "CL",
+      "variant": "M5a_24x7",
+      "valid_days": 269.7
+    },
+    {
+      "label": "CL_M5a_NoSatSun",
+      "trades": 47,
+      "trades_per_week": 1.22,
+      "win_rate_pct": 40.4,
+      "end_equity": 108.02,
+      "net_pnl_usd": 8.02,
+      "cagr_pct": 11.01,
+      "profit_factor": 1.26,
+      "max_dd_pct": 7.11,
+      "losing_streak": 7,
+      "fee_usd": 2.11,
+      "funding_usd": 0.71,
+      "win_months": "5/8",
+      "signals_skipped_unfilled": 6,
+      "floor_hit": false,
+      "floor_net_usd": 8.02,
+      "per_symbol": {
+        "CL": {
+          "trades": 47,
+          "win_rate_pct": 40.4,
+          "net_pnl_usd": 8.02
+        }
+      },
+      "is_pf": 1.13,
+      "is_net_pnl": 2.56,
+      "oos_pf": 1.52,
+      "oos_net_pnl": 5.29,
+      "oos_dd_pct": 3.3,
+      "symbol": "CL",
+      "variant": "M5a_NoSatSun",
+      "valid_days": 269.7
+    },
+    {
+      "label": "CL_M5a_USSessionGuard",
+      "trades": 41,
+      "trades_per_week": 1.06,
+      "win_rate_pct": 46.3,
+      "end_equity": 114.46,
+      "net_pnl_usd": 14.46,
+      "cagr_pct": 20.05,
+      "profit_factor": 1.59,
+      "max_dd_pct": 5.08,
+      "losing_streak": 5,
+      "fee_usd": 1.81,
+      "funding_usd": 0.72,
+      "win_months": "6/8",
+      "signals_skipped_unfilled": 6,
+      "floor_hit": false,
+      "floor_net_usd": 14.46,
+      "per_symbol": {
+        "CL": {
+          "trades": 41,
+          "win_rate_pct": 46.3,
+          "net_pnl_usd": 14.46
+        }
+      },
+      "is_pf": 1.39,
+      "is_net_pnl": 6.29,
+      "oos_pf": 1.96,
+      "oos_net_pnl": 7.68,
+      "oos_dd_pct": 2.22,
+      "symbol": "CL",
+      "variant": "M5a_USSessionGuard",
+      "valid_days": 269.7
+    },
+    {
+      "label": "CL_M5a_TightSL050_G2",
+      "trades": 41,
+      "trades_per_week": 1.06,
+      "win_rate_pct": 46.3,
+      "end_equity": 114.46,
+      "net_pnl_usd": 14.46,
+      "cagr_pct": 20.05,
+      "profit_factor": 1.59,
+      "max_dd_pct": 5.08,
+      "losing_streak": 5,
+      "fee_usd": 1.81,
+      "funding_usd": 0.72,
+      "win_months": "6/8",
+      "signals_skipped_unfilled": 6,
+      "floor_hit": false,
+      "floor_net_usd": 14.46,
+      "per_symbol": {
+        "CL": {
+          "trades": 41,
+          "win_rate_pct": 46.3,
+          "net_pnl_usd": 14.46
+        }
+      },
+      "is_pf": 1.39,
+      "is_net_pnl": 6.29,
+      "oos_pf": 1.96,
+      "oos_net_pnl": 7.68,
+      "oos_dd_pct": 2.22,
+      "symbol": "CL",
+      "variant": "M5a_TightSL050_G2",
+      "valid_days": 269.7
+    },
+    {
+      "label": "QQQ_Raw_24x7",
+      "trades": 18,
+      "trades_per_week": 0.48,
+      "win_rate_pct": 38.9,
+      "end_equity": 99.01,
+      "net_pnl_usd": -0.99,
+      "cagr_pct": -1.36,
+      "profit_factor": 0.91,
+      "max_dd_pct": 4.15,
+      "losing_streak": 4,
+      "fee_usd": 1.08,
+      "funding_usd": 0.35,
+      "win_months": "2/6",
+      "signals_skipped_unfilled": 1,
+      "floor_hit": false,
+      "floor_net_usd": -0.99,
+      "per_symbol": {
+        "QQQ": {
+          "trades": 18,
+          "win_rate_pct": 38.9,
+          "net_pnl_usd": -0.99
+        }
+      },
+      "is_pf": 0.59,
+      "is_net_pnl": -1.32,
+      "oos_pf": 1.05,
+      "oos_net_pnl": 0.42,
+      "oos_dd_pct": 4.08,
+      "symbol": "QQQ",
+      "variant": "Raw_24x7",
+      "valid_days": 264.7
+    },
+    {
+      "label": "QQQ_M5a_24x7",
+      "trades": 14,
+      "trades_per_week": 0.37,
+      "win_rate_pct": 42.9,
+      "end_equity": 100.56,
+      "net_pnl_usd": 0.56,
+      "cagr_pct": 0.77,
+      "profit_factor": 1.07,
+      "max_dd_pct": 3.18,
+      "losing_streak": 3,
+      "fee_usd": 0.85,
+      "funding_usd": 0.27,
+      "win_months": "2/5",
+      "signals_skipped_unfilled": 1,
+      "floor_hit": false,
+      "floor_net_usd": 0.56,
+      "per_symbol": {
+        "QQQ": {
+          "trades": 14,
+          "win_rate_pct": 42.9,
+          "net_pnl_usd": 0.56
+        }
+      },
+      "is_pf": 0.99,
+      "is_net_pnl": -0.03,
+      "oos_pf": 1.09,
+      "oos_net_pnl": 0.59,
+      "oos_dd_pct": 3.04,
+      "symbol": "QQQ",
+      "variant": "M5a_24x7",
+      "valid_days": 264.7
+    },
+    {
+      "label": "QQQ_M5a_NoSatSun",
+      "trades": 14,
+      "trades_per_week": 0.37,
+      "win_rate_pct": 42.9,
+      "end_equity": 100.56,
+      "net_pnl_usd": 0.56,
+      "cagr_pct": 0.77,
+      "profit_factor": 1.07,
+      "max_dd_pct": 3.18,
+      "losing_streak": 3,
+      "fee_usd": 0.85,
+      "funding_usd": 0.27,
+      "win_months": "2/5",
+      "signals_skipped_unfilled": 1,
+      "floor_hit": false,
+      "floor_net_usd": 0.56,
+      "per_symbol": {
+        "QQQ": {
+          "trades": 14,
+          "win_rate_pct": 42.9,
+          "net_pnl_usd": 0.56
+        }
+      },
+      "is_pf": 0.99,
+      "is_net_pnl": -0.03,
+      "oos_pf": 1.09,
+      "oos_net_pnl": 0.59,
+      "oos_dd_pct": 3.04,
+      "symbol": "QQQ",
+      "variant": "M5a_NoSatSun",
+      "valid_days": 264.7
+    },
+    {
+      "label": "QQQ_M5a_USSessionGuard",
+      "trades": 14,
+      "trades_per_week": 0.37,
+      "win_rate_pct": 42.9,
+      "end_equity": 100.56,
+      "net_pnl_usd": 0.56,
+      "cagr_pct": 0.77,
+      "profit_factor": 1.07,
+      "max_dd_pct": 3.18,
+      "losing_streak": 3,
+      "fee_usd": 0.85,
+      "funding_usd": 0.27,
+      "win_months": "2/5",
+      "signals_skipped_unfilled": 1,
+      "floor_hit": false,
+      "floor_net_usd": 0.56,
+      "per_symbol": {
+        "QQQ": {
+          "trades": 14,
+          "win_rate_pct": 42.9,
+          "net_pnl_usd": 0.56
+        }
+      },
+      "is_pf": 0.99,
+      "is_net_pnl": -0.03,
+      "oos_pf": 1.09,
+      "oos_net_pnl": 0.59,
+      "oos_dd_pct": 3.04,
+      "symbol": "QQQ",
+      "variant": "M5a_USSessionGuard",
+      "valid_days": 264.7
+    },
+    {
+      "label": "QQQ_M5a_TightSL050_G2",
+      "trades": 29,
+      "trades_per_week": 0.77,
+      "win_rate_pct": 37.9,
+      "end_equity": 97.06,
+      "net_pnl_usd": -2.94,
+      "cagr_pct": -4.03,
+      "profit_factor": 0.85,
+      "max_dd_pct": 8.03,
+      "losing_streak": 6,
+      "fee_usd": 2.58,
+      "funding_usd": 1.08,
+      "win_months": "3/9",
+      "signals_skipped_unfilled": 3,
+      "floor_hit": false,
+      "floor_net_usd": -2.94,
+      "per_symbol": {
+        "QQQ": {
+          "trades": 29,
+          "win_rate_pct": 37.9,
+          "net_pnl_usd": -2.94
+        }
+      },
+      "is_pf": 0.77,
+      "is_net_pnl": -2.73,
+      "oos_pf": 1.0,
+      "oos_net_pnl": -0.02,
+      "oos_dd_pct": 3.06,
+      "symbol": "QQQ",
+      "variant": "M5a_TightSL050_G2",
+      "valid_days": 264.7
+    },
+    {
+      "label": "MU_Raw_24x7",
+      "trades": 69,
+      "trades_per_week": 1.83,
+      "win_rate_pct": 37.7,
+      "end_equity": 103.15,
+      "net_pnl_usd": 3.15,
+      "cagr_pct": 4.39,
+      "profit_factor": 1.08,
+      "max_dd_pct": 7.78,
+      "losing_streak": 6,
+      "fee_usd": 2.49,
+      "funding_usd": 0.58,
+      "win_months": "6/10",
+      "signals_skipped_unfilled": 5,
+      "floor_hit": false,
+      "floor_net_usd": 3.15,
+      "per_symbol": {
+        "MU": {
+          "trades": 69,
+          "win_rate_pct": 37.7,
+          "net_pnl_usd": 3.15
+        }
+      },
+      "is_pf": 1.04,
+      "is_net_pnl": 1.36,
+      "oos_pf": 1.37,
+      "oos_net_pnl": 3.64,
+      "oos_dd_pct": 5.11,
+      "symbol": "MU",
+      "variant": "Raw_24x7",
+      "valid_days": 263.7
+    },
+    {
+      "label": "MU_M5a_24x7",
+      "trades": 50,
+      "trades_per_week": 1.33,
+      "win_rate_pct": 38.0,
+      "end_equity": 105.28,
+      "net_pnl_usd": 5.28,
+      "cagr_pct": 7.38,
+      "profit_factor": 1.17,
+      "max_dd_pct": 8.26,
+      "losing_streak": 6,
+      "fee_usd": 1.89,
+      "funding_usd": 0.41,
+      "win_months": "7/10",
+      "signals_skipped_unfilled": 6,
+      "floor_hit": false,
+      "floor_net_usd": 5.28,
+      "per_symbol": {
+        "MU": {
+          "trades": 50,
+          "win_rate_pct": 38.0,
+          "net_pnl_usd": 5.28
+        }
+      },
+      "is_pf": 1.34,
+      "is_net_pnl": 7.48,
+      "oos_pf": 0.96,
+      "oos_net_pnl": -0.34,
+      "oos_dd_pct": 5.34,
+      "symbol": "MU",
+      "variant": "M5a_24x7",
+      "valid_days": 263.7
+    },
+    {
+      "label": "MU_M5a_NoSatSun",
+      "trades": 45,
+      "trades_per_week": 1.19,
+      "win_rate_pct": 40.0,
+      "end_equity": 107.98,
+      "net_pnl_usd": 7.98,
+      "cagr_pct": 11.21,
+      "profit_factor": 1.3,
+      "max_dd_pct": 6.94,
+      "losing_streak": 5,
+      "fee_usd": 1.56,
+      "funding_usd": 0.39,
+      "win_months": "7/10",
+      "signals_skipped_unfilled": 6,
+      "floor_hit": false,
+      "floor_net_usd": 7.98,
+      "per_symbol": {
+        "MU": {
+          "trades": 45,
+          "win_rate_pct": 40.0,
+          "net_pnl_usd": 7.98
+        }
+      },
+      "is_pf": 1.46,
+      "is_net_pnl": 8.81,
+      "oos_pf": 1.08,
+      "oos_net_pnl": 0.64,
+      "oos_dd_pct": 4.38,
+      "symbol": "MU",
+      "variant": "M5a_NoSatSun",
+      "valid_days": 263.7
+    },
+    {
+      "label": "MU_M5a_USSessionGuard",
+      "trades": 37,
+      "trades_per_week": 0.98,
+      "win_rate_pct": 32.4,
+      "end_equity": 101.54,
+      "net_pnl_usd": 1.54,
+      "cagr_pct": 2.14,
+      "profit_factor": 1.06,
+      "max_dd_pct": 8.31,
+      "losing_streak": 6,
+      "fee_usd": 1.01,
+      "funding_usd": 0.29,
+      "win_months": "6/10",
+      "signals_skipped_unfilled": 6,
+      "floor_hit": false,
+      "floor_net_usd": 1.54,
+      "per_symbol": {
+        "MU": {
+          "trades": 37,
+          "win_rate_pct": 32.4,
+          "net_pnl_usd": 1.54
+        }
+      },
+      "is_pf": 1.08,
+      "is_net_pnl": 1.48,
+      "oos_pf": 1.27,
+      "oos_net_pnl": 1.65,
+      "oos_dd_pct": 3.38,
+      "symbol": "MU",
+      "variant": "M5a_USSessionGuard",
+      "valid_days": 263.7
+    },
+    {
+      "label": "SNDK_Raw_24x7",
+      "trades": 96,
+      "trades_per_week": 2.55,
+      "win_rate_pct": 34.4,
+      "end_equity": 92.7,
+      "net_pnl_usd": -7.3,
+      "cagr_pct": -9.96,
+      "profit_factor": 0.87,
+      "max_dd_pct": 14.15,
+      "losing_streak": 12,
+      "fee_usd": 2.53,
+      "funding_usd": 0.58,
+      "win_months": "3/10",
+      "signals_skipped_unfilled": 7,
+      "floor_hit": false,
+      "floor_net_usd": -7.3,
+      "per_symbol": {
+        "SNDK": {
+          "trades": 96,
+          "win_rate_pct": 34.4,
+          "net_pnl_usd": -7.3
+        }
+      },
+      "is_pf": 0.83,
+      "is_net_pnl": -5.97,
+      "oos_pf": 0.91,
+      "oos_net_pnl": -2.08,
+      "oos_dd_pct": 10.14,
+      "symbol": "SNDK",
+      "variant": "Raw_24x7",
+      "valid_days": 263.7
+    },
+    {
+      "label": "SNDK_M5a_24x7",
+      "trades": 78,
+      "trades_per_week": 2.07,
+      "win_rate_pct": 34.6,
+      "end_equity": 94.85,
+      "net_pnl_usd": -5.15,
+      "cagr_pct": -7.06,
+      "profit_factor": 0.89,
+      "max_dd_pct": 10.41,
+      "losing_streak": 7,
+      "fee_usd": 2.0,
+      "funding_usd": 0.49,
+      "win_months": "3/9",
+      "signals_skipped_unfilled": 5,
+      "floor_hit": false,
+      "floor_net_usd": -5.15,
+      "per_symbol": {
+        "SNDK": {
+          "trades": 78,
+          "win_rate_pct": 34.6,
+          "net_pnl_usd": -5.15
+        }
+      },
+      "is_pf": 0.88,
+      "is_net_pnl": -3.26,
+      "oos_pf": 0.92,
+      "oos_net_pnl": -1.7,
+      "oos_dd_pct": 7.5,
+      "symbol": "SNDK",
+      "variant": "M5a_24x7",
+      "valid_days": 263.7
+    },
+    {
+      "label": "SNDK_M5a_NoSatSun",
+      "trades": 70,
+      "trades_per_week": 1.86,
+      "win_rate_pct": 35.7,
+      "end_equity": 98.46,
+      "net_pnl_usd": -1.54,
+      "cagr_pct": -2.13,
+      "profit_factor": 0.96,
+      "max_dd_pct": 8.21,
+      "losing_streak": 8,
+      "fee_usd": 1.63,
+      "funding_usd": 0.45,
+      "win_months": "3/8",
+      "signals_skipped_unfilled": 6,
+      "floor_hit": false,
+      "floor_net_usd": -1.54,
+      "per_symbol": {
+        "SNDK": {
+          "trades": 70,
+          "win_rate_pct": 35.7,
+          "net_pnl_usd": -1.54
+        }
+      },
+      "is_pf": 0.98,
+      "is_net_pnl": -0.5,
+      "oos_pf": 0.98,
+      "oos_net_pnl": -0.27,
+      "oos_dd_pct": 7.53,
+      "symbol": "SNDK",
+      "variant": "M5a_NoSatSun",
+      "valid_days": 263.7
+    },
+    {
+      "label": "SNDK_M5a_USSessionGuard",
+      "trades": 55,
+      "trades_per_week": 1.46,
+      "win_rate_pct": 36.4,
+      "end_equity": 95.69,
+      "net_pnl_usd": -4.31,
+      "cagr_pct": -5.92,
+      "profit_factor": 0.86,
+      "max_dd_pct": 9.36,
+      "losing_streak": 7,
+      "fee_usd": 1.12,
+      "funding_usd": 0.38,
+      "win_months": "4/8",
+      "signals_skipped_unfilled": 6,
+      "floor_hit": false,
+      "floor_net_usd": -4.31,
+      "per_symbol": {
+        "SNDK": {
+          "trades": 55,
+          "win_rate_pct": 36.4,
+          "net_pnl_usd": -4.31
+        }
+      },
+      "is_pf": 0.84,
+      "is_net_pnl": -2.86,
+      "oos_pf": 0.88,
+      "oos_net_pnl": -1.59,
+      "oos_dd_pct": 6.98,
+      "symbol": "SNDK",
+      "variant": "M5a_USSessionGuard",
+      "valid_days": 263.7
+    },
+    {
+      "label": "SOXL_Raw_24x7",
+      "trades": 52,
+      "trades_per_week": 1.61,
+      "win_rate_pct": 34.6,
+      "end_equity": 99.67,
+      "net_pnl_usd": -0.33,
+      "cagr_pct": -0.53,
+      "profit_factor": 0.99,
+      "max_dd_pct": 11.05,
+      "losing_streak": 7,
+      "fee_usd": 1.26,
+      "funding_usd": 0.29,
+      "win_months": "4/9",
+      "signals_skipped_unfilled": 1,
+      "floor_hit": false,
+      "floor_net_usd": -0.33,
+      "per_symbol": {
+        "SOXL": {
+          "trades": 52,
+          "win_rate_pct": 34.6,
+          "net_pnl_usd": -0.33
+        }
+      },
+      "is_pf": 1.07,
+      "is_net_pnl": 1.82,
+      "oos_pf": 0.79,
+      "oos_net_pnl": -2.13,
+      "oos_dd_pct": 4.89,
+      "symbol": "SOXL",
+      "variant": "Raw_24x7",
+      "valid_days": 225.7
+    },
+    {
+      "label": "SOXL_M5a_24x7",
+      "trades": 44,
+      "trades_per_week": 1.36,
+      "win_rate_pct": 31.8,
+      "end_equity": 96.76,
+      "net_pnl_usd": -3.24,
+      "cagr_pct": -5.19,
+      "profit_factor": 0.89,
+      "max_dd_pct": 9.21,
+      "losing_streak": 5,
+      "fee_usd": 1.09,
+      "funding_usd": 0.25,
+      "win_months": "2/9",
+      "signals_skipped_unfilled": 1,
+      "floor_hit": false,
+      "floor_net_usd": -3.24,
+      "per_symbol": {
+        "SOXL": {
+          "trades": 44,
+          "win_rate_pct": 31.8,
+          "net_pnl_usd": -3.24
+        }
+      },
+      "is_pf": 1.06,
+      "is_net_pnl": 1.17,
+      "oos_pf": 0.53,
+      "oos_net_pnl": -4.39,
+      "oos_dd_pct": 4.89,
+      "symbol": "SOXL",
+      "variant": "M5a_24x7",
+      "valid_days": 225.7
+    },
+    {
+      "label": "SOXL_M5a_NoSatSun",
+      "trades": 40,
+      "trades_per_week": 1.24,
+      "win_rate_pct": 35.0,
+      "end_equity": 100.7,
+      "net_pnl_usd": 0.7,
+      "cagr_pct": 1.13,
+      "profit_factor": 1.03,
+      "max_dd_pct": 7.04,
+      "losing_streak": 4,
+      "fee_usd": 0.93,
+      "funding_usd": 0.21,
+      "win_months": "4/9",
+      "signals_skipped_unfilled": 0,
+      "floor_hit": false,
+      "floor_net_usd": 0.7,
+      "per_symbol": {
+        "SOXL": {
+          "trades": 40,
+          "win_rate_pct": 35.0,
+          "net_pnl_usd": 0.7
+        }
+      },
+      "is_pf": 1.21,
+      "is_net_pnl": 3.57,
+      "oos_pf": 0.69,
+      "oos_net_pnl": -2.82,
+      "oos_dd_pct": 3.98,
+      "symbol": "SOXL",
+      "variant": "M5a_NoSatSun",
+      "valid_days": 225.7
+    },
+    {
+      "label": "SOXL_M5a_USSessionGuard",
+      "trades": 26,
+      "trades_per_week": 0.81,
+      "win_rate_pct": 42.3,
+      "end_equity": 105.74,
+      "net_pnl_usd": 5.74,
+      "cagr_pct": 9.45,
+      "profit_factor": 1.37,
+      "max_dd_pct": 5.0,
+      "losing_streak": 5,
+      "fee_usd": 0.47,
+      "funding_usd": 0.18,
+      "win_months": "5/8",
+      "signals_skipped_unfilled": 0,
+      "floor_hit": false,
+      "floor_net_usd": 5.74,
+      "per_symbol": {
+        "SOXL": {
+          "trades": 26,
+          "win_rate_pct": 42.3,
+          "net_pnl_usd": 5.74
+        }
+      },
+      "is_pf": 1.81,
+      "is_net_pnl": 8.91,
+      "oos_pf": 0.3,
+      "oos_net_pnl": -2.87,
+      "oos_dd_pct": 2.96,
+      "symbol": "SOXL",
+      "variant": "M5a_USSessionGuard",
+      "valid_days": 225.7
+    }
+  ],
+  "part_b_pure_tradfi_vs_crypto": [
+    {
+      "label": "Crypto_V0_Base3",
+      "trades": 86,
+      "trades_per_week": 2.8,
+      "win_rate_pct": 41.9,
+      "end_equity": 113.72,
+      "net_pnl_usd": 13.72,
+      "cagr_pct": 24.44,
+      "profit_factor": 1.25,
+      "max_dd_pct": 9.23,
+      "losing_streak": 8,
+      "fee_usd": 3.56,
+      "funding_usd": 1.22,
+      "win_months": "4/7",
+      "signals_skipped_unfilled": 3,
+      "floor_hit": false,
+      "floor_net_usd": 13.72,
+      "per_symbol": {
+        "BNB": {
+          "trades": 22,
+          "win_rate_pct": 59.1,
+          "net_pnl_usd": 17.78
+        },
+        "ETH": {
+          "trades": 41,
+          "win_rate_pct": 34.1,
+          "net_pnl_usd": -3.0
+        },
+        "SOL": {
+          "trades": 23,
+          "win_rate_pct": 39.1,
+          "net_pnl_usd": -1.06
+        }
+      },
+      "monthly_pnl": {
+        "2026-06": 0.61,
+        "2026-07": -3.02,
+        "2026-08": 7.17,
+        "2026-09": -1.04,
+        "2026-10": -3.91,
+        "2026-11": 9.72,
+        "2026-12": 4.19
+      }
+    },
+    {
+      "label": "Crypto_U8_NoADA_K2_M5a",
+      "trades": 78,
+      "trades_per_week": 2.54,
+      "win_rate_pct": 39.7,
+      "end_equity": 103.76,
+      "net_pnl_usd": 3.76,
+      "cagr_pct": 6.48,
+      "profit_factor": 1.08,
+      "max_dd_pct": 11.28,
+      "losing_streak": 6,
+      "fee_usd": 2.54,
+      "funding_usd": 0.88,
+      "win_months": "3/7",
+      "signals_skipped_unfilled": 8,
+      "floor_hit": false,
+      "floor_net_usd": 3.76,
+      "per_symbol": {
+        "AVAX": {
+          "trades": 8,
+          "win_rate_pct": 37.5,
+          "net_pnl_usd": -1.08
+        },
+        "BNB": {
+          "trades": 4,
+          "win_rate_pct": 25.0,
+          "net_pnl_usd": -1.89
+        },
+        "DOGE": {
+          "trades": 15,
+          "win_rate_pct": 53.3,
+          "net_pnl_usd": 6.77
+        },
+        "DOT": {
+          "trades": 14,
+          "win_rate_pct": 21.4,
+          "net_pnl_usd": -4.86
+        },
+        "ETH": {
+          "trades": 13,
+          "win_rate_pct": 53.8,
+          "net_pnl_usd": 5.44
+        },
+        "LINK": {
+          "trades": 7,
+          "win_rate_pct": 28.6,
+          "net_pnl_usd": -2.06
+        },
+        "SOL": {
+          "trades": 15,
+          "win_rate_pct": 46.7,
+          "net_pnl_usd": 3.47
+        },
+        "XRP": {
+          "trades": 2,
+          "win_rate_pct": 0.0,
+          "net_pnl_usd": -2.03
+        }
+      },
+      "monthly_pnl": {
+        "2026-06": -2.79,
+        "2026-07": -1.99,
+        "2026-08": 0.47,
+        "2026-09": -1.77,
+        "2026-10": -1.97,
+        "2026-11": 9.46,
+        "2026-12": 2.35
+      }
+    },
+    {
+      "label": "TradFi_Core6_Naive_M5a_G0",
+      "trades": 115,
+      "trades_per_week": 3.75,
+      "win_rate_pct": 45.2,
+      "end_equity": 123.68,
+      "net_pnl_usd": 23.68,
+      "cagr_pct": 43.54,
+      "profit_factor": 1.35,
+      "max_dd_pct": 12.71,
+      "losing_streak": 5,
+      "fee_usd": 5.6,
+      "funding_usd": 2.12,
+      "win_months": "5/8",
+      "signals_skipped_unfilled": 8,
+      "floor_hit": false,
+      "floor_net_usd": 23.68,
+      "per_symbol": {
+        "CL": {
+          "trades": 23,
+          "win_rate_pct": 39.1,
+          "net_pnl_usd": 0.23
+        },
+        "MU": {
+          "trades": 17,
+          "win_rate_pct": 29.4,
+          "net_pnl_usd": -3.16
+        },
+        "NVDA": {
+          "trades": 26,
+          "win_rate_pct": 50.0,
+          "net_pnl_usd": 6.49
+        },
+        "TSLA": {
+          "trades": 16,
+          "win_rate_pct": 43.8,
+          "net_pnl_usd": 1.1
+        },
+        "XAG": {
+          "trades": 25,
+          "win_rate_pct": 60.0,
+          "net_pnl_usd": 17.56
+        },
+        "XAU": {
+          "trades": 8,
+          "win_rate_pct": 37.5,
+          "net_pnl_usd": 1.46
+        }
+      },
+      "monthly_pnl": {
+        "2026-06": -6.82,
+        "2026-07": 3.72,
+        "2026-08": -2.43,
+        "2026-09": -3.12,
+        "2026-10": 10.1,
+        "2026-11": 14.33,
+        "2026-12": 5.78
+      }
+    },
+    {
+      "label": "TradFi_Core6_K2_Std_G0",
+      "trades": 65,
+      "trades_per_week": 2.12,
+      "win_rate_pct": 44.6,
+      "end_equity": 112.47,
+      "net_pnl_usd": 12.47,
+      "cagr_pct": 22.12,
+      "profit_factor": 1.31,
+      "max_dd_pct": 4.24,
+      "losing_streak": 4,
+      "fee_usd": 3.02,
+      "funding_usd": 1.33,
+      "win_months": "4/7",
+      "signals_skipped_unfilled": 5,
+      "floor_hit": false,
+      "floor_net_usd": 12.47,
+      "per_symbol": {
+        "CL": {
+          "trades": 17,
+          "win_rate_pct": 35.3,
+          "net_pnl_usd": -3.4
+        },
+        "MU": {
+          "trades": 10,
+          "win_rate_pct": 30.0,
+          "net_pnl_usd": -2.54
+        },
+        "NVDA": {
+          "trades": 14,
+          "win_rate_pct": 50.0,
+          "net_pnl_usd": 6.54
+        },
+        "TSLA": {
+          "trades": 5,
+          "win_rate_pct": 40.0,
+          "net_pnl_usd": -0.9
+        },
+        "XAG": {
+          "trades": 16,
+          "win_rate_pct": 62.5,
+          "net_pnl_usd": 12.71
+        },
+        "XAU": {
+          "trades": 3,
+          "win_rate_pct": 33.3,
+          "net_pnl_usd": 0.06
+        }
+      },
+      "monthly_pnl": {
+        "2026-06": -1.04,
+        "2026-07": 2.94,
+        "2026-08": -1.1,
+        "2026-09": -2.38,
+        "2026-10": 6.09,
+        "2026-11": 4.5,
+        "2026-12": 3.45
+      }
+    },
+    {
+      "label": "TradFi_Core6_K2_Std_G1",
+      "trades": 56,
+      "trades_per_week": 1.83,
+      "win_rate_pct": 48.2,
+      "end_equity": 116.76,
+      "net_pnl_usd": 16.76,
+      "cagr_pct": 30.15,
+      "profit_factor": 1.5,
+      "max_dd_pct": 4.5,
+      "losing_streak": 4,
+      "fee_usd": 2.67,
+      "funding_usd": 1.29,
+      "win_months": "5/7",
+      "signals_skipped_unfilled": 4,
+      "floor_hit": false,
+      "floor_net_usd": 16.76,
+      "per_symbol": {
+        "CL": {
+          "trades": 12,
+          "win_rate_pct": 41.7,
+          "net_pnl_usd": -0.21
+        },
+        "MU": {
+          "trades": 7,
+          "win_rate_pct": 42.9,
+          "net_pnl_usd": 0.53
+        },
+        "NVDA": {
+          "trades": 13,
+          "win_rate_pct": 46.2,
+          "net_pnl_usd": 4.05
+        },
+        "TSLA": {
+          "trades": 5,
+          "win_rate_pct": 40.0,
+          "net_pnl_usd": -0.91
+        },
+        "XAG": {
+          "trades": 16,
+          "win_rate_pct": 62.5,
+          "net_pnl_usd": 13.28
+        },
+        "XAU": {
+          "trades": 3,
+          "win_rate_pct": 33.3,
+          "net_pnl_usd": 0.02
+        }
+      },
+      "monthly_pnl": {
+        "2026-06": 4.45,
+        "2026-07": 3.11,
+        "2026-08": -1.14,
+        "2026-09": -3.69,
+        "2026-10": 6.36,
+        "2026-11": 4.12,
+        "2026-12": 3.56
+      }
+    },
+    {
+      "label": "TradFi_Core6_K2_Std_G2",
+      "trades": 51,
+      "trades_per_week": 1.66,
+      "win_rate_pct": 39.2,
+      "end_equity": 104.84,
+      "net_pnl_usd": 4.84,
+      "cagr_pct": 8.37,
+      "profit_factor": 1.15,
+      "max_dd_pct": 6.93,
+      "losing_streak": 4,
+      "fee_usd": 2.06,
+      "funding_usd": 1.1,
+      "win_months": "4/7",
+      "signals_skipped_unfilled": 4,
+      "floor_hit": false,
+      "floor_net_usd": 4.84,
+      "per_symbol": {
+        "CL": {
+          "trades": 9,
+          "win_rate_pct": 33.3,
+          "net_pnl_usd": -2.88
+        },
+        "MU": {
+          "trades": 8,
+          "win_rate_pct": 12.5,
+          "net_pnl_usd": -4.43
+        },
+        "NVDA": {
+          "trades": 12,
+          "win_rate_pct": 41.7,
+          "net_pnl_usd": 2.78
+        },
+        "TSLA": {
+          "trades": 5,
+          "win_rate_pct": 20.0,
+          "net_pnl_usd": -3.1
+        },
+        "XAG": {
+          "trades": 15,
+          "win_rate_pct": 60.0,
+          "net_pnl_usd": 11.17
+        },
+        "XAU": {
+          "trades": 2,
+          "win_rate_pct": 50.0,
+          "net_pnl_usd": 1.3
+        }
+      },
+      "monthly_pnl": {
+        "2026-06": -3.62,
+        "2026-07": 0.52,
+        "2026-08": -1.02,
+        "2026-09": -2.81,
+        "2026-10": 4.86,
+        "2026-11": 6.62,
+        "2026-12": 0.28
+      }
+    },
+    {
+      "label": "TradFi_Core6_K2_Scl_G0",
+      "trades": 71,
+      "trades_per_week": 2.32,
+      "win_rate_pct": 42.3,
+      "end_equity": 107.89,
+      "net_pnl_usd": 7.89,
+      "cagr_pct": 13.79,
+      "profit_factor": 1.18,
+      "max_dd_pct": 7.54,
+      "losing_streak": 7,
+      "fee_usd": 3.31,
+      "funding_usd": 1.46,
+      "win_months": "4/7",
+      "signals_skipped_unfilled": 6,
+      "floor_hit": false,
+      "floor_net_usd": 7.89,
+      "per_symbol": {
+        "CL": {
+          "trades": 17,
+          "win_rate_pct": 41.2,
+          "net_pnl_usd": -0.99
+        },
+        "MU": {
+          "trades": 11,
+          "win_rate_pct": 27.3,
+          "net_pnl_usd": -3.6
+        },
+        "NVDA": {
+          "trades": 14,
+          "win_rate_pct": 50.0,
+          "net_pnl_usd": 6.37
+        },
+        "TSLA": {
+          "trades": 6,
+          "win_rate_pct": 33.3,
+          "net_pnl_usd": -1.96
+        },
+        "XAG": {
+          "trades": 18,
+          "win_rate_pct": 50.0,
+          "net_pnl_usd": 7.79
+        },
+        "XAU": {
+          "trades": 5,
+          "win_rate_pct": 40.0,
+          "net_pnl_usd": 0.29
+        }
+      },
+      "monthly_pnl": {
+        "2026-06": -1.04,
+        "2026-07": 2.94,
+        "2026-08": -4.28,
+        "2026-09": -2.1,
+        "2026-10": 4.71,
+        "2026-11": 4.32,
+        "2026-12": 3.34
+      }
+    },
+    {
+      "label": "TradFi_Core6_K2_Scl_G1",
+      "trades": 59,
+      "trades_per_week": 1.92,
+      "win_rate_pct": 40.7,
+      "end_equity": 104.6,
+      "net_pnl_usd": 4.6,
+      "cagr_pct": 7.95,
+      "profit_factor": 1.12,
+      "max_dd_pct": 14.21,
+      "losing_streak": 13,
+      "fee_usd": 2.84,
+      "funding_usd": 1.24,
+      "win_months": "5/7",
+      "signals_skipped_unfilled": 4,
+      "floor_hit": false,
+      "floor_net_usd": 4.6,
+      "per_symbol": {
+        "CL": {
+          "trades": 9,
+          "win_rate_pct": 22.2,
+          "net_pnl_usd": -4.12
+        },
+        "MU": {
+          "trades": 8,
+          "win_rate_pct": 37.5,
+          "net_pnl_usd": -0.72
+        },
+        "NVDA": {
+          "trades": 13,
+          "win_rate_pct": 46.2,
+          "net_pnl_usd": 3.47
+        },
+        "TSLA": {
+          "trades": 6,
+          "win_rate_pct": 33.3,
+          "net_pnl_usd": -1.84
+        },
+        "XAG": {
+          "trades": 18,
+          "win_rate_pct": 50.0,
+          "net_pnl_usd": 7.39
+        },
+        "XAU": {
+          "trades": 5,
+          "win_rate_pct": 40.0,
+          "net_pnl_usd": 0.42
+        }
+      },
+      "monthly_pnl": {
+        "2026-06": 4.45,
+        "2026-07": 3.11,
+        "2026-08": -4.53,
+        "2026-09": -9.68,
+        "2026-10": 4.63,
+        "2026-11": 3.41,
+        "2026-12": 3.21
+      }
+    },
+    {
+      "label": "TradFi_Core6_K2_Scl_G2",
+      "trades": 54,
+      "trades_per_week": 1.76,
+      "win_rate_pct": 35.2,
+      "end_equity": 99.52,
+      "net_pnl_usd": -0.48,
+      "cagr_pct": -0.81,
+      "profit_factor": 0.99,
+      "max_dd_pct": 11.91,
+      "losing_streak": 6,
+      "fee_usd": 2.21,
+      "funding_usd": 1.12,
+      "win_months": "4/7",
+      "signals_skipped_unfilled": 4,
+      "floor_hit": false,
+      "floor_net_usd": -0.48,
+      "per_symbol": {
+        "CL": {
+          "trades": 8,
+          "win_rate_pct": 25.0,
+          "net_pnl_usd": -3.88
+        },
+        "MU": {
+          "trades": 9,
+          "win_rate_pct": 11.1,
+          "net_pnl_usd": -5.07
+        },
+        "NVDA": {
+          "trades": 12,
+          "win_rate_pct": 41.7,
+          "net_pnl_usd": 2.6
+        },
+        "TSLA": {
+          "trades": 5,
+          "win_rate_pct": 20.0,
+          "net_pnl_usd": -3.06
+        },
+        "XAG": {
+          "trades": 16,
+          "win_rate_pct": 50.0,
+          "net_pnl_usd": 7.45
+        },
+        "XAU": {
+          "trades": 4,
+          "win_rate_pct": 50.0,
+          "net_pnl_usd": 1.48
+        }
+      },
+      "monthly_pnl": {
+        "2026-06": -3.62,
+        "2026-07": 0.52,
+        "2026-08": -3.06,
+        "2026-09": -4.67,
+        "2026-10": 3.52,
+        "2026-11": 6.55,
+        "2026-12": 0.28
+      }
+    },
+    {
+      "label": "TradFi_All9_K2_Std_G2",
+      "trades": 50,
+      "trades_per_week": 1.63,
+      "win_rate_pct": 34.0,
+      "end_equity": 96.27,
+      "net_pnl_usd": -3.73,
+      "cagr_pct": -6.26,
+      "profit_factor": 0.89,
+      "max_dd_pct": 9.81,
+      "losing_streak": 8,
+      "fee_usd": 1.58,
+      "funding_usd": 1.07,
+      "win_months": "3/7",
+      "signals_skipped_unfilled": 3,
+      "floor_hit": false,
+      "floor_net_usd": -3.73,
+      "per_symbol": {
+        "CL": {
+          "trades": 4,
+          "win_rate_pct": 25.0,
+          "net_pnl_usd": -1.83
+        },
+        "MSTR": {
+          "trades": 9,
+          "win_rate_pct": 11.1,
+          "net_pnl_usd": -7.06
+        },
+        "MU": {
+          "trades": 5,
+          "win_rate_pct": 20.0,
+          "net_pnl_usd": -2.34
+        },
+        "NVDA": {
+          "trades": 4,
+          "win_rate_pct": 50.0,
+          "net_pnl_usd": 3.72
+        },
+        "SNDK": {
+          "trades": 13,
+          "win_rate_pct": 30.8,
+          "net_pnl_usd": -2.77
+        },
+        "TSLA": {
+          "trades": 3,
+          "win_rate_pct": 33.3,
+          "net_pnl_usd": -1.18
+        },
+        "XAG": {
+          "trades": 12,
+          "win_rate_pct": 58.3,
+          "net_pnl_usd": 7.73
+        }
+      },
+      "monthly_pnl": {
+        "2026-06": 2.14,
+        "2026-07": -3.13,
+        "2026-08": -1.08,
+        "2026-09": -5.78,
+        "2026-10": 4.94,
+        "2026-11": 7.54,
+        "2026-12": -8.35
+      }
+    },
+    {
+      "label": "TradFi_All9_K2_Scl_G2",
+      "trades": 53,
+      "trades_per_week": 1.73,
+      "win_rate_pct": 32.1,
+      "end_equity": 95.67,
+      "net_pnl_usd": -4.33,
+      "cagr_pct": -7.25,
+      "profit_factor": 0.88,
+      "max_dd_pct": 10.48,
+      "losing_streak": 8,
+      "fee_usd": 1.69,
+      "funding_usd": 0.99,
+      "win_months": "4/7",
+      "signals_skipped_unfilled": 3,
+      "floor_hit": false,
+      "floor_net_usd": -4.33,
+      "per_symbol": {
+        "CL": {
+          "trades": 4,
+          "win_rate_pct": 25.0,
+          "net_pnl_usd": -1.8
+        },
+        "MSTR": {
+          "trades": 11,
+          "win_rate_pct": 18.2,
+          "net_pnl_usd": -4.89
+        },
+        "MU": {
+          "trades": 5,
+          "win_rate_pct": 20.0,
+          "net_pnl_usd": -2.34
+        },
+        "NVDA": {
+          "trades": 4,
+          "win_rate_pct": 50.0,
+          "net_pnl_usd": 3.75
+        },
+        "SNDK": {
+          "trades": 13,
+          "win_rate_pct": 30.8,
+          "net_pnl_usd": -2.66
+        },
+        "TSLA": {
+          "trades": 2,
+          "win_rate_pct": 0.0,
+          "net_pnl_usd": -1.99
+        },
+        "XAG": {
+          "trades": 13,
+          "win_rate_pct": 46.2,
+          "net_pnl_usd": 4.42
+        },
+        "XAU": {
+          "trades": 1,
+          "win_rate_pct": 100.0,
+          "net_pnl_usd": 1.19
+        }
+      },
+      "monthly_pnl": {
+        "2026-06": 2.14,
+        "2026-07": -5.01,
+        "2026-08": 0.04,
+        "2026-09": -5.71,
+        "2026-10": 4.9,
+        "2026-11": 7.52,
+        "2026-12": -8.22
+      }
+    }
+  ],
+  "part_c_hybrid_sync_7m": [
+    {
+      "label": "Crypto_V0_Base3",
+      "trades": 86,
+      "trades_per_week": 2.8,
+      "win_rate_pct": 41.9,
+      "end_equity": 113.72,
+      "net_pnl_usd": 13.72,
+      "cagr_pct": 24.44,
+      "profit_factor": 1.25,
+      "max_dd_pct": 9.23,
+      "losing_streak": 8,
+      "fee_usd": 3.56,
+      "funding_usd": 1.22,
+      "win_months": "4/7",
+      "signals_skipped_unfilled": 3,
+      "floor_hit": false,
+      "floor_net_usd": 13.72,
+      "per_symbol": {
+        "BNB": {
+          "trades": 22,
+          "win_rate_pct": 59.1,
+          "net_pnl_usd": 17.78
+        },
+        "ETH": {
+          "trades": 41,
+          "win_rate_pct": 34.1,
+          "net_pnl_usd": -3.0
+        },
+        "SOL": {
+          "trades": 23,
+          "win_rate_pct": 39.1,
+          "net_pnl_usd": -1.06
+        }
+      },
+      "monthly_pnl": {
+        "2026-06": 0.61,
+        "2026-07": -3.02,
+        "2026-08": 7.17,
+        "2026-09": -1.04,
+        "2026-10": -3.91,
+        "2026-11": 9.72,
+        "2026-12": 4.19
+      }
+    },
+    {
+      "label": "Crypto_U8_NoADA_K2_M5a",
+      "trades": 78,
+      "trades_per_week": 2.54,
+      "win_rate_pct": 39.7,
+      "end_equity": 103.76,
+      "net_pnl_usd": 3.76,
+      "cagr_pct": 6.48,
+      "profit_factor": 1.08,
+      "max_dd_pct": 11.28,
+      "losing_streak": 6,
+      "fee_usd": 2.54,
+      "funding_usd": 0.88,
+      "win_months": "3/7",
+      "signals_skipped_unfilled": 8,
+      "floor_hit": false,
+      "floor_net_usd": 3.76,
+      "per_symbol": {
+        "AVAX": {
+          "trades": 8,
+          "win_rate_pct": 37.5,
+          "net_pnl_usd": -1.08
+        },
+        "BNB": {
+          "trades": 4,
+          "win_rate_pct": 25.0,
+          "net_pnl_usd": -1.89
+        },
+        "DOGE": {
+          "trades": 15,
+          "win_rate_pct": 53.3,
+          "net_pnl_usd": 6.77
+        },
+        "DOT": {
+          "trades": 14,
+          "win_rate_pct": 21.4,
+          "net_pnl_usd": -4.86
+        },
+        "ETH": {
+          "trades": 13,
+          "win_rate_pct": 53.8,
+          "net_pnl_usd": 5.44
+        },
+        "LINK": {
+          "trades": 7,
+          "win_rate_pct": 28.6,
+          "net_pnl_usd": -2.06
+        },
+        "SOL": {
+          "trades": 15,
+          "win_rate_pct": 46.7,
+          "net_pnl_usd": 3.47
+        },
+        "XRP": {
+          "trades": 2,
+          "win_rate_pct": 0.0,
+          "net_pnl_usd": -2.03
+        }
+      },
+      "monthly_pnl": {
+        "2026-06": -2.79,
+        "2026-07": -1.99,
+        "2026-08": 0.47,
+        "2026-09": -1.77,
+        "2026-10": -1.97,
+        "2026-11": 9.46,
+        "2026-12": 2.35
+      }
+    },
+    {
+      "label": "Crypto_U8_NoADA_K3_M5a",
+      "trades": 88,
+      "trades_per_week": 2.87,
+      "win_rate_pct": 37.5,
+      "end_equity": 99.55,
+      "net_pnl_usd": -0.45,
+      "cagr_pct": -0.76,
+      "profit_factor": 0.99,
+      "max_dd_pct": 14.79,
+      "losing_streak": 5,
+      "fee_usd": 2.9,
+      "funding_usd": 1.06,
+      "win_months": "3/8",
+      "signals_skipped_unfilled": 6,
+      "floor_hit": false,
+      "floor_net_usd": -0.45,
+      "per_symbol": {
+        "AVAX": {
+          "trades": 6,
+          "win_rate_pct": 16.7,
+          "net_pnl_usd": -3.33
+        },
+        "BNB": {
+          "trades": 3,
+          "win_rate_pct": 33.3,
+          "net_pnl_usd": -0.72
+        },
+        "DOGE": {
+          "trades": 14,
+          "win_rate_pct": 50.0,
+          "net_pnl_usd": 3.7
+        },
+        "DOT": {
+          "trades": 15,
+          "win_rate_pct": 33.3,
+          "net_pnl_usd": 1.49
+        },
+        "ETH": {
+          "trades": 15,
+          "win_rate_pct": 46.7,
+          "net_pnl_usd": 3.26
+        },
+        "LINK": {
+          "trades": 9,
+          "win_rate_pct": 33.3,
+          "net_pnl_usd": -1.67
+        },
+        "SOL": {
+          "trades": 20,
+          "win_rate_pct": 45.0,
+          "net_pnl_usd": 2.38
+        },
+        "XRP": {
+          "trades": 6,
+          "win_rate_pct": 0.0,
+          "net_pnl_usd": -5.55
+        }
+      },
+      "monthly_pnl": {
+        "2026-06": 0.22,
+        "2026-07": -2.05,
+        "2026-08": -1.51,
+        "2026-09": -5.15,
+        "2026-10": -3.74,
+        "2026-11": 10.56,
+        "2026-12": 1.59
+      }
+    },
+    {
+      "label": "H1_Combined_K2_G0",
+      "trades": 78,
+      "trades_per_week": 2.54,
+      "win_rate_pct": 39.7,
+      "end_equity": 101.81,
+      "net_pnl_usd": 1.81,
+      "cagr_pct": 3.1,
+      "profit_factor": 1.04,
+      "max_dd_pct": 9.86,
+      "losing_streak": 6,
+      "fee_usd": 2.67,
+      "funding_usd": 0.96,
+      "win_months": "3/7",
+      "signals_skipped_unfilled": 4,
+      "floor_hit": false,
+      "floor_net_usd": 1.81,
+      "per_symbol": {
+        "AVAX": {
+          "trades": 6,
+          "win_rate_pct": 16.7,
+          "net_pnl_usd": -3.54
+        },
+        "BNB": {
+          "trades": 2,
+          "win_rate_pct": 50.0,
+          "net_pnl_usd": 0.18
+        },
+        "DOGE": {
+          "trades": 9,
+          "win_rate_pct": 44.4,
+          "net_pnl_usd": 0.37
+        },
+        "DOT": {
+          "trades": 6,
+          "win_rate_pct": 16.7,
+          "net_pnl_usd": -2.24
+        },
+        "ETH": {
+          "trades": 14,
+          "win_rate_pct": 64.3,
+          "net_pnl_usd": 9.74
+        },
+        "LINK": {
+          "trades": 7,
+          "win_rate_pct": 28.6,
+          "net_pnl_usd": -2.17
+        },
+        "MU": {
+          "trades": 9,
+          "win_rate_pct": 33.3,
+          "net_pnl_usd": -2.38
+        },
+        "NVDA": {
+          "trades": 3,
+          "win_rate_pct": 66.7,
+          "net_pnl_usd": 3.3
+        },
+        "SOL": {
+          "trades": 8,
+          "win_rate_pct": 25.0,
+          "net_pnl_usd": -2.42
+        },
+        "TSLA": {
+          "trades": 1,
+          "win_rate_pct": 0.0,
+          "net_pnl_usd": -1.04
+        },
+        "XAG": {
+          "trades": 12,
+          "win_rate_pct": 50.0,
+          "net_pnl_usd": 3.08
+        },
+        "XRP": {
+          "trades": 1,
+          "win_rate_pct": 0.0,
+          "net_pnl_usd": -1.06
+        }
+      },
+      "monthly_pnl": {
+        "2026-06": -0.4,
+        "2026-07": -1.01,
+        "2026-08": 2.64,
+        "2026-09": -2.21,
+        "2026-10": 1.54,
+        "2026-11": -1.11,
+        "2026-12": 2.35
+      }
+    },
+    {
+      "label": "H1_Combined_K2_G1",
+      "trades": 74,
+      "trades_per_week": 2.41,
+      "win_rate_pct": 43.2,
+      "end_equity": 109.26,
+      "net_pnl_usd": 9.26,
+      "cagr_pct": 16.25,
+      "profit_factor": 1.2,
+      "max_dd_pct": 7.71,
+      "losing_streak": 6,
+      "fee_usd": 2.63,
+      "funding_usd": 1.01,
+      "win_months": "5/7",
+      "signals_skipped_unfilled": 6,
+      "floor_hit": false,
+      "floor_net_usd": 9.26,
+      "per_symbol": {
+        "AVAX": {
+          "trades": 5,
+          "win_rate_pct": 20.0,
+          "net_pnl_usd": -2.31
+        },
+        "BNB": {
+          "trades": 2,
+          "win_rate_pct": 50.0,
+          "net_pnl_usd": 0.19
+        },
+        "DOGE": {
+          "trades": 9,
+          "win_rate_pct": 44.4,
+          "net_pnl_usd": 0.41
+        },
+        "DOT": {
+          "trades": 6,
+          "win_rate_pct": 16.7,
+          "net_pnl_usd": -2.37
+        },
+        "ETH": {
+          "trades": 14,
+          "win_rate_pct": 64.3,
+          "net_pnl_usd": 10.2
+        },
+        "LINK": {
+          "trades": 7,
+          "win_rate_pct": 28.6,
+          "net_pnl_usd": -2.27
+        },
+        "MU": {
+          "trades": 7,
+          "win_rate_pct": 57.1,
+          "net_pnl_usd": 2.21
+        },
+        "NVDA": {
+          "trades": 2,
+          "win_rate_pct": 100.0,
+          "net_pnl_usd": 4.68
+        },
+        "SOL": {
+          "trades": 8,
+          "win_rate_pct": 25.0,
+          "net_pnl_usd": -2.6
+        },
+        "TSLA": {
+          "trades": 1,
+          "win_rate_pct": 0.0,
+          "net_pnl_usd": -1.04
+        },
+        "XAG": {
+          "trades": 12,
+          "win_rate_pct": 50.0,
+          "net_pnl_usd": 3.25
+        },
+        "XRP": {
+          "trades": 1,
+          "win_rate_pct": 0.0,
+          "net_pnl_usd": -1.1
+        }
+      },
+      "monthly_pnl": {
+        "2026-06": 3.22,
+        "2026-07": -1.04,
+        "2026-08": 2.79,
+        "2026-09": -1.0,
+        "2026-10": 1.62,
+        "2026-11": 1.08,
+        "2026-12": 2.59
+      }
+    },
+    {
+      "label": "H2_Combined_K3_G1",
+      "trades": 92,
+      "trades_per_week": 3.0,
+      "win_rate_pct": 39.1,
+      "end_equity": 100.75,
+      "net_pnl_usd": 0.75,
+      "cagr_pct": 1.28,
+      "profit_factor": 1.01,
+      "max_dd_pct": 13.68,
+      "losing_streak": 5,
+      "fee_usd": 3.14,
+      "funding_usd": 1.44,
+      "win_months": "3/8",
+      "signals_skipped_unfilled": 6,
+      "floor_hit": false,
+      "floor_net_usd": 0.75,
+      "per_symbol": {
+        "AVAX": {
+          "trades": 8,
+          "win_rate_pct": 25.0,
+          "net_pnl_usd": -3.44
+        },
+        "BNB": {
+          "trades": 1,
+          "win_rate_pct": 100.0,
+          "net_pnl_usd": 1.22
+        },
+        "CL": {
+          "trades": 1,
+          "win_rate_pct": 100.0,
+          "net_pnl_usd": 2.24
+        },
+        "DOGE": {
+          "trades": 8,
+          "win_rate_pct": 62.5,
+          "net_pnl_usd": 7.39
+        },
+        "DOT": {
+          "trades": 11,
+          "win_rate_pct": 18.2,
+          "net_pnl_usd": -6.61
+        },
+        "ETH": {
+          "trades": 13,
+          "win_rate_pct": 53.8,
+          "net_pnl_usd": 5.77
+        },
+        "LINK": {
+          "trades": 9,
+          "win_rate_pct": 33.3,
+          "net_pnl_usd": -1.56
+        },
+        "MU": {
+          "trades": 7,
+          "win_rate_pct": 57.1,
+          "net_pnl_usd": 2.56
+        },
+        "NVDA": {
+          "trades": 4,
+          "win_rate_pct": 25.0,
+          "net_pnl_usd": -2.05
+        },
+        "SOL": {
+          "trades": 13,
+          "win_rate_pct": 30.8,
+          "net_pnl_usd": -2.69
+        },
+        "TSLA": {
+          "trades": 2,
+          "win_rate_pct": 50.0,
+          "net_pnl_usd": 0.26
+        },
+        "XAG": {
+          "trades": 11,
+          "win_rate_pct": 45.5,
+          "net_pnl_usd": 1.24
+        },
+        "XRP": {
+          "trades": 4,
+          "win_rate_pct": 0.0,
+          "net_pnl_usd": -3.58
+        }
+      },
+      "monthly_pnl": {
+        "2026-06": 3.72,
+        "2026-07": -1.61,
+        "2026-08": -0.33,
+        "2026-09": -5.34,
+        "2026-10": 1.11,
+        "2026-11": 5.13,
+        "2026-12": -1.55
+      }
+    },
+    {
+      "label": "H3_Dual_K2C_K1TF_G0",
+      "trades": 97,
+      "trades_per_week": 3.16,
+      "win_rate_pct": 40.2,
+      "end_equity": 102.69,
+      "net_pnl_usd": 2.69,
+      "cagr_pct": 4.62,
+      "profit_factor": 1.05,
+      "max_dd_pct": 11.58,
+      "losing_streak": 5,
+      "fee_usd": 3.55,
+      "funding_usd": 1.28,
+      "win_months": "3/7",
+      "signals_skipped_unfilled": 8,
+      "floor_hit": false,
+      "floor_net_usd": 2.69,
+      "per_symbol": {
+        "AVAX": {
+          "trades": 6,
+          "win_rate_pct": 50.0,
+          "net_pnl_usd": 0.81
+        },
+        "BNB": {
+          "trades": 3,
+          "win_rate_pct": 33.3,
+          "net_pnl_usd": -0.82
+        },
+        "CL": {
+          "trades": 6,
+          "win_rate_pct": 33.3,
+          "net_pnl_usd": -1.76
+        },
+        "DOGE": {
+          "trades": 9,
+          "win_rate_pct": 77.8,
+          "net_pnl_usd": 10.44
+        },
+        "DOT": {
+          "trades": 13,
+          "win_rate_pct": 15.4,
+          "net_pnl_usd": -6.66
+        },
+        "ETH": {
+          "trades": 9,
+          "win_rate_pct": 44.4,
+          "net_pnl_usd": 0.66
+        },
+        "LINK": {
+          "trades": 5,
+          "win_rate_pct": 20.0,
+          "net_pnl_usd": -2.13
+        },
+        "MU": {
+          "trades": 8,
+          "win_rate_pct": 37.5,
+          "net_pnl_usd": -1.26
+        },
+        "NVDA": {
+          "trades": 10,
+          "win_rate_pct": 40.0,
+          "net_pnl_usd": -0.37
+        },
+        "SOL": {
+          "trades": 13,
+          "win_rate_pct": 30.8,
+          "net_pnl_usd": -2.59
+        },
+        "XAG": {
+          "trades": 12,
+          "win_rate_pct": 58.3,
+          "net_pnl_usd": 7.26
+        },
+        "XAU": {
+          "trades": 1,
+          "win_rate_pct": 100.0,
+          "net_pnl_usd": 1.12
+        },
+        "XRP": {
+          "trades": 2,
+          "win_rate_pct": 0.0,
+          "net_pnl_usd": -2.01
+        }
+      },
+      "monthly_pnl": {
+        "2026-06": -2.49,
+        "2026-07": -3.0,
+        "2026-08": -0.74,
+        "2026-09": -3.14,
+        "2026-10": 5.75,
+        "2026-11": 3.76,
+        "2026-12": 2.55
+      }
+    },
+    {
+      "label": "H3_Dual_K2C_K1TF_G1",
+      "trades": 93,
+      "trades_per_week": 3.03,
+      "win_rate_pct": 43.0,
+      "end_equity": 112.19,
+      "net_pnl_usd": 12.19,
+      "cagr_pct": 21.61,
+      "profit_factor": 1.22,
+      "max_dd_pct": 10.52,
+      "losing_streak": 5,
+      "fee_usd": 3.46,
+      "funding_usd": 1.33,
+      "win_months": "4/7",
+      "signals_skipped_unfilled": 9,
+      "floor_hit": false,
+      "floor_net_usd": 12.19,
+      "per_symbol": {
+        "AVAX": {
+          "trades": 6,
+          "win_rate_pct": 50.0,
+          "net_pnl_usd": 0.81
+        },
+        "BNB": {
+          "trades": 3,
+          "win_rate_pct": 33.3,
+          "net_pnl_usd": -0.9
+        },
+        "CL": {
+          "trades": 4,
+          "win_rate_pct": 25.0,
+          "net_pnl_usd": -1.89
+        },
+        "DOGE": {
+          "trades": 9,
+          "win_rate_pct": 77.8,
+          "net_pnl_usd": 11.04
+        },
+        "DOT": {
+          "trades": 13,
+          "win_rate_pct": 15.4,
+          "net_pnl_usd": -6.93
+        },
+        "ETH": {
+          "trades": 10,
+          "win_rate_pct": 50.0,
+          "net_pnl_usd": 2.23
+        },
+        "LINK": {
+          "trades": 5,
+          "win_rate_pct": 20.0,
+          "net_pnl_usd": -2.21
+        },
+        "MU": {
+          "trades": 7,
+          "win_rate_pct": 57.1,
+          "net_pnl_usd": 2.18
+        },
+        "NVDA": {
+          "trades": 8,
+          "win_rate_pct": 50.0,
+          "net_pnl_usd": 3.9
+        },
+        "SOL": {
+          "trades": 13,
+          "win_rate_pct": 30.8,
+          "net_pnl_usd": -2.81
+        },
+        "XAG": {
+          "trades": 12,
+          "win_rate_pct": 58.3,
+          "net_pnl_usd": 7.66
+        },
+        "XAU": {
+          "trades": 1,
+          "win_rate_pct": 100.0,
+          "net_pnl_usd": 1.19
+        },
+        "XRP": {
+          "trades": 2,
+          "win_rate_pct": 0.0,
+          "net_pnl_usd": -2.08
+        }
+      },
+      "monthly_pnl": {
+        "2026-06": 0.89,
+        "2026-07": -3.11,
+        "2026-08": -0.82,
+        "2026-09": -1.62,
+        "2026-10": 6.05,
+        "2026-11": 5.02,
+        "2026-12": 5.78
+      }
+    },
+    {
+      "label": "H4_Base3_K1TF_G1",
+      "trades": 92,
+      "trades_per_week": 3.0,
+      "win_rate_pct": 48.9,
+      "end_equity": 128.03,
+      "net_pnl_usd": 28.03,
+      "cagr_pct": 52.23,
+      "profit_factor": 1.53,
+      "max_dd_pct": 5.63,
+      "losing_streak": 4,
+      "fee_usd": 3.8,
+      "funding_usd": 1.67,
+      "win_months": "5/7",
+      "signals_skipped_unfilled": 2,
+      "floor_hit": false,
+      "floor_net_usd": 28.03,
+      "per_symbol": {
+        "BNB": {
+          "trades": 16,
+          "win_rate_pct": 56.2,
+          "net_pnl_usd": 14.48
+        },
+        "CL": {
+          "trades": 6,
+          "win_rate_pct": 50.0,
+          "net_pnl_usd": 0.89
+        },
+        "ETH": {
+          "trades": 29,
+          "win_rate_pct": 37.9,
+          "net_pnl_usd": -3.41
+        },
+        "MU": {
+          "trades": 7,
+          "win_rate_pct": 42.9,
+          "net_pnl_usd": -0.44
+        },
+        "NVDA": {
+          "trades": 6,
+          "win_rate_pct": 66.7,
+          "net_pnl_usd": 4.93
+        },
+        "SOL": {
+          "trades": 13,
+          "win_rate_pct": 46.2,
+          "net_pnl_usd": 1.98
+        },
+        "TSLA": {
+          "trades": 2,
+          "win_rate_pct": 50.0,
+          "net_pnl_usd": 0.18
+        },
+        "XAG": {
+          "trades": 12,
+          "win_rate_pct": 58.3,
+          "net_pnl_usd": 8.37
+        },
+        "XAU": {
+          "trades": 1,
+          "win_rate_pct": 100.0,
+          "net_pnl_usd": 1.06
+        }
+      },
+      "monthly_pnl": {
+        "2026-06": -1.27,
+        "2026-07": -1.6,
+        "2026-08": 3.47,
+        "2026-09": 3.05,
+        "2026-10": 4.34,
+        "2026-11": 15.09,
+        "2026-12": 4.94
+      }
+    },
+    {
+      "label": "H5_U8+Comm3_PoolK2_G1",
+      "trades": 81,
+      "trades_per_week": 2.64,
+      "win_rate_pct": 39.5,
+      "end_equity": 103.46,
+      "net_pnl_usd": 3.46,
+      "cagr_pct": 5.96,
+      "profit_factor": 1.07,
+      "max_dd_pct": 12.21,
+      "losing_streak": 6,
+      "fee_usd": 2.81,
+      "funding_usd": 0.94,
+      "win_months": "4/7",
+      "signals_skipped_unfilled": 6,
+      "floor_hit": false,
+      "floor_net_usd": 3.46,
+      "per_symbol": {
+        "AVAX": {
+          "trades": 8,
+          "win_rate_pct": 37.5,
+          "net_pnl_usd": -1.08
+        },
+        "BNB": {
+          "trades": 3,
+          "win_rate_pct": 33.3,
+          "net_pnl_usd": -0.82
+        },
+        "CL": {
+          "trades": 2,
+          "win_rate_pct": 50.0,
+          "net_pnl_usd": 0.2
+        },
+        "DOGE": {
+          "trades": 9,
+          "win_rate_pct": 55.6,
+          "net_pnl_usd": 5.38
+        },
+        "DOT": {
+          "trades": 14,
+          "win_rate_pct": 21.4,
+          "net_pnl_usd": -4.83
+        },
+        "ETH": {
+          "trades": 13,
+          "win_rate_pct": 53.8,
+          "net_pnl_usd": 5.3
+        },
+        "LINK": {
+          "trades": 7,
+          "win_rate_pct": 28.6,
+          "net_pnl_usd": -2.03
+        },
+        "SOL": {
+          "trades": 11,
+          "win_rate_pct": 36.4,
+          "net_pnl_usd": 0.43
+        },
+        "XAG": {
+          "trades": 12,
+          "win_rate_pct": 50.0,
+          "net_pnl_usd": 2.92
+        },
+        "XRP": {
+          "trades": 2,
+          "win_rate_pct": 0.0,
+          "net_pnl_usd": -2.0
+        }
+      },
+      "monthly_pnl": {
+        "2026-06": -2.86,
+        "2026-07": -2.99,
+        "2026-08": 0.52,
+        "2026-09": -1.77,
+        "2026-10": 2.74,
+        "2026-11": 5.49,
+        "2026-12": 2.33
+      }
+    },
+    {
+      "label": "H5b_Dual_K2C_K1Comm_G1",
+      "trades": 94,
+      "trades_per_week": 3.07,
+      "win_rate_pct": 39.4,
+      "end_equity": 101.66,
+      "net_pnl_usd": 1.66,
+      "cagr_pct": 2.84,
+      "profit_factor": 1.03,
+      "max_dd_pct": 14.19,
+      "losing_streak": 5,
+      "fee_usd": 3.36,
+      "funding_usd": 1.21,
+      "win_months": "3/7",
+      "signals_skipped_unfilled": 9,
+      "floor_hit": false,
+      "floor_net_usd": 1.66,
+      "per_symbol": {
+        "AVAX": {
+          "trades": 9,
+          "win_rate_pct": 33.3,
+          "net_pnl_usd": -2.13
+        },
+        "BNB": {
+          "trades": 4,
+          "win_rate_pct": 25.0,
+          "net_pnl_usd": -1.81
+        },
+        "CL": {
+          "trades": 8,
+          "win_rate_pct": 50.0,
+          "net_pnl_usd": 1.05
+        },
+        "DOGE": {
+          "trades": 9,
+          "win_rate_pct": 66.7,
+          "net_pnl_usd": 6.35
+        },
+        "DOT": {
+          "trades": 14,
+          "win_rate_pct": 14.3,
+          "net_pnl_usd": -7.45
+        },
+        "ETH": {
+          "trades": 12,
+          "win_rate_pct": 50.0,
+          "net_pnl_usd": 3.43
+        },
+        "LINK": {
+          "trades": 5,
+          "win_rate_pct": 20.0,
+          "net_pnl_usd": -2.06
+        },
+        "SOL": {
+          "trades": 13,
+          "win_rate_pct": 23.1,
+          "net_pnl_usd": -5.62
+        },
+        "XAG": {
+          "trades": 16,
+          "win_rate_pct": 62.5,
+          "net_pnl_usd": 11.82
+        },
+        "XAU": {
+          "trades": 2,
+          "win_rate_pct": 50.0,
+          "net_pnl_usd": 0.02
+        },
+        "XRP": {
+          "trades": 2,
+          "win_rate_pct": 0.0,
+          "net_pnl_usd": -1.93
+        }
+      },
+      "monthly_pnl": {
+        "2026-06": -6.48,
+        "2026-07": -2.88,
+        "2026-08": -0.7,
+        "2026-09": -1.52,
+        "2026-10": 5.61,
+        "2026-11": 4.13,
+        "2026-12": 3.51
+      }
+    }
+  ],
+  "part_c_hybrid_full_2026": [
+    {
+      "label": "Crypto_V0_Base3_2026",
+      "trades": 128,
+      "trades_per_week": 2.45,
+      "win_rate_pct": 44.5,
+      "end_equity": 135.97,
+      "net_pnl_usd": 35.97,
+      "cagr_pct": 35.9,
+      "profit_factor": 1.4,
+      "max_dd_pct": 9.34,
+      "losing_streak": 8,
+      "fee_usd": 6.3,
+      "funding_usd": 2.29,
+      "win_months": "8/12",
+      "signals_skipped_unfilled": 6,
+      "floor_hit": false,
+      "floor_net_usd": 35.97,
+      "per_symbol": {
+        "BNB": {
+          "trades": 33,
+          "win_rate_pct": 54.5,
+          "net_pnl_usd": 24.16
+        },
+        "ETH": {
+          "trades": 56,
+          "win_rate_pct": 41.1,
+          "net_pnl_usd": 9.22
+        },
+        "SOL": {
+          "trades": 39,
+          "win_rate_pct": 41.0,
+          "net_pnl_usd": 2.59
+        }
+      }
+    },
+    {
+      "label": "Crypto_U8_NoADA_K2_M5a_2026",
+      "trades": 111,
+      "trades_per_week": 2.13,
+      "win_rate_pct": 44.1,
+      "end_equity": 119.18,
+      "net_pnl_usd": 19.18,
+      "cagr_pct": 19.14,
+      "profit_factor": 1.27,
+      "max_dd_pct": 11.32,
+      "losing_streak": 5,
+      "fee_usd": 4.1,
+      "funding_usd": 1.58,
+      "win_months": "8/12",
+      "signals_skipped_unfilled": 10,
+      "floor_hit": false,
+      "floor_net_usd": 19.18,
+      "per_symbol": {
+        "AVAX": {
+          "trades": 13,
+          "win_rate_pct": 46.2,
+          "net_pnl_usd": 0.61
+        },
+        "BNB": {
+          "trades": 2,
+          "win_rate_pct": 50.0,
+          "net_pnl_usd": 0.21
+        },
+        "DOGE": {
+          "trades": 26,
+          "win_rate_pct": 57.7,
+          "net_pnl_usd": 18.39
+        },
+        "DOT": {
+          "trades": 18,
+          "win_rate_pct": 22.2,
+          "net_pnl_usd": -7.49
+        },
+        "ETH": {
+          "trades": 18,
+          "win_rate_pct": 50.0,
+          "net_pnl_usd": 5.59
+        },
+        "LINK": {
+          "trades": 11,
+          "win_rate_pct": 36.4,
+          "net_pnl_usd": -1.53
+        },
+        "SOL": {
+          "trades": 20,
+          "win_rate_pct": 45.0,
+          "net_pnl_usd": 3.65
+        },
+        "XRP": {
+          "trades": 3,
+          "win_rate_pct": 33.3,
+          "net_pnl_usd": -0.25
+        }
+      }
+    },
+    {
+      "label": "Crypto_U8_NoADA_K3_M5a_2026",
+      "trades": 126,
+      "trades_per_week": 2.41,
+      "win_rate_pct": 40.5,
+      "end_equity": 107.91,
+      "net_pnl_usd": 7.91,
+      "cagr_pct": 7.9,
+      "profit_factor": 1.1,
+      "max_dd_pct": 14.94,
+      "losing_streak": 5,
+      "fee_usd": 4.48,
+      "funding_usd": 1.72,
+      "win_months": "6/13",
+      "signals_skipped_unfilled": 6,
+      "floor_hit": false,
+      "floor_net_usd": 7.91,
+      "per_symbol": {
+        "AVAX": {
+          "trades": 12,
+          "win_rate_pct": 41.7,
+          "net_pnl_usd": -0.72
+        },
+        "BNB": {
+          "trades": 2,
+          "win_rate_pct": 50.0,
+          "net_pnl_usd": 0.27
+        },
+        "DOGE": {
+          "trades": 24,
+          "win_rate_pct": 54.2,
+          "net_pnl_usd": 12.45
+        },
+        "DOT": {
+          "trades": 20,
+          "win_rate_pct": 35.0,
+          "net_pnl_usd": 1.7
+        },
+        "ETH": {
+          "trades": 21,
+          "win_rate_pct": 42.9,
+          "net_pnl_usd": 1.57
+        },
+        "LINK": {
+          "trades": 16,
+          "win_rate_pct": 31.2,
+          "net_pnl_usd": -4.24
+        },
+        "SOL": {
+          "trades": 24,
+          "win_rate_pct": 41.7,
+          "net_pnl_usd": 0.89
+        },
+        "XRP": {
+          "trades": 7,
+          "win_rate_pct": 14.3,
+          "net_pnl_usd": -4.0
+        }
+      }
+    },
+    {
+      "label": "H1_Combined_K2_G0_2026",
+      "trades": 119,
+      "trades_per_week": 2.28,
+      "win_rate_pct": 43.7,
+      "end_equity": 123.69,
+      "net_pnl_usd": 23.69,
+      "cagr_pct": 23.65,
+      "profit_factor": 1.29,
+      "max_dd_pct": 9.81,
+      "losing_streak": 6,
+      "fee_usd": 4.94,
+      "funding_usd": 1.74,
+      "win_months": "7/12",
+      "signals_skipped_unfilled": 7,
+      "floor_hit": false,
+      "floor_net_usd": 23.69,
+      "per_symbol": {
+        "AVAX": {
+          "trades": 11,
+          "win_rate_pct": 36.4,
+          "net_pnl_usd": 1.27
+        },
+        "BNB": {
+          "trades": 2,
+          "win_rate_pct": 50.0,
+          "net_pnl_usd": 0.21
+        },
+        "DOGE": {
+          "trades": 11,
+          "win_rate_pct": 45.5,
+          "net_pnl_usd": 0.98
+        },
+        "DOT": {
+          "trades": 7,
+          "win_rate_pct": 14.3,
+          "net_pnl_usd": -3.92
+        },
+        "ETH": {
+          "trades": 14,
+          "win_rate_pct": 64.3,
+          "net_pnl_usd": 11.92
+        },
+        "LINK": {
+          "trades": 7,
+          "win_rate_pct": 28.6,
+          "net_pnl_usd": -2.63
+        },
+        "MU": {
+          "trades": 22,
+          "win_rate_pct": 40.9,
+          "net_pnl_usd": 5.35
+        },
+        "NVDA": {
+          "trades": 10,
+          "win_rate_pct": 60.0,
+          "net_pnl_usd": 6.7
+        },
+        "SOL": {
+          "trades": 12,
+          "win_rate_pct": 33.3,
+          "net_pnl_usd": -1.98
+        },
+        "TSLA": {
+          "trades": 2,
+          "win_rate_pct": 0.0,
+          "net_pnl_usd": -2.43
+        },
+        "XAG": {
+          "trades": 15,
+          "win_rate_pct": 46.7,
+          "net_pnl_usd": 3.25
+        },
+        "XAU": {
+          "trades": 5,
+          "win_rate_pct": 80.0,
+          "net_pnl_usd": 6.24
+        },
+        "XRP": {
+          "trades": 1,
+          "win_rate_pct": 0.0,
+          "net_pnl_usd": -1.28
+        }
+      }
+    },
+    {
+      "label": "H1_Combined_K2_G1_2026",
+      "trades": 114,
+      "trades_per_week": 2.18,
+      "win_rate_pct": 44.7,
+      "end_equity": 127.16,
+      "net_pnl_usd": 27.16,
+      "cagr_pct": 27.11,
+      "profit_factor": 1.35,
+      "max_dd_pct": 7.63,
+      "losing_streak": 6,
+      "fee_usd": 4.64,
+      "funding_usd": 1.72,
+      "win_months": "9/12",
+      "signals_skipped_unfilled": 8,
+      "floor_hit": false,
+      "floor_net_usd": 27.16,
+      "per_symbol": {
+        "AVAX": {
+          "trades": 11,
+          "win_rate_pct": 36.4,
+          "net_pnl_usd": 1.27
+        },
+        "BNB": {
+          "trades": 2,
+          "win_rate_pct": 50.0,
+          "net_pnl_usd": 0.13
+        },
+        "DOGE": {
+          "trades": 11,
+          "win_rate_pct": 45.5,
+          "net_pnl_usd": 0.99
+        },
+        "DOT": {
+          "trades": 7,
+          "win_rate_pct": 14.3,
+          "net_pnl_usd": -3.97
+        },
+        "ETH": {
+          "trades": 14,
+          "win_rate_pct": 64.3,
+          "net_pnl_usd": 12.0
+        },
+        "LINK": {
+          "trades": 7,
+          "win_rate_pct": 28.6,
+          "net_pnl_usd": -2.66
+        },
+        "MU": {
+          "trades": 18,
+          "win_rate_pct": 44.4,
+          "net_pnl_usd": 7.65
+        },
+        "NVDA": {
+          "trades": 9,
+          "win_rate_pct": 66.7,
+          "net_pnl_usd": 8.0
+        },
+        "SOL": {
+          "trades": 12,
+          "win_rate_pct": 33.3,
+          "net_pnl_usd": -2.05
+        },
+        "TSLA": {
+          "trades": 2,
+          "win_rate_pct": 0.0,
+          "net_pnl_usd": -2.43
+        },
+        "XAG": {
+          "trades": 15,
+          "win_rate_pct": 46.7,
+          "net_pnl_usd": 3.28
+        },
+        "XAU": {
+          "trades": 5,
+          "win_rate_pct": 80.0,
+          "net_pnl_usd": 6.24
+        },
+        "XRP": {
+          "trades": 1,
+          "win_rate_pct": 0.0,
+          "net_pnl_usd": -1.29
+        }
+      }
+    },
+    {
+      "label": "H2_Combined_K3_G1_2026",
+      "trades": 143,
+      "trades_per_week": 2.74,
+      "win_rate_pct": 39.9,
+      "end_equity": 112.66,
+      "net_pnl_usd": 12.66,
+      "cagr_pct": 12.64,
+      "profit_factor": 1.13,
+      "max_dd_pct": 13.93,
+      "losing_streak": 5,
+      "fee_usd": 5.58,
+      "funding_usd": 2.32,
+      "win_months": "6/13",
+      "signals_skipped_unfilled": 7,
+      "floor_hit": false,
+      "floor_net_usd": 12.66,
+      "per_symbol": {
+        "AVAX": {
+          "trades": 12,
+          "win_rate_pct": 41.7,
+          "net_pnl_usd": 1.63
+        },
+        "BNB": {
+          "trades": 1,
+          "win_rate_pct": 100.0,
+          "net_pnl_usd": 1.31
+        },
+        "CL": {
+          "trades": 1,
+          "win_rate_pct": 100.0,
+          "net_pnl_usd": 2.51
+        },
+        "DOGE": {
+          "trades": 16,
+          "win_rate_pct": 50.0,
+          "net_pnl_usd": 10.66
+        },
+        "DOT": {
+          "trades": 15,
+          "win_rate_pct": 20.0,
+          "net_pnl_usd": -9.43
+        },
+        "ETH": {
+          "trades": 13,
+          "win_rate_pct": 53.8,
+          "net_pnl_usd": 6.42
+        },
+        "LINK": {
+          "trades": 11,
+          "win_rate_pct": 27.3,
+          "net_pnl_usd": -4.1
+        },
+        "MU": {
+          "trades": 16,
+          "win_rate_pct": 43.8,
+          "net_pnl_usd": 8.54
+        },
+        "NVDA": {
+          "trades": 11,
+          "win_rate_pct": 45.5,
+          "net_pnl_usd": 0.23
+        },
+        "SOL": {
+          "trades": 18,
+          "win_rate_pct": 33.3,
+          "net_pnl_usd": -3.3
+        },
+        "TSLA": {
+          "trades": 7,
+          "win_rate_pct": 28.6,
+          "net_pnl_usd": -3.2
+        },
+        "XAG": {
+          "trades": 14,
+          "win_rate_pct": 42.9,
+          "net_pnl_usd": 0.89
+        },
+        "XAU": {
+          "trades": 4,
+          "win_rate_pct": 75.0,
+          "net_pnl_usd": 4.54
+        },
+        "XRP": {
+          "trades": 4,
+          "win_rate_pct": 0.0,
+          "net_pnl_usd": -4.02
+        }
+      }
+    },
+    {
+      "label": "H3_Dual_K2C_K1TF_G0_2026",
+      "trades": 153,
+      "trades_per_week": 2.93,
+      "win_rate_pct": 40.5,
+      "end_equity": 117.48,
+      "net_pnl_usd": 17.48,
+      "cagr_pct": 17.45,
+      "profit_factor": 1.17,
+      "max_dd_pct": 14.27,
+      "losing_streak": 5,
+      "fee_usd": 6.49,
+      "funding_usd": 2.31,
+      "win_months": "7/12",
+      "signals_skipped_unfilled": 10,
+      "floor_hit": false,
+      "floor_net_usd": 17.48,
+      "per_symbol": {
+        "AVAX": {
+          "trades": 12,
+          "win_rate_pct": 41.7,
+          "net_pnl_usd": 1.8
+        },
+        "BNB": {
+          "trades": 2,
+          "win_rate_pct": 50.0,
+          "net_pnl_usd": 0.29
+        },
+        "CL": {
+          "trades": 6,
+          "win_rate_pct": 33.3,
+          "net_pnl_usd": -1.98
+        },
+        "DOGE": {
+          "trades": 17,
+          "win_rate_pct": 58.8,
+          "net_pnl_usd": 14.3
+        },
+        "DOT": {
+          "trades": 15,
+          "win_rate_pct": 13.3,
+          "net_pnl_usd": -9.96
+        },
+        "ETH": {
+          "trades": 14,
+          "win_rate_pct": 42.9,
+          "net_pnl_usd": 0.41
+        },
+        "LINK": {
+          "trades": 7,
+          "win_rate_pct": 28.6,
+          "net_pnl_usd": -2.08
+        },
+        "MU": {
+          "trades": 15,
+          "win_rate_pct": 33.3,
+          "net_pnl_usd": 5.03
+        },
+        "NVDA": {
+          "trades": 13,
+          "win_rate_pct": 38.5,
+          "net_pnl_usd": -0.93
+        },
+        "SOL": {
+          "trades": 19,
+          "win_rate_pct": 36.8,
+          "net_pnl_usd": -1.15
+        },
+        "TSLA": {
+          "trades": 8,
+          "win_rate_pct": 50.0,
+          "net_pnl_usd": 1.57
+        },
+        "XAG": {
+          "trades": 18,
+          "win_rate_pct": 50.0,
+          "net_pnl_usd": 6.6
+        },
+        "XAU": {
+          "trades": 5,
+          "win_rate_pct": 80.0,
+          "net_pnl_usd": 5.87
+        },
+        "XRP": {
+          "trades": 2,
+          "win_rate_pct": 0.0,
+          "net_pnl_usd": -2.28
+        }
+      }
+    },
+    {
+      "label": "H3_Dual_K2C_K1TF_G1_2026",
+      "trades": 148,
+      "trades_per_week": 2.83,
+      "win_rate_pct": 41.9,
+      "end_equity": 125.68,
+      "net_pnl_usd": 25.68,
+      "cagr_pct": 25.63,
+      "profit_factor": 1.26,
+      "max_dd_pct": 12.21,
+      "losing_streak": 5,
+      "fee_usd": 6.22,
+      "funding_usd": 2.29,
+      "win_months": "7/12",
+      "signals_skipped_unfilled": 11,
+      "floor_hit": false,
+      "floor_net_usd": 25.68,
+      "per_symbol": {
+        "AVAX": {
+          "trades": 12,
+          "win_rate_pct": 41.7,
+          "net_pnl_usd": 1.63
+        },
+        "BNB": {
+          "trades": 2,
+          "win_rate_pct": 50.0,
+          "net_pnl_usd": 0.13
+        },
+        "CL": {
+          "trades": 4,
+          "win_rate_pct": 25.0,
+          "net_pnl_usd": -2.09
+        },
+        "DOGE": {
+          "trades": 17,
+          "win_rate_pct": 58.8,
+          "net_pnl_usd": 14.72
+        },
+        "DOT": {
+          "trades": 15,
+          "win_rate_pct": 13.3,
+          "net_pnl_usd": -10.08
+        },
+        "ETH": {
+          "trades": 15,
+          "win_rate_pct": 46.7,
+          "net_pnl_usd": 2.31
+        },
+        "LINK": {
+          "trades": 7,
+          "win_rate_pct": 28.6,
+          "net_pnl_usd": -2.12
+        },
+        "MU": {
+          "trades": 13,
+          "win_rate_pct": 38.5,
+          "net_pnl_usd": 6.57
+        },
+        "NVDA": {
+          "trades": 11,
+          "win_rate_pct": 45.5,
+          "net_pnl_usd": 3.87
+        },
+        "SOL": {
+          "trades": 19,
+          "win_rate_pct": 36.8,
+          "net_pnl_usd": -1.26
+        },
+        "TSLA": {
+          "trades": 8,
+          "win_rate_pct": 50.0,
+          "net_pnl_usd": 1.57
+        },
+        "XAG": {
+          "trades": 18,
+          "win_rate_pct": 50.0,
+          "net_pnl_usd": 6.87
+        },
+        "XAU": {
+          "trades": 5,
+          "win_rate_pct": 80.0,
+          "net_pnl_usd": 5.87
+        },
+        "XRP": {
+          "trades": 2,
+          "win_rate_pct": 0.0,
+          "net_pnl_usd": -2.31
+        }
+      }
+    },
+    {
+      "label": "H4_Base3_K1TF_G1_2026",
+      "trades": 156,
+      "trades_per_week": 2.99,
+      "win_rate_pct": 49.4,
+      "end_equity": 167.68,
+      "net_pnl_usd": 67.68,
+      "cagr_pct": 67.53,
+      "profit_factor": 1.62,
+      "max_dd_pct": 6.1,
+      "losing_streak": 5,
+      "fee_usd": 8.1,
+      "funding_usd": 3.23,
+      "win_months": "11/12",
+      "signals_skipped_unfilled": 4,
+      "floor_hit": false,
+      "floor_net_usd": 67.68,
+      "per_symbol": {
+        "BNB": {
+          "trades": 25,
+          "win_rate_pct": 52.0,
+          "net_pnl_usd": 22.59
+        },
+        "CL": {
+          "trades": 6,
+          "win_rate_pct": 50.0,
+          "net_pnl_usd": 1.18
+        },
+        "ETH": {
+          "trades": 42,
+          "win_rate_pct": 42.9,
+          "net_pnl_usd": 1.21
+        },
+        "MU": {
+          "trades": 15,
+          "win_rate_pct": 40.0,
+          "net_pnl_usd": 7.38
+        },
+        "NVDA": {
+          "trades": 9,
+          "win_rate_pct": 55.6,
+          "net_pnl_usd": 5.86
+        },
+        "SOL": {
+          "trades": 26,
+          "win_rate_pct": 53.8,
+          "net_pnl_usd": 12.89
+        },
+        "TSLA": {
+          "trades": 11,
+          "win_rate_pct": 45.5,
+          "net_pnl_usd": 0.49
+        },
+        "XAG": {
+          "trades": 17,
+          "win_rate_pct": 52.9,
+          "net_pnl_usd": 10.41
+        },
+        "XAU": {
+          "trades": 5,
+          "win_rate_pct": 80.0,
+          "net_pnl_usd": 5.68
+        }
+      }
+    },
+    {
+      "label": "H5_U8+Comm3_PoolK2_G1_2026",
+      "trades": 113,
+      "trades_per_week": 2.16,
+      "win_rate_pct": 43.4,
+      "end_equity": 117.48,
+      "net_pnl_usd": 17.48,
+      "cagr_pct": 17.45,
+      "profit_factor": 1.24,
+      "max_dd_pct": 12.3,
+      "losing_streak": 5,
+      "fee_usd": 4.57,
+      "funding_usd": 1.67,
+      "win_months": "8/12",
+      "signals_skipped_unfilled": 8,
+      "floor_hit": false,
+      "floor_net_usd": 17.48,
+      "per_symbol": {
+        "AVAX": {
+          "trades": 13,
+          "win_rate_pct": 46.2,
+          "net_pnl_usd": 4.34
+        },
+        "BNB": {
+          "trades": 2,
+          "win_rate_pct": 50.0,
+          "net_pnl_usd": 0.11
+        },
+        "CL": {
+          "trades": 1,
+          "win_rate_pct": 100.0,
+          "net_pnl_usd": 1.43
+        },
+        "DOGE": {
+          "trades": 15,
+          "win_rate_pct": 53.3,
+          "net_pnl_usd": 7.47
+        },
+        "DOT": {
+          "trades": 15,
+          "win_rate_pct": 20.0,
+          "net_pnl_usd": -6.64
+        },
+        "ETH": {
+          "trades": 17,
+          "win_rate_pct": 52.9,
+          "net_pnl_usd": 6.41
+        },
+        "LINK": {
+          "trades": 11,
+          "win_rate_pct": 36.4,
+          "net_pnl_usd": -1.48
+        },
+        "SOL": {
+          "trades": 15,
+          "win_rate_pct": 40.0,
+          "net_pnl_usd": 1.48
+        },
+        "XAG": {
+          "trades": 16,
+          "win_rate_pct": 43.8,
+          "net_pnl_usd": 1.62
+        },
+        "XAU": {
+          "trades": 6,
+          "win_rate_pct": 66.7,
+          "net_pnl_usd": 5.0
+        },
+        "XRP": {
+          "trades": 2,
+          "win_rate_pct": 0.0,
+          "net_pnl_usd": -2.26
+        }
+      }
+    },
+    {
+      "label": "H5b_Dual_K2C_K1Comm_G1_2026",
+      "trades": 136,
+      "trades_per_week": 2.6,
+      "win_rate_pct": 42.6,
+      "end_equity": 118.63,
+      "net_pnl_usd": 18.63,
+      "cagr_pct": 18.6,
+      "profit_factor": 1.21,
+      "max_dd_pct": 14.45,
+      "losing_streak": 7,
+      "fee_usd": 5.67,
+      "funding_usd": 2.08,
+      "win_months": "7/12",
+      "signals_skipped_unfilled": 12,
+      "floor_hit": false,
+      "floor_net_usd": 18.63,
+      "per_symbol": {
+        "AVAX": {
+          "trades": 12,
+          "win_rate_pct": 41.7,
+          "net_pnl_usd": 2.19
+        },
+        "BNB": {
+          "trades": 2,
+          "win_rate_pct": 50.0,
+          "net_pnl_usd": 0.03
+        },
+        "CL": {
+          "trades": 7,
+          "win_rate_pct": 57.1,
+          "net_pnl_usd": 2.42
+        },
+        "DOGE": {
+          "trades": 18,
+          "win_rate_pct": 61.1,
+          "net_pnl_usd": 14.15
+        },
+        "DOT": {
+          "trades": 17,
+          "win_rate_pct": 11.8,
+          "net_pnl_usd": -12.24
+        },
+        "ETH": {
+          "trades": 16,
+          "win_rate_pct": 50.0,
+          "net_pnl_usd": 4.81
+        },
+        "LINK": {
+          "trades": 9,
+          "win_rate_pct": 33.3,
+          "net_pnl_usd": -1.58
+        },
+        "SOL": {
+          "trades": 19,
+          "win_rate_pct": 31.6,
+          "net_pnl_usd": -4.86
+        },
+        "XAG": {
+          "trades": 27,
+          "win_rate_pct": 51.9,
+          "net_pnl_usd": 12.55
+        },
+        "XAU": {
+          "trades": 7,
+          "win_rate_pct": 57.1,
+          "net_pnl_usd": 3.38
+        },
+        "XRP": {
+          "trades": 2,
+          "win_rate_pct": 0.0,
+          "net_pnl_usd": -2.24
+        }
+      }
+    }
+  ],
+  "monthly_comparison_2026_06_12": {
+    "months": [
+      "2026-06",
+      "2026-07",
+      "2026-08",
+      "2026-09",
+      "2026-10",
+      "2026-11",
+      "2026-12"
+    ],
+    "crypto_u8_k2_m5a": {
+      "2026-06": -2.79,
+      "2026-07": -1.99,
+      "2026-08": 0.47,
+      "2026-09": -1.77,
+      "2026-10": -1.97,
+      "2026-11": 9.46,
+      "2026-12": 2.35
+    },
+    "tradfi_core6_best_guard": {
+      "2026-06": 4.45,
+      "2026-07": 3.11,
+      "2026-08": -1.14,
+      "2026-09": -3.69,
+      "2026-10": 6.36,
+      "2026-11": 4.12,
+      "2026-12": 3.56
+    },
+    "h3_dual_best_guard": {
+      "2026-06": 0.89,
+      "2026-07": -3.11,
+      "2026-08": -0.82,
+      "2026-09": -1.62,
+      "2026-10": 6.05,
+      "2026-11": 5.02,
+      "2026-12": 5.78
+    },
+    "pearson_corr_crypto_vs_tradfi": 0.145
+  }
+}
