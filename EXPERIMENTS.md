@@ -1,7 +1,7 @@
 # สมุดแล็บทดลองกลยุทธ์ (Quant Research Lab & Experiment Log)
 
 > ไฟล์กลางสำหรับเก็บ **ผลการทดลองทุกครั้ง** ทั้งรอบที่ **`✅ PASS`** และ **`❌ REJECT`** ด้วยฟอร์แมตเดียวกัน เพื่อให้เอามาเทียบย้อนหลัง วิเคราะห์ซ้ำ และกัน **Multiple Testing Bias / Selection Bias**  
-> **เอกสารที่เกี่ยวข้อง:** [PROJECT_NOTES.md](PROJECT_NOTES.md) | [BOT_LOGIC.md](BOT_LOGIC.md) | [SYSTEM_FLOW.md](SYSTEM_FLOW.md) | [BUG_LOG.md](BUG_LOG.md) | [AGENTS.md](AGENTS.md)  
+> **เอกสารที่เกี่ยวข้อง:** [PROJECT_NOTES.md](PROJECT_NOTES.md) | [BOT_LOGIC.md](BOT_LOGIC.md) | [SYSTEM_FLOW.md](SYSTEM_FLOW.md) | [BUG_LOG.md](BUG_LOG.md) | [CARBON_AUDIT_LOG.md](CARBON_AUDIT_LOG.md) | [AGENTS.md](AGENTS.md)  
 > **กฎเหล็ก:** ทดลองอะไรเพิ่มใหม่ ให้ต่อท้ายเป็นรหัส **`EXP-NNN`** เสมอ (ห้ามลบของเก่าที่แพ้ทิ้ง เพราะผลที่แพ้ช่วยกันเราไม่เสียเวลากลับไปลองซ้ำ!)  
 > **เครื่องมือ CLI ถาวร (`1–5 ปี`, Zero Restart บน `hbot-sg-01`):** ดูโฟลเดอร์ **[lab/README.md](lab/README.md)** (`lab/multi_year_cli.py`, `lab/exp009_universe_scanner.py`)
 
@@ -20,6 +20,9 @@
 | **`EXP-007`** | 2027-01-01 | Adaptive Entry Gears (10 แบบ: `EMA21`, `Early 4h`, `Trail 2.8x`) | ทุกตัวใหม่แพ้ Baseline (`+$54.02`, PF `1.57`, OOS `+$12.46`) | ❌ **REJECT ALL** |
 | **`EXP-008`** | 2027-01-01 | Multi-Year Stress Test `1Y→2Y→3Y→4Y→5Y` (`2022–2026`, `fapi` vs `Vision`) | `1Y fapi +$35.97` (PF `1.40`) แต่ **`4Y/5Y` ชน Floor `-20%`**, ปี **`2022–2025` ติดลบทุกปี** (`-$2.74` ถึง `-$14.72`) | ⚠️ **REGIME-DEPENDENT** |
 | **`EXP-009`** | 2027-01-01 | ขยายจักรวาล `3→6→12` เหรียญ + Dynamic `Top-K` & `1d` Anti-Chop (`5Y fapi`) | `Naive12 -$42.44` (DD `65.2%`) \| **`Top3_of_6_Macro +$72.04` (PF `1.13`, `4/5` ปีบวก, ไม่ชน Floor)** แต่ **`LStr=17`** & `ADA` แบก `+$53.64` | ⏸ **PROMISING (HOLD — กัน Selection Bias)** |
+| **`EXP-010`** | 2027-01-01 | Top-K Robustness 48-Cell Grid, `LStr=17` Forensic (`M5a`), & `PAXGUSDT` ทองคำ (`5Y`) | `U8_NoADA` รอด `$80` `11/12`, `M5a` ลด `LStr 17→9` (`DD 27.5%→17.0%`) \| `PAXGUSDT` **`-$22.92`** (`PF 0.73`) | ✅ **PASS (`M5a`)** / ❌ **REJECT (`PAXG`)** |
+| **`EXP-011`** | 2027-01-01 | Per-Symbol Cooldown, Official `FOMC/CPI/NFP` Blackout, & `U8_NoADA_K2 + M5a` (`5Y fapi`) | **`U8_NoADA_K2 + M5a`**: **`5/5` ปีบวก** (`1.0%: +$71.40, PF 1.16, DD 13.7%` \| `2.0%: +$229.67`) \| `SymCD` & Macro Blackout แพ้/ลดกำไร | ✅ **PASS & LIVE Stage 0 (`AUDIT-001`)** |
+| **`EXP-012`** | 2027-01-01 | Binance `TradFi` Perpetuals (10 สัญญา) + Weekend Guard `G1` & Hybrid (`fapi 2026`) | `TradFi_Core6_K2_Std_G1 +$16.76` (PF `1.50`, DD `4.5%`, `corr=+0.145`) แต่ประวัติ `<1 ปี` & `XAG` แบก `79%` | ⏸ **WATCHLIST (HOLD `<1Y`)** |
 
 ---
 
@@ -380,7 +383,7 @@
 
 - **บทเรียนความจริง & คำแนะนำก่อนใช้งานจริง:**
   1. **`Top-2` จากตะกร้า 8 เหรียญใหญ่ (`U8_NoADA_K2 + M5a`) แข็งแกร่งที่สุดข้ามทุกปีและไม่อิง `ADA`:** บวกครบ **`5/5` ปี** ทั้งที่ `Risk 1.0%` (`+$71.40`, `DD 13.7%`, `LStr 8`), `1.5%` (`+$106.12`, `DD 25.2%`), และ `2.0%` (`+$229.67`, `DD 29.0%`) ขณะที่ **`V0_Base3_Live` ชน Floor ทุกความเสี่ยงใน 4Y–5Y!**
-  2. **ข้อควรระวัง (Anti-Hype):** แม้ `U8_NoADA_K2 + M5a` จะเด่นมาก (`2022–2026`) แต่การเลือกตะกร้า `8` เหรียญและ `K=2` หลังเห็นผล `EXP-009/010` ยังมี Selection Risk เล็กน้อย — **เวลาขึ้นใช้จริงควรเริ่มที่ `Risk 1.0%` (หรือ `1.5%`) ก่อน** และ **`Gemini Carbon (High)` Audit** ทุกบรรทัดก่อนแก้ `bot/src/`!
+  2. **ข้อควรระวัง (Anti-Hype):** แม้ `U8_NoADA_K2 + M5a` จะเด่นมาก (`2022–2026`) แต่การเลือกตะกร้า `8` เหรียญและ `K=2` หลังเห็นผล `EXP-009/010` ยังมี Selection Risk เล็กน้อย — **เวลาขึ้นใช้จริงควรเริ่มที่ `Risk 1.0%` (หรือ `1.5%`) ก่อน** *(อัปเดต `2027-01-02`: ผ่าน **`Gemini Carbon (High)` `AUDIT-001`** แล้วบน commit `d7b0734`, `52/52 pytest`, Exact Parity `608` ไม้ `+$71.40 / PF 1.16 / MaxDD 13.72%`, และเปิดรันจริง Stage 0 Demo บน `hbot-sg-01` ด้วย `Risk 1.0%`, `RULE_ONLY`, `STATIC` — ดู [CARBON_AUDIT_LOG.md](CARBON_AUDIT_LOG.md))*
   3. **ลดความซับซ้อนที่ไม่จำเป็น:** ตัดทั้ง **Per-Symbol Cooldown** และ **Macro Calendar Blackout** ออกจากแผนพัฒนา (`M5a` ตัวเดียวแก้ได้สะอาดกว่าและเร็วกว่า)
 
 ---
