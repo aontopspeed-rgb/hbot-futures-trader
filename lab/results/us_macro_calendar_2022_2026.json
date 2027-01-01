@@ -1,0 +1,1469 @@
+{
+  "generated_at_utc": "2027-01-01T16:35:04.665478+00:00",
+  "timezone_rule": "America/New_York -> UTC (auto EST/EDT); FOMC assumed 14:00 NY time; BLS exact row time",
+  "years": [
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+  ],
+  "sources": {
+    "FOMC": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+    "CPI_NFP": "https://www.bls.gov/schedule/{year}/home.htm"
+  },
+  "counts": {
+    "totals": {
+      "FOMC": 40,
+      "CPI": 59,
+      "NFP": 59
+    },
+    "by_year": {
+      "FOMC": {
+        "2022": 8,
+        "2023": 8,
+        "2024": 8,
+        "2025": 8,
+        "2026": 8
+      },
+      "CPI": {
+        "2022": 12,
+        "2023": 12,
+        "2024": 12,
+        "2025": 11,
+        "2026": 12
+      },
+      "NFP": {
+        "2022": 12,
+        "2023": 12,
+        "2024": 12,
+        "2025": 11,
+        "2026": 12
+      }
+    }
+  },
+  "events": [
+    {
+      "event_type": "NFP",
+      "title": "Employment Situation for December 2021",
+      "source": "https://www.bls.gov/schedule/2022/home.htm",
+      "local_ny": "2022-01-07 08:30 EST",
+      "utc_iso": "2022-01-07T13:30:00+00:00",
+      "timestamp_ms": 1641562200000,
+      "year": 2022
+    },
+    {
+      "event_type": "CPI",
+      "title": "Consumer Price Index for December 2021",
+      "source": "https://www.bls.gov/schedule/2022/home.htm",
+      "local_ny": "2022-01-12 08:30 EST",
+      "utc_iso": "2022-01-12T13:30:00+00:00",
+      "timestamp_ms": 1641994200000,
+      "year": 2022
+    },
+    {
+      "event_type": "FOMC",
+      "title": "FOMC Statement & Rate Decision",
+      "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "local_ny": "2022-01-26 14:00 EST",
+      "utc_iso": "2022-01-26T19:00:00+00:00",
+      "timestamp_ms": 1643223600000,
+      "year": 2022
+    },
+    {
+      "event_type": "NFP",
+      "title": "Employment Situation for January 2022",
+      "source": "https://www.bls.gov/schedule/2022/home.htm",
+      "local_ny": "2022-02-04 08:30 EST",
+      "utc_iso": "2022-02-04T13:30:00+00:00",
+      "timestamp_ms": 1643981400000,
+      "year": 2022
+    },
+    {
+      "event_type": "CPI",
+      "title": "Consumer Price Index for January 2022",
+      "source": "https://www.bls.gov/schedule/2022/home.htm",
+      "local_ny": "2022-02-10 08:30 EST",
+      "utc_iso": "2022-02-10T13:30:00+00:00",
+      "timestamp_ms": 1644499800000,
+      "year": 2022
+    },
+    {
+      "event_type": "NFP",
+      "title": "Employment Situation for February 2022",
+      "source": "https://www.bls.gov/schedule/2022/home.htm",
+      "local_ny": "2022-03-04 08:30 EST",
+      "utc_iso": "2022-03-04T13:30:00+00:00",
+      "timestamp_ms": 1646400600000,
+      "year": 2022
+    },
+    {
+      "event_type": "CPI",
+      "title": "Consumer Price Index for February 2022",
+      "source": "https://www.bls.gov/schedule/2022/home.htm",
+      "local_ny": "2022-03-10 08:30 EST",
+      "utc_iso": "2022-03-10T13:30:00+00:00",
+      "timestamp_ms": 1646919000000,
+      "year": 2022
+    },
+    {
+      "event_type": "FOMC",
+      "title": "FOMC Statement & Rate Decision",
+      "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "local_ny": "2022-03-16 14:00 EDT",
+      "utc_iso": "2022-03-16T18:00:00+00:00",
+      "timestamp_ms": 1647453600000,
+      "year": 2022
+    },
+    {
+      "event_type": "NFP",
+      "title": "Employment Situation for March 2022",
+      "source": "https://www.bls.gov/schedule/2022/home.htm",
+      "local_ny": "2022-04-01 08:30 EDT",
+      "utc_iso": "2022-04-01T12:30:00+00:00",
+      "timestamp_ms": 1648816200000,
+      "year": 2022
+    },
+    {
+      "event_type": "CPI",
+      "title": "Consumer Price Index for March 2022",
+      "source": "https://www.bls.gov/schedule/2022/home.htm",
+      "local_ny": "2022-04-12 08:30 EDT",
+      "utc_iso": "2022-04-12T12:30:00+00:00",
+      "timestamp_ms": 1649766600000,
+      "year": 2022
+    },
+    {
+      "event_type": "FOMC",
+      "title": "FOMC Statement & Rate Decision",
+      "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "local_ny": "2022-05-04 14:00 EDT",
+      "utc_iso": "2022-05-04T18:00:00+00:00",
+      "timestamp_ms": 1651687200000,
+      "year": 2022
+    },
+    {
+      "event_type": "NFP",
+      "title": "Employment Situation for April 2022",
+      "source": "https://www.bls.gov/schedule/2022/home.htm",
+      "local_ny": "2022-05-06 08:30 EDT",
+      "utc_iso": "2022-05-06T12:30:00+00:00",
+      "timestamp_ms": 1651840200000,
+      "year": 2022
+    },
+    {
+      "event_type": "CPI",
+      "title": "Consumer Price Index for April 2022",
+      "source": "https://www.bls.gov/schedule/2022/home.htm",
+      "local_ny": "2022-05-11 08:30 EDT",
+      "utc_iso": "2022-05-11T12:30:00+00:00",
+      "timestamp_ms": 1652272200000,
+      "year": 2022
+    },
+    {
+      "event_type": "NFP",
+      "title": "Employment Situation for May 2022",
+      "source": "https://www.bls.gov/schedule/2022/home.htm",
+      "local_ny": "2022-06-03 08:30 EDT",
+      "utc_iso": "2022-06-03T12:30:00+00:00",
+      "timestamp_ms": 1654259400000,
+      "year": 2022
+    },
+    {
+      "event_type": "CPI",
+      "title": "Consumer Price Index for May 2022",
+      "source": "https://www.bls.gov/schedule/2022/home.htm",
+      "local_ny": "2022-06-10 08:30 EDT",
+      "utc_iso": "2022-06-10T12:30:00+00:00",
+      "timestamp_ms": 1654864200000,
+      "year": 2022
+    },
+    {
+      "event_type": "FOMC",
+      "title": "FOMC Statement & Rate Decision",
+      "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "local_ny": "2022-06-15 14:00 EDT",
+      "utc_iso": "2022-06-15T18:00:00+00:00",
+      "timestamp_ms": 1655316000000,
+      "year": 2022
+    },
+    {
+      "event_type": "NFP",
+      "title": "Employment Situation for June 2022",
+      "source": "https://www.bls.gov/schedule/2022/home.htm",
+      "local_ny": "2022-07-08 08:30 EDT",
+      "utc_iso": "2022-07-08T12:30:00+00:00",
+      "timestamp_ms": 1657283400000,
+      "year": 2022
+    },
+    {
+      "event_type": "CPI",
+      "title": "Consumer Price Index for June 2022",
+      "source": "https://www.bls.gov/schedule/2022/home.htm",
+      "local_ny": "2022-07-13 08:30 EDT",
+      "utc_iso": "2022-07-13T12:30:00+00:00",
+      "timestamp_ms": 1657715400000,
+      "year": 2022
+    },
+    {
+      "event_type": "FOMC",
+      "title": "FOMC Statement & Rate Decision",
+      "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "local_ny": "2022-07-27 14:00 EDT",
+      "utc_iso": "2022-07-27T18:00:00+00:00",
+      "timestamp_ms": 1658944800000,
+      "year": 2022
+    },
+    {
+      "event_type": "NFP",
+      "title": "Employment Situation for July 2022",
+      "source": "https://www.bls.gov/schedule/2022/home.htm",
+      "local_ny": "2022-08-05 08:30 EDT",
+      "utc_iso": "2022-08-05T12:30:00+00:00",
+      "timestamp_ms": 1659702600000,
+      "year": 2022
+    },
+    {
+      "event_type": "CPI",
+      "title": "Consumer Price Index for July 2022",
+      "source": "https://www.bls.gov/schedule/2022/home.htm",
+      "local_ny": "2022-08-10 08:30 EDT",
+      "utc_iso": "2022-08-10T12:30:00+00:00",
+      "timestamp_ms": 1660134600000,
+      "year": 2022
+    },
+    {
+      "event_type": "NFP",
+      "title": "Employment Situation for August 2022",
+      "source": "https://www.bls.gov/schedule/2022/home.htm",
+      "local_ny": "2022-09-02 08:30 EDT",
+      "utc_iso": "2022-09-02T12:30:00+00:00",
+      "timestamp_ms": 1662121800000,
+      "year": 2022
+    },
+    {
+      "event_type": "CPI",
+      "title": "Consumer Price Index for August 2022",
+      "source": "https://www.bls.gov/schedule/2022/home.htm",
+      "local_ny": "2022-09-13 08:30 EDT",
+      "utc_iso": "2022-09-13T12:30:00+00:00",
+      "timestamp_ms": 1663072200000,
+      "year": 2022
+    },
+    {
+      "event_type": "FOMC",
+      "title": "FOMC Statement & Rate Decision",
+      "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "local_ny": "2022-09-21 14:00 EDT",
+      "utc_iso": "2022-09-21T18:00:00+00:00",
+      "timestamp_ms": 1663783200000,
+      "year": 2022
+    },
+    {
+      "event_type": "NFP",
+      "title": "Employment Situation for September 2022",
+      "source": "https://www.bls.gov/schedule/2022/home.htm",
+      "local_ny": "2022-10-07 08:30 EDT",
+      "utc_iso": "2022-10-07T12:30:00+00:00",
+      "timestamp_ms": 1665145800000,
+      "year": 2022
+    },
+    {
+      "event_type": "CPI",
+      "title": "Consumer Price Index for September 2022",
+      "source": "https://www.bls.gov/schedule/2022/home.htm",
+      "local_ny": "2022-10-13 08:30 EDT",
+      "utc_iso": "2022-10-13T12:30:00+00:00",
+      "timestamp_ms": 1665664200000,
+      "year": 2022
+    },
+    {
+      "event_type": "FOMC",
+      "title": "FOMC Statement & Rate Decision",
+      "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "local_ny": "2022-11-02 14:00 EDT",
+      "utc_iso": "2022-11-02T18:00:00+00:00",
+      "timestamp_ms": 1667412000000,
+      "year": 2022
+    },
+    {
+      "event_type": "NFP",
+      "title": "Employment Situation for October 2022",
+      "source": "https://www.bls.gov/schedule/2022/home.htm",
+      "local_ny": "2022-11-04 08:30 EDT",
+      "utc_iso": "2022-11-04T12:30:00+00:00",
+      "timestamp_ms": 1667565000000,
+      "year": 2022
+    },
+    {
+      "event_type": "CPI",
+      "title": "Consumer Price Index for October 2022",
+      "source": "https://www.bls.gov/schedule/2022/home.htm",
+      "local_ny": "2022-11-10 08:30 EST",
+      "utc_iso": "2022-11-10T13:30:00+00:00",
+      "timestamp_ms": 1668087000000,
+      "year": 2022
+    },
+    {
+      "event_type": "NFP",
+      "title": "Employment Situation for November 2022",
+      "source": "https://www.bls.gov/schedule/2022/home.htm",
+      "local_ny": "2022-12-02 08:30 EST",
+      "utc_iso": "2022-12-02T13:30:00+00:00",
+      "timestamp_ms": 1669987800000,
+      "year": 2022
+    },
+    {
+      "event_type": "CPI",
+      "title": "Consumer Price Index for November 2022",
+      "source": "https://www.bls.gov/schedule/2022/home.htm",
+      "local_ny": "2022-12-13 08:30 EST",
+      "utc_iso": "2022-12-13T13:30:00+00:00",
+      "timestamp_ms": 1670938200000,
+      "year": 2022
+    },
+    {
+      "event_type": "FOMC",
+      "title": "FOMC Statement & Rate Decision",
+      "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "local_ny": "2022-12-14 14:00 EST",
+      "utc_iso": "2022-12-14T19:00:00+00:00",
+      "timestamp_ms": 1671044400000,
+      "year": 2022
+    },
+    {
+      "event_type": "NFP",
+      "title": "Employment Situation for December 2022",
+      "source": "https://www.bls.gov/schedule/2023/home.htm",
+      "local_ny": "2023-01-06 08:30 EST",
+      "utc_iso": "2023-01-06T13:30:00+00:00",
+      "timestamp_ms": 1673011800000,
+      "year": 2023
+    },
+    {
+      "event_type": "CPI",
+      "title": "Consumer Price Index for December 2022",
+      "source": "https://www.bls.gov/schedule/2023/home.htm",
+      "local_ny": "2023-01-12 08:30 EST",
+      "utc_iso": "2023-01-12T13:30:00+00:00",
+      "timestamp_ms": 1673530200000,
+      "year": 2023
+    },
+    {
+      "event_type": "FOMC",
+      "title": "FOMC Statement & Rate Decision",
+      "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "local_ny": "2023-02-01 14:00 EST",
+      "utc_iso": "2023-02-01T19:00:00+00:00",
+      "timestamp_ms": 1675278000000,
+      "year": 2023
+    },
+    {
+      "event_type": "NFP",
+      "title": "Employment Situation for January 2023",
+      "source": "https://www.bls.gov/schedule/2023/home.htm",
+      "local_ny": "2023-02-03 08:30 EST",
+      "utc_iso": "2023-02-03T13:30:00+00:00",
+      "timestamp_ms": 1675431000000,
+      "year": 2023
+    },
+    {
+      "event_type": "CPI",
+      "title": "Consumer Price Index for January 2023",
+      "source": "https://www.bls.gov/schedule/2023/home.htm",
+      "local_ny": "2023-02-14 08:30 EST",
+      "utc_iso": "2023-02-14T13:30:00+00:00",
+      "timestamp_ms": 1676381400000,
+      "year": 2023
+    },
+    {
+      "event_type": "NFP",
+      "title": "Employment Situation for February 2023",
+      "source": "https://www.bls.gov/schedule/2023/home.htm",
+      "local_ny": "2023-03-10 08:30 EST",
+      "utc_iso": "2023-03-10T13:30:00+00:00",
+      "timestamp_ms": 1678455000000,
+      "year": 2023
+    },
+    {
+      "event_type": "CPI",
+      "title": "Consumer Price Index for February 2023",
+      "source": "https://www.bls.gov/schedule/2023/home.htm",
+      "local_ny": "2023-03-14 08:30 EDT",
+      "utc_iso": "2023-03-14T12:30:00+00:00",
+      "timestamp_ms": 1678797000000,
+      "year": 2023
+    },
+    {
+      "event_type": "FOMC",
+      "title": "FOMC Statement & Rate Decision",
+      "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "local_ny": "2023-03-22 14:00 EDT",
+      "utc_iso": "2023-03-22T18:00:00+00:00",
+      "timestamp_ms": 1679508000000,
+      "year": 2023
+    },
+    {
+      "event_type": "NFP",
+      "title": "Employment Situation for March 2023",
+      "source": "https://www.bls.gov/schedule/2023/home.htm",
+      "local_ny": "2023-04-07 08:30 EDT",
+      "utc_iso": "2023-04-07T12:30:00+00:00",
+      "timestamp_ms": 1680870600000,
+      "year": 2023
+    },
+    {
+      "event_type": "CPI",
+      "title": "Consumer Price Index for March 2023",
+      "source": "https://www.bls.gov/schedule/2023/home.htm",
+      "local_ny": "2023-04-12 08:30 EDT",
+      "utc_iso": "2023-04-12T12:30:00+00:00",
+      "timestamp_ms": 1681302600000,
+      "year": 2023
+    },
+    {
+      "event_type": "FOMC",
+      "title": "FOMC Statement & Rate Decision",
+      "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "local_ny": "2023-05-03 14:00 EDT",
+      "utc_iso": "2023-05-03T18:00:00+00:00",
+      "timestamp_ms": 1683136800000,
+      "year": 2023
+    },
+    {
+      "event_type": "NFP",
+      "title": "Employment Situation for April 2023",
+      "source": "https://www.bls.gov/schedule/2023/home.htm",
+      "local_ny": "2023-05-05 08:30 EDT",
+      "utc_iso": "2023-05-05T12:30:00+00:00",
+      "timestamp_ms": 1683289800000,
+      "year": 2023
+    },
+    {
+      "event_type": "CPI",
+      "title": "Consumer Price Index for April 2023",
+      "source": "https://www.bls.gov/schedule/2023/home.htm",
+      "local_ny": "2023-05-10 08:30 EDT",
+      "utc_iso": "2023-05-10T12:30:00+00:00",
+      "timestamp_ms": 1683721800000,
+      "year": 2023
+    },
+    {
+      "event_type": "NFP",
+      "title": "Employment Situation for May 2023",
+      "source": "https://www.bls.gov/schedule/2023/home.htm",
+      "local_ny": "2023-06-02 08:30 EDT",
+      "utc_iso": "2023-06-02T12:30:00+00:00",
+      "timestamp_ms": 1685709000000,
+      "year": 2023
+    },
+    {
+      "event_type": "CPI",
+      "title": "Consumer Price Index for May 2023",
+      "source": "https://www.bls.gov/schedule/2023/home.htm",
+      "local_ny": "2023-06-13 08:30 EDT",
+      "utc_iso": "2023-06-13T12:30:00+00:00",
+      "timestamp_ms": 1686659400000,
+      "year": 2023
+    },
+    {
+      "event_type": "FOMC",
+      "title": "FOMC Statement & Rate Decision",
+      "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "local_ny": "2023-06-14 14:00 EDT",
+      "utc_iso": "2023-06-14T18:00:00+00:00",
+      "timestamp_ms": 1686765600000,
+      "year": 2023
+    },
+    {
+      "event_type": "NFP",
+      "title": "Employment Situation for June 2023",
+      "source": "https://www.bls.gov/schedule/2023/home.htm",
+      "local_ny": "2023-07-07 08:30 EDT",
+      "utc_iso": "2023-07-07T12:30:00+00:00",
+      "timestamp_ms": 1688733000000,
+      "year": 2023
+    },
+    {
+      "event_type": "CPI",
+      "title": "Consumer Price Index for June 2023",
+      "source": "https://www.bls.gov/schedule/2023/home.htm",
+      "local_ny": "2023-07-12 08:30 EDT",
+      "utc_iso": "2023-07-12T12:30:00+00:00",
+      "timestamp_ms": 1689165000000,
+      "year": 2023
+    },
+    {
+      "event_type": "FOMC",
+      "title": "FOMC Statement & Rate Decision",
+      "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "local_ny": "2023-07-26 14:00 EDT",
+      "utc_iso": "2023-07-26T18:00:00+00:00",
+      "timestamp_ms": 1690394400000,
+      "year": 2023
+    },
+    {
+      "event_type": "NFP",
+      "title": "Employment Situation for July 2023",
+      "source": "https://www.bls.gov/schedule/2023/home.htm",
+      "local_ny": "2023-08-04 08:30 EDT",
+      "utc_iso": "2023-08-04T12:30:00+00:00",
+      "timestamp_ms": 1691152200000,
+      "year": 2023
+    },
+    {
+      "event_type": "CPI",
+      "title": "Consumer Price Index for July 2023",
+      "source": "https://www.bls.gov/schedule/2023/home.htm",
+      "local_ny": "2023-08-10 08:30 EDT",
+      "utc_iso": "2023-08-10T12:30:00+00:00",
+      "timestamp_ms": 1691670600000,
+      "year": 2023
+    },
+    {
+      "event_type": "NFP",
+      "title": "Employment Situation for August 2023",
+      "source": "https://www.bls.gov/schedule/2023/home.htm",
+      "local_ny": "2023-09-01 08:30 EDT",
+      "utc_iso": "2023-09-01T12:30:00+00:00",
+      "timestamp_ms": 1693571400000,
+      "year": 2023
+    },
+    {
+      "event_type": "CPI",
+      "title": "Consumer Price Index for August 2023",
+      "source": "https://www.bls.gov/schedule/2023/home.htm",
+      "local_ny": "2023-09-13 08:30 EDT",
+      "utc_iso": "2023-09-13T12:30:00+00:00",
+      "timestamp_ms": 1694608200000,
+      "year": 2023
+    },
+    {
+      "event_type": "FOMC",
+      "title": "FOMC Statement & Rate Decision",
+      "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "local_ny": "2023-09-20 14:00 EDT",
+      "utc_iso": "2023-09-20T18:00:00+00:00",
+      "timestamp_ms": 1695232800000,
+      "year": 2023
+    },
+    {
+      "event_type": "NFP",
+      "title": "Employment Situation for September 2023",
+      "source": "https://www.bls.gov/schedule/2023/home.htm",
+      "local_ny": "2023-10-06 08:30 EDT",
+      "utc_iso": "2023-10-06T12:30:00+00:00",
+      "timestamp_ms": 1696595400000,
+      "year": 2023
+    },
+    {
+      "event_type": "CPI",
+      "title": "Consumer Price Index for September 2023",
+      "source": "https://www.bls.gov/schedule/2023/home.htm",
+      "local_ny": "2023-10-12 08:30 EDT",
+      "utc_iso": "2023-10-12T12:30:00+00:00",
+      "timestamp_ms": 1697113800000,
+      "year": 2023
+    },
+    {
+      "event_type": "FOMC",
+      "title": "FOMC Statement & Rate Decision",
+      "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "local_ny": "2023-11-01 14:00 EDT",
+      "utc_iso": "2023-11-01T18:00:00+00:00",
+      "timestamp_ms": 1698861600000,
+      "year": 2023
+    },
+    {
+      "event_type": "NFP",
+      "title": "Employment Situation for October 2023",
+      "source": "https://www.bls.gov/schedule/2023/home.htm",
+      "local_ny": "2023-11-03 08:30 EDT",
+      "utc_iso": "2023-11-03T12:30:00+00:00",
+      "timestamp_ms": 1699014600000,
+      "year": 2023
+    },
+    {
+      "event_type": "CPI",
+      "title": "Consumer Price Index for October 2023",
+      "source": "https://www.bls.gov/schedule/2023/home.htm",
+      "local_ny": "2023-11-14 08:30 EST",
+      "utc_iso": "2023-11-14T13:30:00+00:00",
+      "timestamp_ms": 1699968600000,
+      "year": 2023
+    },
+    {
+      "event_type": "NFP",
+      "title": "Employment Situation for November 2023",
+      "source": "https://www.bls.gov/schedule/2023/home.htm",
+      "local_ny": "2023-12-08 08:30 EST",
+      "utc_iso": "2023-12-08T13:30:00+00:00",
+      "timestamp_ms": 1702042200000,
+      "year": 2023
+    },
+    {
+      "event_type": "CPI",
+      "title": "Consumer Price Index for November 2023",
+      "source": "https://www.bls.gov/schedule/2023/home.htm",
+      "local_ny": "2023-12-12 08:30 EST",
+      "utc_iso": "2023-12-12T13:30:00+00:00",
+      "timestamp_ms": 1702387800000,
+      "year": 2023
+    },
+    {
+      "event_type": "FOMC",
+      "title": "FOMC Statement & Rate Decision",
+      "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "local_ny": "2023-12-13 14:00 EST",
+      "utc_iso": "2023-12-13T19:00:00+00:00",
+      "timestamp_ms": 1702494000000,
+      "year": 2023
+    },
+    {
+      "event_type": "NFP",
+      "title": "Employment Situation for December 2023",
+      "source": "https://www.bls.gov/schedule/2024/home.htm",
+      "local_ny": "2024-01-05 08:30 EST",
+      "utc_iso": "2024-01-05T13:30:00+00:00",
+      "timestamp_ms": 1704461400000,
+      "year": 2024
+    },
+    {
+      "event_type": "CPI",
+      "title": "Consumer Price Index for December 2023",
+      "source": "https://www.bls.gov/schedule/2024/home.htm",
+      "local_ny": "2024-01-11 08:30 EST",
+      "utc_iso": "2024-01-11T13:30:00+00:00",
+      "timestamp_ms": 1704979800000,
+      "year": 2024
+    },
+    {
+      "event_type": "FOMC",
+      "title": "FOMC Statement & Rate Decision",
+      "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "local_ny": "2024-01-31 14:00 EST",
+      "utc_iso": "2024-01-31T19:00:00+00:00",
+      "timestamp_ms": 1706727600000,
+      "year": 2024
+    },
+    {
+      "event_type": "NFP",
+      "title": "Employment Situation for January 2024",
+      "source": "https://www.bls.gov/schedule/2024/home.htm",
+      "local_ny": "2024-02-02 08:30 EST",
+      "utc_iso": "2024-02-02T13:30:00+00:00",
+      "timestamp_ms": 1706880600000,
+      "year": 2024
+    },
+    {
+      "event_type": "CPI",
+      "title": "Consumer Price Index for January 2024",
+      "source": "https://www.bls.gov/schedule/2024/home.htm",
+      "local_ny": "2024-02-13 08:30 EST",
+      "utc_iso": "2024-02-13T13:30:00+00:00",
+      "timestamp_ms": 1707831000000,
+      "year": 2024
+    },
+    {
+      "event_type": "NFP",
+      "title": "Employment Situation for February 2024",
+      "source": "https://www.bls.gov/schedule/2024/home.htm",
+      "local_ny": "2024-03-08 08:30 EST",
+      "utc_iso": "2024-03-08T13:30:00+00:00",
+      "timestamp_ms": 1709904600000,
+      "year": 2024
+    },
+    {
+      "event_type": "CPI",
+      "title": "Consumer Price Index for February 2024",
+      "source": "https://www.bls.gov/schedule/2024/home.htm",
+      "local_ny": "2024-03-12 08:30 EDT",
+      "utc_iso": "2024-03-12T12:30:00+00:00",
+      "timestamp_ms": 1710246600000,
+      "year": 2024
+    },
+    {
+      "event_type": "FOMC",
+      "title": "FOMC Statement & Rate Decision",
+      "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "local_ny": "2024-03-20 14:00 EDT",
+      "utc_iso": "2024-03-20T18:00:00+00:00",
+      "timestamp_ms": 1710957600000,
+      "year": 2024
+    },
+    {
+      "event_type": "NFP",
+      "title": "Employment Situation for March 2024",
+      "source": "https://www.bls.gov/schedule/2024/home.htm",
+      "local_ny": "2024-04-05 08:30 EDT",
+      "utc_iso": "2024-04-05T12:30:00+00:00",
+      "timestamp_ms": 1712320200000,
+      "year": 2024
+    },
+    {
+      "event_type": "CPI",
+      "title": "Consumer Price Index for March 2024",
+      "source": "https://www.bls.gov/schedule/2024/home.htm",
+      "local_ny": "2024-04-10 08:30 EDT",
+      "utc_iso": "2024-04-10T12:30:00+00:00",
+      "timestamp_ms": 1712752200000,
+      "year": 2024
+    },
+    {
+      "event_type": "FOMC",
+      "title": "FOMC Statement & Rate Decision",
+      "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "local_ny": "2024-05-01 14:00 EDT",
+      "utc_iso": "2024-05-01T18:00:00+00:00",
+      "timestamp_ms": 1714586400000,
+      "year": 2024
+    },
+    {
+      "event_type": "NFP",
+      "title": "Employment Situation for April 2024",
+      "source": "https://www.bls.gov/schedule/2024/home.htm",
+      "local_ny": "2024-05-03 08:30 EDT",
+      "utc_iso": "2024-05-03T12:30:00+00:00",
+      "timestamp_ms": 1714739400000,
+      "year": 2024
+    },
+    {
+      "event_type": "CPI",
+      "title": "Consumer Price Index for April 2024",
+      "source": "https://www.bls.gov/schedule/2024/home.htm",
+      "local_ny": "2024-05-15 08:30 EDT",
+      "utc_iso": "2024-05-15T12:30:00+00:00",
+      "timestamp_ms": 1715776200000,
+      "year": 2024
+    },
+    {
+      "event_type": "NFP",
+      "title": "Employment Situation for May 2024",
+      "source": "https://www.bls.gov/schedule/2024/home.htm",
+      "local_ny": "2024-06-07 08:30 EDT",
+      "utc_iso": "2024-06-07T12:30:00+00:00",
+      "timestamp_ms": 1717763400000,
+      "year": 2024
+    },
+    {
+      "event_type": "CPI",
+      "title": "Consumer Price Index for May 2024",
+      "source": "https://www.bls.gov/schedule/2024/home.htm",
+      "local_ny": "2024-06-12 08:30 EDT",
+      "utc_iso": "2024-06-12T12:30:00+00:00",
+      "timestamp_ms": 1718195400000,
+      "year": 2024
+    },
+    {
+      "event_type": "FOMC",
+      "title": "FOMC Statement & Rate Decision",
+      "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "local_ny": "2024-06-12 14:00 EDT",
+      "utc_iso": "2024-06-12T18:00:00+00:00",
+      "timestamp_ms": 1718215200000,
+      "year": 2024
+    },
+    {
+      "event_type": "NFP",
+      "title": "Employment Situation for June 2024",
+      "source": "https://www.bls.gov/schedule/2024/home.htm",
+      "local_ny": "2024-07-05 08:30 EDT",
+      "utc_iso": "2024-07-05T12:30:00+00:00",
+      "timestamp_ms": 1720182600000,
+      "year": 2024
+    },
+    {
+      "event_type": "CPI",
+      "title": "Consumer Price Index for June 2024",
+      "source": "https://www.bls.gov/schedule/2024/home.htm",
+      "local_ny": "2024-07-11 08:30 EDT",
+      "utc_iso": "2024-07-11T12:30:00+00:00",
+      "timestamp_ms": 1720701000000,
+      "year": 2024
+    },
+    {
+      "event_type": "FOMC",
+      "title": "FOMC Statement & Rate Decision",
+      "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "local_ny": "2024-07-31 14:00 EDT",
+      "utc_iso": "2024-07-31T18:00:00+00:00",
+      "timestamp_ms": 1722448800000,
+      "year": 2024
+    },
+    {
+      "event_type": "NFP",
+      "title": "Employment Situation for July 2024",
+      "source": "https://www.bls.gov/schedule/2024/home.htm",
+      "local_ny": "2024-08-02 08:30 EDT",
+      "utc_iso": "2024-08-02T12:30:00+00:00",
+      "timestamp_ms": 1722601800000,
+      "year": 2024
+    },
+    {
+      "event_type": "CPI",
+      "title": "Consumer Price Index for July 2024",
+      "source": "https://www.bls.gov/schedule/2024/home.htm",
+      "local_ny": "2024-08-14 08:30 EDT",
+      "utc_iso": "2024-08-14T12:30:00+00:00",
+      "timestamp_ms": 1723638600000,
+      "year": 2024
+    },
+    {
+      "event_type": "NFP",
+      "title": "Employment Situation for August 2024",
+      "source": "https://www.bls.gov/schedule/2024/home.htm",
+      "local_ny": "2024-09-06 08:30 EDT",
+      "utc_iso": "2024-09-06T12:30:00+00:00",
+      "timestamp_ms": 1725625800000,
+      "year": 2024
+    },
+    {
+      "event_type": "CPI",
+      "title": "Consumer Price Index for August 2024",
+      "source": "https://www.bls.gov/schedule/2024/home.htm",
+      "local_ny": "2024-09-11 08:30 EDT",
+      "utc_iso": "2024-09-11T12:30:00+00:00",
+      "timestamp_ms": 1726057800000,
+      "year": 2024
+    },
+    {
+      "event_type": "FOMC",
+      "title": "FOMC Statement & Rate Decision",
+      "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "local_ny": "2024-09-18 14:00 EDT",
+      "utc_iso": "2024-09-18T18:00:00+00:00",
+      "timestamp_ms": 1726682400000,
+      "year": 2024
+    },
+    {
+      "event_type": "NFP",
+      "title": "Employment Situation for September 2024",
+      "source": "https://www.bls.gov/schedule/2024/home.htm",
+      "local_ny": "2024-10-04 08:30 EDT",
+      "utc_iso": "2024-10-04T12:30:00+00:00",
+      "timestamp_ms": 1728045000000,
+      "year": 2024
+    },
+    {
+      "event_type": "CPI",
+      "title": "Consumer Price Index for September 2024",
+      "source": "https://www.bls.gov/schedule/2024/home.htm",
+      "local_ny": "2024-10-10 08:30 EDT",
+      "utc_iso": "2024-10-10T12:30:00+00:00",
+      "timestamp_ms": 1728563400000,
+      "year": 2024
+    },
+    {
+      "event_type": "NFP",
+      "title": "Employment Situation for October 2024",
+      "source": "https://www.bls.gov/schedule/2024/home.htm",
+      "local_ny": "2024-11-01 08:30 EDT",
+      "utc_iso": "2024-11-01T12:30:00+00:00",
+      "timestamp_ms": 1730464200000,
+      "year": 2024
+    },
+    {
+      "event_type": "FOMC",
+      "title": "FOMC Statement & Rate Decision",
+      "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "local_ny": "2024-11-07 14:00 EST",
+      "utc_iso": "2024-11-07T19:00:00+00:00",
+      "timestamp_ms": 1731006000000,
+      "year": 2024
+    },
+    {
+      "event_type": "CPI",
+      "title": "Consumer Price Index for October 2024",
+      "source": "https://www.bls.gov/schedule/2024/home.htm",
+      "local_ny": "2024-11-13 08:30 EST",
+      "utc_iso": "2024-11-13T13:30:00+00:00",
+      "timestamp_ms": 1731504600000,
+      "year": 2024
+    },
+    {
+      "event_type": "NFP",
+      "title": "Employment Situation for November 2024",
+      "source": "https://www.bls.gov/schedule/2024/home.htm",
+      "local_ny": "2024-12-06 08:30 EST",
+      "utc_iso": "2024-12-06T13:30:00+00:00",
+      "timestamp_ms": 1733491800000,
+      "year": 2024
+    },
+    {
+      "event_type": "CPI",
+      "title": "Consumer Price Index for November 2024",
+      "source": "https://www.bls.gov/schedule/2024/home.htm",
+      "local_ny": "2024-12-11 08:30 EST",
+      "utc_iso": "2024-12-11T13:30:00+00:00",
+      "timestamp_ms": 1733923800000,
+      "year": 2024
+    },
+    {
+      "event_type": "FOMC",
+      "title": "FOMC Statement & Rate Decision",
+      "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "local_ny": "2024-12-18 14:00 EST",
+      "utc_iso": "2024-12-18T19:00:00+00:00",
+      "timestamp_ms": 1734548400000,
+      "year": 2024
+    },
+    {
+      "event_type": "NFP",
+      "title": "Employment Situation for December 2024",
+      "source": "https://www.bls.gov/schedule/2025/home.htm",
+      "local_ny": "2025-01-10 08:30 EST",
+      "utc_iso": "2025-01-10T13:30:00+00:00",
+      "timestamp_ms": 1736515800000,
+      "year": 2025
+    },
+    {
+      "event_type": "CPI",
+      "title": "Consumer Price Index for December 2024",
+      "source": "https://www.bls.gov/schedule/2025/home.htm",
+      "local_ny": "2025-01-15 08:30 EST",
+      "utc_iso": "2025-01-15T13:30:00+00:00",
+      "timestamp_ms": 1736947800000,
+      "year": 2025
+    },
+    {
+      "event_type": "FOMC",
+      "title": "FOMC Statement & Rate Decision",
+      "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "local_ny": "2025-01-29 14:00 EST",
+      "utc_iso": "2025-01-29T19:00:00+00:00",
+      "timestamp_ms": 1738177200000,
+      "year": 2025
+    },
+    {
+      "event_type": "NFP",
+      "title": "Employment Situation for January 2025",
+      "source": "https://www.bls.gov/schedule/2025/home.htm",
+      "local_ny": "2025-02-07 08:30 EST",
+      "utc_iso": "2025-02-07T13:30:00+00:00",
+      "timestamp_ms": 1738935000000,
+      "year": 2025
+    },
+    {
+      "event_type": "CPI",
+      "title": "Consumer Price Index for January 2025",
+      "source": "https://www.bls.gov/schedule/2025/home.htm",
+      "local_ny": "2025-02-12 08:30 EST",
+      "utc_iso": "2025-02-12T13:30:00+00:00",
+      "timestamp_ms": 1739367000000,
+      "year": 2025
+    },
+    {
+      "event_type": "NFP",
+      "title": "Employment Situation for February 2025",
+      "source": "https://www.bls.gov/schedule/2025/home.htm",
+      "local_ny": "2025-03-07 08:30 EST",
+      "utc_iso": "2025-03-07T13:30:00+00:00",
+      "timestamp_ms": 1741354200000,
+      "year": 2025
+    },
+    {
+      "event_type": "CPI",
+      "title": "Consumer Price Index for February 2025",
+      "source": "https://www.bls.gov/schedule/2025/home.htm",
+      "local_ny": "2025-03-12 08:30 EDT",
+      "utc_iso": "2025-03-12T12:30:00+00:00",
+      "timestamp_ms": 1741782600000,
+      "year": 2025
+    },
+    {
+      "event_type": "FOMC",
+      "title": "FOMC Statement & Rate Decision",
+      "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "local_ny": "2025-03-19 14:00 EDT",
+      "utc_iso": "2025-03-19T18:00:00+00:00",
+      "timestamp_ms": 1742407200000,
+      "year": 2025
+    },
+    {
+      "event_type": "NFP",
+      "title": "Employment Situation for March 2025",
+      "source": "https://www.bls.gov/schedule/2025/home.htm",
+      "local_ny": "2025-04-04 08:30 EDT",
+      "utc_iso": "2025-04-04T12:30:00+00:00",
+      "timestamp_ms": 1743769800000,
+      "year": 2025
+    },
+    {
+      "event_type": "CPI",
+      "title": "Consumer Price Index for March 2025",
+      "source": "https://www.bls.gov/schedule/2025/home.htm",
+      "local_ny": "2025-04-10 08:30 EDT",
+      "utc_iso": "2025-04-10T12:30:00+00:00",
+      "timestamp_ms": 1744288200000,
+      "year": 2025
+    },
+    {
+      "event_type": "NFP",
+      "title": "Employment Situation for April 2025",
+      "source": "https://www.bls.gov/schedule/2025/home.htm",
+      "local_ny": "2025-05-02 08:30 EDT",
+      "utc_iso": "2025-05-02T12:30:00+00:00",
+      "timestamp_ms": 1746189000000,
+      "year": 2025
+    },
+    {
+      "event_type": "FOMC",
+      "title": "FOMC Statement & Rate Decision",
+      "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "local_ny": "2025-05-07 14:00 EDT",
+      "utc_iso": "2025-05-07T18:00:00+00:00",
+      "timestamp_ms": 1746640800000,
+      "year": 2025
+    },
+    {
+      "event_type": "CPI",
+      "title": "Consumer Price Index for April 2025",
+      "source": "https://www.bls.gov/schedule/2025/home.htm",
+      "local_ny": "2025-05-13 08:30 EDT",
+      "utc_iso": "2025-05-13T12:30:00+00:00",
+      "timestamp_ms": 1747139400000,
+      "year": 2025
+    },
+    {
+      "event_type": "NFP",
+      "title": "Employment Situation for May 2025",
+      "source": "https://www.bls.gov/schedule/2025/home.htm",
+      "local_ny": "2025-06-06 08:30 EDT",
+      "utc_iso": "2025-06-06T12:30:00+00:00",
+      "timestamp_ms": 1749213000000,
+      "year": 2025
+    },
+    {
+      "event_type": "CPI",
+      "title": "Consumer Price Index for May 2025",
+      "source": "https://www.bls.gov/schedule/2025/home.htm",
+      "local_ny": "2025-06-11 08:30 EDT",
+      "utc_iso": "2025-06-11T12:30:00+00:00",
+      "timestamp_ms": 1749645000000,
+      "year": 2025
+    },
+    {
+      "event_type": "FOMC",
+      "title": "FOMC Statement & Rate Decision",
+      "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "local_ny": "2025-06-18 14:00 EDT",
+      "utc_iso": "2025-06-18T18:00:00+00:00",
+      "timestamp_ms": 1750269600000,
+      "year": 2025
+    },
+    {
+      "event_type": "NFP",
+      "title": "Employment Situation for June 2025",
+      "source": "https://www.bls.gov/schedule/2025/home.htm",
+      "local_ny": "2025-07-03 08:30 EDT",
+      "utc_iso": "2025-07-03T12:30:00+00:00",
+      "timestamp_ms": 1751545800000,
+      "year": 2025
+    },
+    {
+      "event_type": "CPI",
+      "title": "Consumer Price Index for June 2025",
+      "source": "https://www.bls.gov/schedule/2025/home.htm",
+      "local_ny": "2025-07-15 08:30 EDT",
+      "utc_iso": "2025-07-15T12:30:00+00:00",
+      "timestamp_ms": 1752582600000,
+      "year": 2025
+    },
+    {
+      "event_type": "FOMC",
+      "title": "FOMC Statement & Rate Decision",
+      "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "local_ny": "2025-07-30 14:00 EDT",
+      "utc_iso": "2025-07-30T18:00:00+00:00",
+      "timestamp_ms": 1753898400000,
+      "year": 2025
+    },
+    {
+      "event_type": "NFP",
+      "title": "Employment Situation for July 2025",
+      "source": "https://www.bls.gov/schedule/2025/home.htm",
+      "local_ny": "2025-08-01 08:30 EDT",
+      "utc_iso": "2025-08-01T12:30:00+00:00",
+      "timestamp_ms": 1754051400000,
+      "year": 2025
+    },
+    {
+      "event_type": "CPI",
+      "title": "Consumer Price Index for July 2025",
+      "source": "https://www.bls.gov/schedule/2025/home.htm",
+      "local_ny": "2025-08-12 08:30 EDT",
+      "utc_iso": "2025-08-12T12:30:00+00:00",
+      "timestamp_ms": 1755001800000,
+      "year": 2025
+    },
+    {
+      "event_type": "NFP",
+      "title": "Employment Situation for August 2025",
+      "source": "https://www.bls.gov/schedule/2025/home.htm",
+      "local_ny": "2025-09-05 08:30 EDT",
+      "utc_iso": "2025-09-05T12:30:00+00:00",
+      "timestamp_ms": 1757075400000,
+      "year": 2025
+    },
+    {
+      "event_type": "CPI",
+      "title": "Consumer Price Index for August 2025",
+      "source": "https://www.bls.gov/schedule/2025/home.htm",
+      "local_ny": "2025-09-11 08:30 EDT",
+      "utc_iso": "2025-09-11T12:30:00+00:00",
+      "timestamp_ms": 1757593800000,
+      "year": 2025
+    },
+    {
+      "event_type": "FOMC",
+      "title": "FOMC Statement & Rate Decision",
+      "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "local_ny": "2025-09-17 14:00 EDT",
+      "utc_iso": "2025-09-17T18:00:00+00:00",
+      "timestamp_ms": 1758132000000,
+      "year": 2025
+    },
+    {
+      "event_type": "CPI",
+      "title": "Consumer Price Index for September 2025",
+      "source": "https://www.bls.gov/schedule/2025/home.htm",
+      "local_ny": "2025-10-24 08:30 EDT",
+      "utc_iso": "2025-10-24T12:30:00+00:00",
+      "timestamp_ms": 1761309000000,
+      "year": 2025
+    },
+    {
+      "event_type": "FOMC",
+      "title": "FOMC Statement & Rate Decision",
+      "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "local_ny": "2025-10-29 14:00 EDT",
+      "utc_iso": "2025-10-29T18:00:00+00:00",
+      "timestamp_ms": 1761760800000,
+      "year": 2025
+    },
+    {
+      "event_type": "NFP",
+      "title": "Employment Situation for September 2025",
+      "source": "https://www.bls.gov/schedule/2025/home.htm",
+      "local_ny": "2025-11-20 08:30 EST",
+      "utc_iso": "2025-11-20T13:30:00+00:00",
+      "timestamp_ms": 1763645400000,
+      "year": 2025
+    },
+    {
+      "event_type": "FOMC",
+      "title": "FOMC Statement & Rate Decision",
+      "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "local_ny": "2025-12-10 14:00 EST",
+      "utc_iso": "2025-12-10T19:00:00+00:00",
+      "timestamp_ms": 1765393200000,
+      "year": 2025
+    },
+    {
+      "event_type": "NFP",
+      "title": "Employment Situation for November 2025",
+      "source": "https://www.bls.gov/schedule/2025/home.htm",
+      "local_ny": "2025-12-16 08:30 EST",
+      "utc_iso": "2025-12-16T13:30:00+00:00",
+      "timestamp_ms": 1765891800000,
+      "year": 2025
+    },
+    {
+      "event_type": "CPI",
+      "title": "Consumer Price Index for November 2025",
+      "source": "https://www.bls.gov/schedule/2025/home.htm",
+      "local_ny": "2025-12-18 08:30 EST",
+      "utc_iso": "2025-12-18T13:30:00+00:00",
+      "timestamp_ms": 1766064600000,
+      "year": 2025
+    },
+    {
+      "event_type": "NFP",
+      "title": "Employment Situation for December 2025",
+      "source": "https://www.bls.gov/schedule/2026/home.htm",
+      "local_ny": "2026-01-09 08:30 EST",
+      "utc_iso": "2026-01-09T13:30:00+00:00",
+      "timestamp_ms": 1767965400000,
+      "year": 2026
+    },
+    {
+      "event_type": "CPI",
+      "title": "Consumer Price Index for December 2025",
+      "source": "https://www.bls.gov/schedule/2026/home.htm",
+      "local_ny": "2026-01-13 08:30 EST",
+      "utc_iso": "2026-01-13T13:30:00+00:00",
+      "timestamp_ms": 1768311000000,
+      "year": 2026
+    },
+    {
+      "event_type": "FOMC",
+      "title": "FOMC Statement & Rate Decision",
+      "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "local_ny": "2026-01-28 14:00 EST",
+      "utc_iso": "2026-01-28T19:00:00+00:00",
+      "timestamp_ms": 1769626800000,
+      "year": 2026
+    },
+    {
+      "event_type": "NFP",
+      "title": "Employment Situation for January 2026",
+      "source": "https://www.bls.gov/schedule/2026/home.htm",
+      "local_ny": "2026-02-11 08:30 EST",
+      "utc_iso": "2026-02-11T13:30:00+00:00",
+      "timestamp_ms": 1770816600000,
+      "year": 2026
+    },
+    {
+      "event_type": "CPI",
+      "title": "Consumer Price Index for January 2026",
+      "source": "https://www.bls.gov/schedule/2026/home.htm",
+      "local_ny": "2026-02-13 08:30 EST",
+      "utc_iso": "2026-02-13T13:30:00+00:00",
+      "timestamp_ms": 1770989400000,
+      "year": 2026
+    },
+    {
+      "event_type": "NFP",
+      "title": "Employment Situation for February 2026",
+      "source": "https://www.bls.gov/schedule/2026/home.htm",
+      "local_ny": "2026-03-06 08:30 EST",
+      "utc_iso": "2026-03-06T13:30:00+00:00",
+      "timestamp_ms": 1772803800000,
+      "year": 2026
+    },
+    {
+      "event_type": "CPI",
+      "title": "Consumer Price Index for February 2026",
+      "source": "https://www.bls.gov/schedule/2026/home.htm",
+      "local_ny": "2026-03-11 08:30 EDT",
+      "utc_iso": "2026-03-11T12:30:00+00:00",
+      "timestamp_ms": 1773232200000,
+      "year": 2026
+    },
+    {
+      "event_type": "FOMC",
+      "title": "FOMC Statement & Rate Decision",
+      "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "local_ny": "2026-03-18 14:00 EDT",
+      "utc_iso": "2026-03-18T18:00:00+00:00",
+      "timestamp_ms": 1773856800000,
+      "year": 2026
+    },
+    {
+      "event_type": "NFP",
+      "title": "Employment Situation for March 2026",
+      "source": "https://www.bls.gov/schedule/2026/home.htm",
+      "local_ny": "2026-04-03 08:30 EDT",
+      "utc_iso": "2026-04-03T12:30:00+00:00",
+      "timestamp_ms": 1775219400000,
+      "year": 2026
+    },
+    {
+      "event_type": "CPI",
+      "title": "Consumer Price Index for March 2026",
+      "source": "https://www.bls.gov/schedule/2026/home.htm",
+      "local_ny": "2026-04-10 08:30 EDT",
+      "utc_iso": "2026-04-10T12:30:00+00:00",
+      "timestamp_ms": 1775824200000,
+      "year": 2026
+    },
+    {
+      "event_type": "FOMC",
+      "title": "FOMC Statement & Rate Decision",
+      "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "local_ny": "2026-04-29 14:00 EDT",
+      "utc_iso": "2026-04-29T18:00:00+00:00",
+      "timestamp_ms": 1777485600000,
+      "year": 2026
+    },
+    {
+      "event_type": "NFP",
+      "title": "Employment Situation for April 2026",
+      "source": "https://www.bls.gov/schedule/2026/home.htm",
+      "local_ny": "2026-05-08 08:30 EDT",
+      "utc_iso": "2026-05-08T12:30:00+00:00",
+      "timestamp_ms": 1778243400000,
+      "year": 2026
+    },
+    {
+      "event_type": "CPI",
+      "title": "Consumer Price Index for April 2026",
+      "source": "https://www.bls.gov/schedule/2026/home.htm",
+      "local_ny": "2026-05-12 08:30 EDT",
+      "utc_iso": "2026-05-12T12:30:00+00:00",
+      "timestamp_ms": 1778589000000,
+      "year": 2026
+    },
+    {
+      "event_type": "NFP",
+      "title": "Employment Situation for May 2026",
+      "source": "https://www.bls.gov/schedule/2026/home.htm",
+      "local_ny": "2026-06-05 08:30 EDT",
+      "utc_iso": "2026-06-05T12:30:00+00:00",
+      "timestamp_ms": 1780662600000,
+      "year": 2026
+    },
+    {
+      "event_type": "CPI",
+      "title": "Consumer Price Index for May 2026",
+      "source": "https://www.bls.gov/schedule/2026/home.htm",
+      "local_ny": "2026-06-10 08:30 EDT",
+      "utc_iso": "2026-06-10T12:30:00+00:00",
+      "timestamp_ms": 1781094600000,
+      "year": 2026
+    },
+    {
+      "event_type": "FOMC",
+      "title": "FOMC Statement & Rate Decision",
+      "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "local_ny": "2026-06-17 14:00 EDT",
+      "utc_iso": "2026-06-17T18:00:00+00:00",
+      "timestamp_ms": 1781719200000,
+      "year": 2026
+    },
+    {
+      "event_type": "NFP",
+      "title": "Employment Situation for June 2026",
+      "source": "https://www.bls.gov/schedule/2026/home.htm",
+      "local_ny": "2026-07-02 08:30 EDT",
+      "utc_iso": "2026-07-02T12:30:00+00:00",
+      "timestamp_ms": 1782995400000,
+      "year": 2026
+    },
+    {
+      "event_type": "CPI",
+      "title": "Consumer Price Index for June 2026",
+      "source": "https://www.bls.gov/schedule/2026/home.htm",
+      "local_ny": "2026-07-14 08:30 EDT",
+      "utc_iso": "2026-07-14T12:30:00+00:00",
+      "timestamp_ms": 1784032200000,
+      "year": 2026
+    },
+    {
+      "event_type": "FOMC",
+      "title": "FOMC Statement & Rate Decision",
+      "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "local_ny": "2026-07-29 14:00 EDT",
+      "utc_iso": "2026-07-29T18:00:00+00:00",
+      "timestamp_ms": 1785348000000,
+      "year": 2026
+    },
+    {
+      "event_type": "NFP",
+      "title": "Employment Situation for July 2026",
+      "source": "https://www.bls.gov/schedule/2026/home.htm",
+      "local_ny": "2026-08-07 08:30 EDT",
+      "utc_iso": "2026-08-07T12:30:00+00:00",
+      "timestamp_ms": 1786105800000,
+      "year": 2026
+    },
+    {
+      "event_type": "CPI",
+      "title": "Consumer Price Index for July 2026",
+      "source": "https://www.bls.gov/schedule/2026/home.htm",
+      "local_ny": "2026-08-12 08:30 EDT",
+      "utc_iso": "2026-08-12T12:30:00+00:00",
+      "timestamp_ms": 1786537800000,
+      "year": 2026
+    },
+    {
+      "event_type": "NFP",
+      "title": "Employment Situation for August 2026",
+      "source": "https://www.bls.gov/schedule/2026/home.htm",
+      "local_ny": "2026-09-04 08:30 EDT",
+      "utc_iso": "2026-09-04T12:30:00+00:00",
+      "timestamp_ms": 1788525000000,
+      "year": 2026
+    },
+    {
+      "event_type": "CPI",
+      "title": "Consumer Price Index for August 2026",
+      "source": "https://www.bls.gov/schedule/2026/home.htm",
+      "local_ny": "2026-09-11 08:30 EDT",
+      "utc_iso": "2026-09-11T12:30:00+00:00",
+      "timestamp_ms": 1789129800000,
+      "year": 2026
+    },
+    {
+      "event_type": "FOMC",
+      "title": "FOMC Statement & Rate Decision",
+      "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "local_ny": "2026-09-16 14:00 EDT",
+      "utc_iso": "2026-09-16T18:00:00+00:00",
+      "timestamp_ms": 1789581600000,
+      "year": 2026
+    },
+    {
+      "event_type": "NFP",
+      "title": "Employment Situation for September 2026",
+      "source": "https://www.bls.gov/schedule/2026/home.htm",
+      "local_ny": "2026-10-02 08:30 EDT",
+      "utc_iso": "2026-10-02T12:30:00+00:00",
+      "timestamp_ms": 1790944200000,
+      "year": 2026
+    },
+    {
+      "event_type": "CPI",
+      "title": "Consumer Price Index for September 2026",
+      "source": "https://www.bls.gov/schedule/2026/home.htm",
+      "local_ny": "2026-10-14 08:30 EDT",
+      "utc_iso": "2026-10-14T12:30:00+00:00",
+      "timestamp_ms": 1791981000000,
+      "year": 2026
+    },
+    {
+      "event_type": "FOMC",
+      "title": "FOMC Statement & Rate Decision",
+      "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "local_ny": "2026-10-28 14:00 EDT",
+      "utc_iso": "2026-10-28T18:00:00+00:00",
+      "timestamp_ms": 1793210400000,
+      "year": 2026
+    },
+    {
+      "event_type": "NFP",
+      "title": "Employment Situation for October 2026",
+      "source": "https://www.bls.gov/schedule/2026/home.htm",
+      "local_ny": "2026-11-06 08:30 EST",
+      "utc_iso": "2026-11-06T13:30:00+00:00",
+      "timestamp_ms": 1793971800000,
+      "year": 2026
+    },
+    {
+      "event_type": "CPI",
+      "title": "Consumer Price Index for October 2026",
+      "source": "https://www.bls.gov/schedule/2026/home.htm",
+      "local_ny": "2026-11-10 08:30 EST",
+      "utc_iso": "2026-11-10T13:30:00+00:00",
+      "timestamp_ms": 1794317400000,
+      "year": 2026
+    },
+    {
+      "event_type": "NFP",
+      "title": "Employment Situation for November 2026",
+      "source": "https://www.bls.gov/schedule/2026/home.htm",
+      "local_ny": "2026-12-04 08:30 EST",
+      "utc_iso": "2026-12-04T13:30:00+00:00",
+      "timestamp_ms": 1796391000000,
+      "year": 2026
+    },
+    {
+      "event_type": "FOMC",
+      "title": "FOMC Statement & Rate Decision",
+      "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "local_ny": "2026-12-09 14:00 EST",
+      "utc_iso": "2026-12-09T19:00:00+00:00",
+      "timestamp_ms": 1796842800000,
+      "year": 2026
+    },
+    {
+      "event_type": "CPI",
+      "title": "Consumer Price Index for November 2026",
+      "source": "https://www.bls.gov/schedule/2026/home.htm",
+      "local_ny": "2026-12-10 08:30 EST",
+      "utc_iso": "2026-12-10T13:30:00+00:00",
+      "timestamp_ms": 1796909400000,
+      "year": 2026
+    }
+  ]
+}

@@ -7,6 +7,9 @@
 - `multi_year_cli.py` — CLI กลางสำหรับเทส `1→5 ปี` + รายปี `2022–2026` + `70/30 IS/OOS` + `Top-K` และตัวกรอง `1d`
 - `exp009_universe_scanner.py` — สคริปต์วิจัย `EXP-009` เทียบ 3 เหรียญ vs 6/12 เหรียญ (เปิดเทรดตั้งแต่ก่อนปี 2021) + Dynamic Top-K Scanner + Daily Anti-Chop Filter
 - `exp010_topk_robustness.py` — สคริปต์วิจัย `EXP-010` 4 ส่วน: Leave-One-Out (`No_ADA`), Sensitivity Grid 48 ช่อง, ผ่าตัด `LStr=17` + ตัวลดความเสี่ยง, และทดสอบทองคำ `PAXGUSDT` (`fapi` + `Vision` 5Y)
+- `macro_calendar.py` — ดึงและแคชปฏิทินข่าวแดงสหรัฐฯ ทางการ `2022–2026` จาก `federalreserve.gov` (`FOMC: 40`) และ `bls.gov` (`CPI: 59`, `NFP: 59`)
+- `exp011_symbol_cooldown_macro_blackout.py` — สคริปต์วิจัย `EXP-011` พร้อม `LabFastBacktester` (ตรวจ `EXACT_MATCH` กับ `WalkForwardBacktester` 100%) ทดสอบ Per-Symbol Cooldown, Macro Calendar Blackout, และ Stress Test `Risk 1.0%/1.5%/2.0%`
+- `results/` — โฟลเดอร์เก็บผลเทสสรุปและปฏิทินทางการที่นำขึ้น Git (`us_macro_calendar_2022_2026.json`, `exp011_summary.json`) เพื่อแชร์ข้าม Mac Local ↔ Cloud
 
 ## วิธีใช้งาน (Mac Local หรือ Cloud)
 
@@ -26,6 +29,10 @@ bot/.venv/bin/python -m lab.exp009_universe_scanner
 
 # รัน EXP-010 ครบทั้ง 4 ส่วน (Leave-One-Out, 48-cell Grid, LStr=17 Audit, PAXG Gold)
 PYTHONUNBUFFERED=1 bot/.venv/bin/python -m lab.exp010_topk_robustness
+
+# ดึง/รีเฟรชปฏิทินข่าวสหรัฐฯ ทางการ 2022-2026 & รัน EXP-011
+bot/.venv/bin/python -m lab.macro_calendar
+PYTHONUNBUFFERED=1 bot/.venv/bin/python -m lab.exp011_symbol_cooldown_macro_blackout
 ```
 
-> **หมายเหตุ:** ไฟล์แคชเก็บไว้ใน `bot/data/cache/` และผลลัพธ์ JSON ดิบเก็บใน `lab/output/` (ทั้งคู่ถูก `.gitignore` ไม่นำขึ้น Git) — หลังจบการทดลองแต่ละรอบให้สรุปผลลง [EXPERIMENTS.md](../EXPERIMENTS.md) เสมอ
+> **หมายเหตุ:** ไฟล์แคชเก็บไว้ใน `bot/data/cache/` และผลลัพธ์ JSON ดิบเก็บใน `lab/output/` (ทั้งคู่ถูก `.gitignore`) ส่วนผลสรุปถาวรและปฏิทินทางการเก็บใน `lab/results/` (ขึ้น Git เพื่อให้ทั้ง Mac Local และ Cloud ใช้งานร่วมกันได้) — หลังจบการทดลองแต่ละรอบให้สรุปผลลง [EXPERIMENTS.md](../EXPERIMENTS.md) เสมอ

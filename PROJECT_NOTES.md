@@ -88,11 +88,10 @@
 | **`5Y`** (`2022–2026`) | `511` | `$79.32` | `-$20.68` | `0.93` | `29.21%` | `10` | **ชน** | `-$20.11` |
 
 > [!WARNING]
-> **ข้อค้นพบสำคัญจาก 5 ปี (`EXP-008`–`EXP-010`):** ผลที่ดูสวยหรูของชุด `ETH,SOL,BNB` มาจากปี **`2026` ปีเดียว** (`2022` `-$2.91` | `2023` `-$10.21` | `2024` `-$2.74` | `2025` `-$14.72` | `2026` `+$35.97`) และผล **`EXP-010`** (48-cell sensitivity + Leave-One-Out + ผ่าตัด `LStr=17` + `PAXG` ทองคำ ใน **[lab/](lab/README.md)**) พิสูจน์แล้วว่า:
-> - **Edge จริงอยู่ที่ `Top-K` คัดหัวแถว (`K=2` จาก 6–15 เหรียญ หรือ `K=3` จาก 6–8 เหรียญ) + `1d Macro Gate`:** `U6` บวก `12/12` ช่อง (Med `+$82.66`) และ **`U8_NoADA` (ไร้ `ADA`) บวก `11/12` ช่อง, รอด `$80` `11/12` (Med `+$45.68`)** — แต่ถ้าตัด `ADA` แล้วคง `K=3/5` จะพัง (`-$14.91`) และเปิด `U15` ที่ `K>=3` พัง!
-> - **ต้นเหตุ `LStr=17` & ตัวแก้:** เกิดจาก Whipsaw สลับทิศใน **ก.ย.–ต.ค. 2024** (`15/17` ไม้เป็น `h1_pullback_cta`, `cooldown 2h` เร็วเกิน) — แพตช์ **`M5a` (`Donchian ADX>=22` + `Cooldown 24h`)** ลด `LStr` เหลือ `9–11` และคุม `DD 17%–21%` ข้ามทั้ง `U6` (`+$64.50`) และ `U8_NoADA` (`+$43.81`, `DD 27.5%→17.0%`)
-> - **ทองคำ `PAXGUSDT`:** ❌ **REJECT ในระบบ `1h CTA`** (Spot Vision 5Y `-$22.92`, `PF 0.73`, แพ้ครบ 5/5 ปี)
-> - **ตอนนี้คง `ETH,SOL,BNB` + `Risk 1.0%` บน Stage 0 Demo ต่อไป** เพื่อเก็บ 5–10 ไม้จริงเทียบ `userTrades` ก่อน — และค่อยทำ **`Gemini Carbon (High)` Audit** หากจะอัปเกรดเป็น `Top-K` + `M5a` ใน Stage 1!
+> **ข้อค้นพบสำคัญจาก 5 ปี (`EXP-008`–`EXP-011`):** ผลที่ดูสวยหรูของชุด `ETH,SOL,BNB` มาจากปี **`2026` ปีเดียว** (`2022` `-$2.91` | `2023` `-$10.21` | `2024` `-$2.74` | `2025` `-$14.72` | `2026` `+$35.97`) และผลวิจัย **[lab/](lab/README.md)** (`EXP-010` + **`EXP-011`** เก็บถาวรใน [lab/results/exp011_summary.json](lab/results/exp011_summary.json)) ยืนยันแล้วว่า:
+> - **สูตรอัปเกรดที่แกร่งสุด = `Top-2` จาก `U8_NoADA` (`ETH,SOL,BNB,AVAX,LINK,DOGE,XRP,DOT`) + `1d Macro Gate` + `M5a` (`Donchian ADX>=22` + `PortCD 24h`):** ชนะ Per-Symbol Cooldown ขาด (`avg Net/DD 2.82 vs 2.18`), **`5/5` ปีบวกทั้งที่ `Risk 1.0%` (`+$71.40`, `DD 13.7%`, `LStr 8`), `1.5%` (`+$106.12`, `DD 25.2%`), และ `2.0%` (`+$229.67`, `DD 29.0%`)** — ไม่ชน Floor เลย ขณะที่ `V0_Base3` ชน Floor ทุกความเสี่ยงใน `4Y–5Y`!
+> - **สิ่งที่ทดสอบแล้ว ❌ ตัดทิ้งได้ (ลดความซับซ้อน):** `PAXGUSDT` ทองคำ (`5Y Vision -$22.92`, `PF 0.73`), **Per-Symbol Cooldown** (แพ้ `PortCD 24h` เพราะเหรียญคริปโต whipsaw พร้อมกัน), และ **Macro Calendar Blackout (`FOMC/CPI/NFP`)** (`±60m/±120m` แทบไม่กระทบและลดกำไร `U6_K3_M5a`!)
+> - **ตอนนี้คง `ETH,SOL,BNB` + `Risk 1.0%` บน Stage 0 Demo ต่อไป** เพื่อเก็บ 5–10 ไม้จริงเทียบ `userTrades` (`EXP-012`) — หากจะนำ **`Top-2/3 + M5a`** เข้า `bot/src/` และขึ้น Stage 1 ต้องผ่าน **`Gemini Carbon (High)` Audit** ก่อนเสมอ!
 
 ---
 
@@ -196,6 +195,6 @@ cd /home/tanapol/hbot-futures-trader/bot && sudo docker compose up -d
 
 ### ขั้นตอนถัดไปที่รอทำ
 - [ ] เฝ้าสังเกต **Stage 0 (Binance Demo)** 2–4 สัปดาห์ *(เป้าขั้นต่ำ 5–10 ไม้จริงเพื่อเช็กความนิ่งโค้ด)* — ตรวจไม้แรกที่เข้าออกจริง (`GTX` → `STOP_MARKET` → `TP1` → BE `+0.10%` → Chandelier Trail → `userTrades` PnL/Fee)
-- [ ] *(แผนขั้นที่ 2 ก่อนขึ้น Stage 1 `$100`)* พิจารณาเพิ่มโมดูล Macro Calendar Blackout Filter ใน [runner.py](bot/src/hbot/runner.py) (งดเปิดไม้ใหม่ ±60 นาทีรอบข่าวแดง FOMC / US CPI / NFP) พร้อมรัน Backtest เทียบก่อนใช้จริง และให้ `Gemini Carbon (High)` Audit รวมรอบเดียวกับตอนปลดเพดาน Risk `2.0%`
+- [x] ทดสอบ **Macro Calendar Blackout Filter (`FOMC/CPI/NFP` 2022–2026) + Per-Symbol Cooldown + `Top-K + M5a`** ใน `EXP-011` ([exp011_summary.json](lab/results/exp011_summary.json)): **ตัด Macro Blackout & Per-Symbol Cooldown ทิ้ง** (ไม่คุ้ม/แพ้ `PortCD 24h`), ส่วน `U8_NoADA_K2 + M5a` ผ่าน `5/5` ปีถึง `Risk 2.0%` (`DD 29.0%`) — รอ `Gemini Carbon (High)` Audit หากจะนำเข้า `bot/src/` ก่อน Stage 1
 - [ ] **Stage 1 (`\$100` เงินจริงบน `binance.bh`):** **สลับเป็น `Gemini Carbon (High)` ทำ Audit ลอจิกและความปลอดภัยก่อนเปิดเงินจริง** *(ถ้าใช้สูตรสายลุย `Risk 2.0%` ให้ปลดเพดาน `0.015` ใน [risk.py](bot/src/hbot/risk.py) + ปรับ `EQUITY_FLOOR_USD=65–70` และ `DAILY_LOSS_LIMIT_PCT=0.06` ก่อนและให้ Carbon Audit ด้วย)* → สร้าง API Key จริง (ติ๊กเฉพาะ `Enable Futures`, **ห้ามเปิด Withdraw**, IP Whitelist `35.198.212.16`) แล้วสลับ `.env` เป็นชุด Stage 1 (`EXCHANGE_MODE=mainnet`, `SYMBOLS=ETH,SOL,BNB`, `ADAPTIVE_MODE=STATIC`, `EQUITY_CAP_USD=0.0`)
 - [ ] **Stage 2 (`\$300` เต็มงบ 10,000฿):** **สลับเป็น `Gemini Carbon (High)` ทำ Audit อีกรอบก่อนเติมทุน** → ปลดล็อก `SYMBOLS=BTC,ETH,SOL`, `INITIAL_CAPITAL=300.0`, `MAX_NOTIONAL_USD=750.0`, `EQUITY_FLOOR_USD=240.0` เฉพาะเมื่อ Stage 1 ผ่าน `PF >= 1.25` และ `MaxDD < 10%` (30–50 ไม้)
