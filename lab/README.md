@@ -6,6 +6,7 @@
 - `data_loader.py` — ดึงและแคชแท่งเทียน 5 ปีจาก Binance Futures จริง (`fapi.binance.com`) หรือ `data-api.binance.vision` (fallback อัตโนมัติเมื่อเจอ `HTTP 451`), เติมอินดิเคเตอร์ด้วย `hbot.indicators` + ฟีเจอร์ `1d` แบบไม่มองอนาคต (`adx14_1d`, `ema50_slope5d_1d`, `trend_strength_1d`)
 - `multi_year_cli.py` — CLI กลางสำหรับเทส `1→5 ปี` + รายปี `2022–2026` + `70/30 IS/OOS` + `Top-K` และตัวกรอง `1d`
 - `exp009_universe_scanner.py` — สคริปต์วิจัย `EXP-009` เทียบ 3 เหรียญ vs 6/12 เหรียญ (เปิดเทรดตั้งแต่ก่อนปี 2021) + Dynamic Top-K Scanner + Daily Anti-Chop Filter
+- `exp010_topk_robustness.py` — สคริปต์วิจัย `EXP-010` 4 ส่วน: Leave-One-Out (`No_ADA`), Sensitivity Grid 48 ช่อง, ผ่าตัด `LStr=17` + ตัวลดความเสี่ยง, และทดสอบทองคำ `PAXGUSDT` (`fapi` + `Vision` 5Y)
 
 ## วิธีใช้งาน (Mac Local หรือ Cloud)
 
@@ -22,6 +23,9 @@ bot/.venv/bin/python -m lab.multi_year_cli \
 
 # รัน EXP-009 ครบทั้ง 8 รูปแบบ
 bot/.venv/bin/python -m lab.exp009_universe_scanner
+
+# รัน EXP-010 ครบทั้ง 4 ส่วน (Leave-One-Out, 48-cell Grid, LStr=17 Audit, PAXG Gold)
+PYTHONUNBUFFERED=1 bot/.venv/bin/python -m lab.exp010_topk_robustness
 ```
 
 > **หมายเหตุ:** ไฟล์แคชเก็บไว้ใน `bot/data/cache/` และผลลัพธ์ JSON ดิบเก็บใน `lab/output/` (ทั้งคู่ถูก `.gitignore` ไม่นำขึ้น Git) — หลังจบการทดลองแต่ละรอบให้สรุปผลลง [EXPERIMENTS.md](../EXPERIMENTS.md) เสมอ

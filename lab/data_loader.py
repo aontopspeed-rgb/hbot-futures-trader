@@ -46,6 +46,8 @@ _FALLBACK_16_META: Dict[str, AssetMeta] = {
     "NEAR": AssetMeta("NEAR", sz_decimals=0, max_leverage=20, min_notional=5.0, price_decimals=3, tick_size=0.001, min_qty=1.0),
     "ETC": AssetMeta("ETC", sz_decimals=2, max_leverage=20, min_notional=20.0, price_decimals=3, tick_size=0.001, min_qty=0.01),
     "UNI": AssetMeta("UNI", sz_decimals=0, max_leverage=20, min_notional=5.0, price_decimals=3, tick_size=0.001, min_qty=1.0),
+    "FIL": AssetMeta("FIL", sz_decimals=1, max_leverage=20, min_notional=5.0, price_decimals=4, tick_size=0.0001, min_qty=0.1),
+    "PAXG": AssetMeta("PAXG", sz_decimals=3, max_leverage=20, min_notional=5.0, price_decimals=2, tick_size=0.01, min_qty=0.001),
 }
 
 
@@ -178,12 +180,21 @@ def load_enriched_1h_datasets(
 
         # Strictly causal daily macro features computed BEFORE backward merge_asof on close_time_ms.
         df1d["adx14_1d"] = adx(df1d, 14)
+        df1d["adx14_1d_delta"] = df1d["adx14_1d"] - df1d["adx14_1d"].shift(1)
+        df1d["adx14_1d_rising"] = df1d["adx14_1d_delta"] > 0.0
         ema50_prev5 = df1d["ema50_1d"].shift(5).replace(0.0, np.nan)
         df1d["ema50_slope5d_1d"] = (df1d["ema50_1d"] - ema50_prev5) / ema50_prev5
         df1d["trend_strength_1d"] = df1d["trend_spread_1d"].abs() * df1d["adx14_1d"]
 
         merged = align_htf_to_1h(df1h, df4h, df1d)
-        extra_cols = ["close_time_ms", "adx14_1d", "ema50_slope5d_1d", "trend_strength_1d"]
+        extra_cols = [
+            "close_time_ms",
+            "adx14_1d",
+            "adx14_1d_delta",
+            "adx14_1d_rising",
+            "ema50_slope5d_1d",
+            "trend_strength_1d",
+        ]
         merged = pd.merge_asof(
             merged.sort_values("close_time_ms").reset_index(drop=True),
             df1d[extra_cols].sort_values("close_time_ms").reset_index(drop=True),
