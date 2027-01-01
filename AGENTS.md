@@ -48,3 +48,13 @@ This repository runs a 24/7 automated Binance USDⓈ-M Futures trading bot (`hbo
   - **Stage 1 Live (`$100`):** preferred aggressive-but-safe target **`2.0%`** (hard max **`2.5%`**; **NEVER `5%–10%`** due to Volatility Drag). Requires lifting the `0.015` clamp in `bot/src/hbot/risk.py`, adjusting `EQUITY_FLOOR_USD` to `$65–$70` (and `DAILY_LOSS_LIMIT_PCT=0.06`), plus a mandatory **`Gemini Carbon (High)` Audit** first.
   - **Stage 2 Live (`$300`):** `1.5%–2.0%` only after Stage 1 passes 30–50 trades (`PF >= 1.25`).
 - **Separate-account discipline:** Never place manual trades inside the bot's Binance Futures account.
+
+## 6. Multi-Device & Dual-Account Auto-Sync Protocol (Mac Local ↔ Cloud)
+1. **Auto-Pull & Auto-Read (Session Start / Device Switch):** On the first substantive turn of any new session (or when switching between Mac Local and Cloud), check `git status` and run `git pull --ff-only origin main` if clean (if dirty or diverged, STOP and ask the user — never force-overwrite local files), then read the latest `PROJECT_NOTES.md`, `BOT_LOGIC.md`, and `EXPERIMENTS.md` before acting.
+2. **Auto-Sync & Auto-Push (After Every Update):** After any approved change, tuning, bug fix, or backtest experiment, automatically update the matching `.md` doc(s), commit cleanly, and `git push origin main` immediately so the other account/device stays 100% synced (chat transcripts do not sync across Google accounts).
+3. **Safety Fence (`.md` vs `bot/`):**
+   - `.md`-only doc updates may always be auto-pushed to `main` (zero container restart on `hbot-sg-01`).
+   - Code changes under `bot/` (`bot/src/`, `bot/scripts/`, `pyproject.toml`, `Dockerfile`, `docker-compose.yml`) MUST ONLY be pushed to `main` after explicit user approval and passing `pytest` (never push untested experimental strategy changes under `bot/src/` to `main`; keep research read-only or on a separate branch and log results in `EXPERIMENTS.md`).
+4. **Role Split:**
+   - **Mac Local (secondary email):** Real-time Voice Mode, backtest research, drafting code/docs → push to GitHub.
+   - **Cloud (`aontopspeed@gmail.com`):** Mobile control when Mac is off, GCP VM `hbot-sg-01` SSH/ops (`indigo-almanac-519506-s0`), live `bot/.env` edits, and mandatory pre-live **`Gemini Carbon (High)` Audit**.
