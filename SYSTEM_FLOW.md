@@ -1,7 +1,7 @@
 # แผนผังการทำงานและคู่มือปรับจูนระบบ (System Flow & Tuning Guide)
 
 > **อัปเดตล่าสุด:** 2027-01-01  
-> **Baseline ปัจจุบัน:** Round 3 (`1h` Entry + `4h/1d` Macro Context CTA + Bounded Adaptive Brain) รัน 24/7 บน GCP Singapore (`hbot-sg-01`, Live Paper Mode)
+> **Baseline ปัจจุบัน:** Round 3 (`1h` Entry + `4h/1d` Macro Context CTA) — รัน 24/7 บน GCP Singapore (`hbot-sg-01`, **Stage 0 — Binance Demo Futures `testnet` @ `https://demo-fapi.binance.com`, `SYMBOLS=ETH,SOL`, `ADAPTIVE_MODE=STATIC`, `AI_MODE=AI_HYBRID`**)
 
 เอกสารนี้สรุปโฟลว์การทำงานจริงจากโค้ดปัจจุบัน แผนผังไฟล์ที่ใช้งานจริง vs ของเก่า ตารางปรับจูนระบบแบบเร็ว และข้อสังเกตที่ควรรู้ก่อนแก้โค้ดหรือขึ้นเงินจริง
 
@@ -30,7 +30,7 @@ flowchart TD
     end
 
     subgraph External["บริการภายนอก"]
-        HL["Hyperliquid Public Data และ Exchange Adapter"]
+        HL["Binance Demo/Mainnet USD-M Futures (หลัก) + Hyperliquid/Lighter (สำรอง)"]
         AI["Gemini API (gemini-3.5-flash-lite, fallback gemini-3.8-flash)"]
         GH["GitHub Private Repo (Read-Only Deploy Key: hbot-sg-01-readonly)"]
     end

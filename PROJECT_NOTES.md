@@ -1,106 +1,135 @@
-# คลังทรัพยากร & บทวิเคราะห์โปรเจกต์บอทเทรด Futures (Re-Analysis Blueprint)
+# สมุดจดโปรเจกต์ & คู่มือรันบอทเทรด Futures (Master Project Notes & Runbook)
 
-> **สถานะเอกสาร**: อัปเกรดเป็น **Dual-Venue (`Hyperliquid` + `Lighter 0% Fee`)** + **กลยุทธ์ Round 3 (`1h` CTA + `4h/1d` + Chandelier ATR Trailing)** + **Round 4 Bounded Adaptive Brain** (ผ่าน 365-Day Walk-Forward Backtest & Adaptive Stress Test แล้ว) และตั้งค่า **Supabase Free Org (Singapore, 11 ตาราง)** + ตรวจสอบ **Cloudflare Workers Paid** + สร้างไฟล์ `.env` พร้อมเชื่อม Testnet แล้ว (ดูรายละเอียดใน [README.md](file:///Users/tanapol/Desktop/เทรดหุ้น/README.md) และ [BUG_LOG.md](file:///Users/tanapol/Desktop/เทรดหุ้น/BUG_LOG.md))  
-> อัปเดตล่าสุด: 2027-01-01
+> **สถานะล่าสุด (2027-01-01):** **รันจริง 24/7 ในขั้น Stage 0 — Binance USDⓈ-M Futures Demo** บน GCP Singapore (`hbot-sg-01`, `35.198.212.16`, Docker `hyperliquid-hbot`)
+> - **กระดาน & โหมดปัจจุบัน:** `EXCHANGE_VENUE=binance` | `EXCHANGE_MODE=testnet` → `https://demo-fapi.binance.com` (`check_setup.py` เขียวครบ **`5/5 [OK]`**, ยอดเงินจำลองตั้งต้น **`\$5,000.00` USDT**, คีย์ชื่อ `hbot-demo`)
+> - **พารามิเตอร์ที่รันอยู่:** `TIMEFRAME=1h` | `SYMBOLS=ETH,SOL` | `ADAPTIVE_MODE=STATIC` | `AI_MODE=AI_HYBRID` | `ACTIVE_STRATEGIES=h1_pullback_cta,h1_donchian_48` | `MAX_NOTIONAL_USD=250` (`5x` Isolated)
+> - **Auto-Deploy:** GitHub `main` → Read-Only Deploy Key `hbot-sg-01-readonly` (ID `175173438`) → Cron ทุก 5 นาที (`bot/scripts/auto_update_gcp.sh`)
+> - **Antigravity Cloud Project:** `เทรดหุ้น (Cloud)` (ID: `18117ff7-ccbb-470c-9738-20a418dfa464`)
+> - **เอกสารที่เกี่ยวข้อง:** [README.md](README.md) | [SYSTEM_FLOW.md](SYSTEM_FLOW.md) | [BUG_LOG.md](BUG_LOG.md) | [bot/.env.example](bot/.env.example)
+
+> [!CAUTION]
+> **กฎความปลอดภัย:** ห้ามบันทึก `API Key`, `API Secret`, `SUPABASE_SERVICE_ROLE_KEY`, `TELEGRAM_BOT_TOKEN`, หรือ Private Key ลงไฟล์ใน Git เด็ดขาด คีย์จริงทั้งหมดเก็บอยู่ใน `/home/tanapol/hbot-futures-trader/bot/.env` (`chmod 600`) บน VM เท่านั้น
 
 ---
 
-## 1. คลังทรัพยากรทั้งหมดที่เรามี (Complete Resource Inventory)
+## 1. คลังทรัพยากร & ลิงก์ด่วนทั้งหมด (Complete Resource Inventory)
 
-| ทรัพยากร | สิ่งที่ได้ / บทบาทในระบบ | สถานะ & สิ่งที่ต้องเช็ก |
+| ทรัพยากร | รายละเอียด / URL / ID สำคัญ | สถานะ |
 |---|---|---|
-| **1. ทุนเทรดเริ่มต้น** | **10,000 บาท (~\$285–\$300 USD)** แบ่งปล่อย 3 ขั้น (ขั้น 0 = 0 บาท Testnet → ขั้น 1 = \$100 Pilot → ขั้น 2 = เติมเต็ม \$300 เมื่อสอบผ่าน) | เตรียมไว้ลงตามเกณฑ์สอบผ่าน |
-| **2. Google AI Ultra & GCP Cloud** | **Developer Program Premium**: เครดิตรายเดือน **`฿1,361.52/เดือน`** (`all of Google Cloud Platform`, หมดอายุ `1 ม.ค. 2571`) + Welcome credit `฿10,211.40` (Billing `012EBF-9EBAA7-C39A11`) — **โปรเจกต์ `hbot-trading-sg` (`indigo-almanac-519506-s0`)**, Budget Alert `hbot-sg-guard-500thb` (`฿500/เดือน`) | **รันจริง 24/7 แล้ว** (`hbot-sg-01` / `asia-southeast1-a` / `e2-micro` / `35.198.212.16` / `~\$8.20/เดือน` ตัดจากเครดิตฟรี = 0 บาท) |
-| **3. Supabase (Free Org แยกต่างหาก + Pro เดิม)** | แยก **Free Org `hbot-trading`** (`\$0/เดือน`, Slug `lalqegsczidbflzafoui`) → โปรเจกต์ **`hbot-futures-testnet`** (`eqorhxgtlvyihhnsutfo`, โซน **Singapore `ap-southeast-1`**) ไม่แตะโปรเจกต์ Pro เดิม (`ojcxvhpdtezbtuclwydx`) | **สร้างแล้ว & รัน Migration ครบ 11 ตาราง + RLS + Realtime** *(รอสร้าง Auth User + ใส่ `service_role` / `BOT_OWNER_ID` ใน `bot/.env`)* |
-| **4. Cloudflare (~170 บาท/เดือน)** | **Workers Paid** (`\$5/เดือน`, Account ID `5ee58b6444a5be865c91a05a238eeffd`, Subdomain `aontopspeed.workers.dev`, โควตาเหลือเฟือ: CPU `2.48M/30M ms`, Requests `1.83M/10M`, ค่าส่วนเกิน `\$0.00`) — **Dashboard Live ที่ `https://hbot-dashboard.pages.dev/`** + **Worker Live ที่ `https://hbot-control-worker.aontopspeed.workers.dev`** (`*/5 * * * *` Watchdog + 2-Way Telegram Webhook) | **Deploy ครบทั้ง Pages & Worker แล้ว** |
-| **5. เครื่องพัฒนาหลัก (macOS)** | `/Users/tanapol/Desktop/เทรดหุ้น` มี `python3`, `node`, `npm` พร้อม (ยังไม่มี `docker`, `gcloud` — ลงเพิ่มตอน Deploy Cloud) | พร้อมใช้งาน |
-| **6. Google Workspace Plugins ในแอป** | `Google Sheets`, `Google Drive`, `Gmail` — ตัวเสริมสำหรับ Export Trading Journal / บัญชีสรุปรายเดือน / Backup รายงาน | ติดตั้งแล้ว *(ยังไม่ Sign-in — เปิดใช้ภายหลังได้)* |
-| **7. Telegram Bot** | แจ้งเตือนสด + สั่งงานบอทแบบ 2-Way (ฟรี) | สร้างได้ทันทีผ่าน `@BotFather` |
-| **8. บัญชีเทรด** | เลือกใช้ **Binance USDⓈ-M Futures** เป็นกระดานหลัก (`https://www.binance.bh/en/my/dashboard` — REST API `https://fapi.binance.com` & Testnet `https://testnet.binancefuture.com` ไม่โดน Geo-block จาก GCP Singapore `35.198.212.16`!) และคง `Hyperliquid` / `Lighter` ไว้ในโค้ด — แผน 3 ขั้น: **Stage 0** `Testnet` (`0฿`, 2–4 สัปดาห์) → **Stage 1 Pilot** `\$100` (`SYMBOLS=ETH,SOL`, `ADAPTIVE_MODE=STATIC`) → **Stage 2 Full** `\$300` (`SYMBOLS=BTC,ETH,SOL`, `ADAPTIVE_MODE=STATIC`) | `BinanceFuturesAdapter` พร้อมแล้ว (รอ Testnet API Key) |
-
-> **ผลจำลอง 365 วันบน Binance USDⓈ-M (`0.018%/0.045%` Fee, `round3_combined`, `2026-01-01` → `2027-01-01`)**:
-> - `\$100 ETH,SOL` (`STATIC`): **`+\$38.20 (+38.20%)`**, `PF = 1.47`, `MaxDD = 10.14%`, `OOS = +6.17% (PF 1.25)` *(ชนะ `\$100 BTC,ETH,SOL` `+\$28.52` เพราะ `BTC` ติด `stepSize 0.001` & `minNotional \$50`)*
-> - `\$300 BTC,ETH,SOL` (`STATIC`): **`+\$102.13 (+34.04%)`**, `PF = 1.33`, `MaxDD = 12.69%`, `OOS = +10.49% (PF 1.37)`, `BTC skip = 0`
-> - **หมายเหตุสำคัญ**: หลังแก้ Bandit look-ahead (`BUG-011`) โหมด `STATIC` ชนะ `ADAPTIVE` ชัดเจน (`\$300`: `+\$102.13` vs `+\$21.67`) จึงแนะนำ `ADAPTIVE_MODE=STATIC` บน Binance
-> - **ข้อควรระวังเรื่องกระดานเทรด**: เปิด API Key แบบ **Trade-Only (ห้ามเปิด Withdraw เด็ดขาด)** และจำกัด IP Whitelist ไว้ที่ `35.198.212.16` (`hbot-sg-01`) — และไม่ใช้เว็บที่ถูก ก.ล.ต./ดีอี สั่งบล็อกในไทย (Bybit, OKX, CoinEx, 1000X, XT.COM)
+| **1. ทุนเทรดทั้งหมด** | **10,000 บาท (~\$285–\$300 USD)** แบ่งปล่อย 3 ขั้น (`Stage 0` `0฿` Demo → `Stage 1` `\$100` Pilot → `Stage 2` `\$300` เต็มงบ) | กำลังรัน **Stage 0 (`0฿`)** |
+| **2. Binance Demo Trading (Stage 0)** | หน้าเทรด: `https://demo.binance.com/en/futures/ETHUSDT` \| สร้าง/จัดการคีย์: `https://demo.binance.com/en/my/settings/api-management` \| REST API: `https://demo-fapi.binance.com` (`HTTP 200` จากสิงคโปร์) \| ชื่อคีย์: **`hbot-demo`** \| เงินจำลอง: **`\$5,000.00` USDT** | **เชื่อมต่อสดแล้ว (`[OK]`)** |
+| **3. Binance Live Portal (Stage 1+)** | พอร์ทัลหลัก: `https://www.binance.bh/en/my/dashboard` \| REST API: `https://fapi.binance.com` (`HTTP 200` จากสิงคโปร์, US Devbox ติด `HTTP 451`) \| สิทธิ์ API Key จริง: **ติ๊กเฉพาะ `Enable Futures` (ห้ามเปิด Withdraw เด็ดขาด)** + IP Whitelist: **`35.198.212.16`** | รอผ่าน Stage 0 (2–4 สัปดาห์) |
+| **4. GCP Singapore VM (`24/7`)** | โปรเจกต์: **`hbot-trading-sg`** (`indigo-almanac-519506-s0`) \| VM: **`hbot-sg-01`** \| Zone: `asia-southeast1-a` \| สเปก: `e2-micro` + 1 GB swapfile \| IP: **`35.198.212.16`** \| User: `tanapol` \| Repo: `/home/tanapol/hbot-futures-trader` \| Container: `hyperliquid-hbot` (`mem_limit: 512m`, `restart: unless-stopped`) \| ไฟล์สำรอง `.env`: `bot/.env.bak` | **รันจริง 24/7 แล้ว** *(เครดิตฟรี `฿1,361.52/เดือน` + Budget Alert `฿500/เดือน`, หมดอายุ `1 ม.ค. 2571`)* |
+| **5. GitHub Private Repo** | `https://github.com/aontopspeed-rgb/hbot-futures-trader` (branch `main`) \| Deploy Key: **`hbot-sg-01-readonly`** (ID `175173438`, Read-Only) \| Cron: `*/5 * * * *` log ที่ `/home/tanapol/hbot_auto_update.log` | **Auto-Deploy ทำงานแล้ว** |
+| **6. Supabase (Singapore)** | Free Org: **`hbot-trading`** (`\$0/เดือน`, Slug `lalqegsczidbflzafoui`) \| Project: **`hbot-futures-testnet`** (`ap-southeast-1`) \| URL: `https://eqorhxgtlvyihhnsutfo.supabase.co` \| Owner UID: `ceae0cd2-98bd-4b05-82d7-077485612ff9` \| 11 ตาราง + RLS + Realtime *(ไม่แตะโปรเจกต์ Pro เดิม `ojcxvhpdtezbtuclwydx`)* | **เชื่อมต่อสดแล้ว (`[OK]`)** |
+| **7. Cloudflare Pages & Worker** | Dashboard: **`https://hbot-dashboard.pages.dev/`** \| Worker: **`https://hbot-control-worker.aontopspeed.workers.dev`** (`*/5 * * * *` Watchdog ออฟไลน์เกิน `240s` + `/telegram` webhook) \| Account ID: `5ee58b6444a5be865c91a05a238eeffd` | **Live & ทำงานอัตโนมัติ** |
+| **8. Gemini AI (Google AI Ultra)** | Primary: `gemini-3.5-flash-lite` → Fallback: `gemini-3.8-flash` \| `AI_TIMEOUT_SEC=6.0` \| `AI_TIMEOUT_ACTION=SKIP` \| `REGIME_REFRESH_MINUTES=120` | **เชื่อมต่อสดแล้ว (`[OK]`)** |
+| **9. Telegram Bot (2-Way Control)** | Bot: **`@aon_hbot_2027_bot`** \| คำสั่ง: `/status`, `/pause`, `/resume`, `/mode hybrid`, `/mode rule`, `/kill` | **เชื่อมต่อสดแล้ว (`[OK]`)** |
+| **10. กระดานสำรองในโค้ด** | `Hyperliquid` (`adapters/hyperliquid.py` — ยังขาด Live Sync loop ดู `KNOWN-002`) และ `Lighter 0% Fee` (`adapters/lighter.py` — skeleton ดู `KNOWN-001`) | คงโค้ดไว้เลือกสลับได้ |
 
 ---
 
-## 2. บทวิเคราะห์ใหม่จากทรัพยากรทั้งหมด (Critical Re-Analysis & Key Upgrades)
+## 2. ผลจำลองจริง 365 วันบน Binance USDⓈ-M Futures (2026-01-01 → 2027-01-01)
 
-### ข้อค้นพบที่ 1 — กับดักค่าธรรมเนียม (Fee Drag Trap) บนทุน \$100
-- ที่ Notional **\$200** (Margin \$40 @ Isolated 5x):
-  - ถ้ายิง **Market Order (Taker `0.045%`)** ทั้งเข้าและออก ค่า Fee ไป-กลับ = **\$0.18** ซึ่งกินถึง **18% ของความเสี่ยง \$1.00/ไม้** (ไม้แพ้จะติดลบจริง `-\$1.18`)
-  - แต่ถ้าเน้น **Maker Limit Order (Post-Only `0.015%`)** ทั้งฝั่งเข้า (สำหรับ Pullback/Sweep) และฝั่ง TP1/TP2 ค่า Fee ไป-กลับเหลือเพียง **\$0.06** (**ถูกกว่า 3 เท่า!**)
-- **ปรับสเปกให้ชนะค่าธรรมเนียม**:
-  - เน้น **5m Entry + 15m Context** (ถือไม้เฉลี่ย **15–60 นาที**, Time Stop **60 นาที**) แทน 3m ที่ Noise สูง
-  - ระยะ **Hard SL ขั้นต่ำ** ไม่แคบเกิน **`0.40%` (BTC/ETH)** และ **`0.60%` (SOL)** กันโดนไส้เทียน Noise กวาด
-  - ปรับ **Breakeven** หลังโดน TP1 (60%) เป็น **`Entry + 0.08%`** (คุ้มค่า Fee ไม่ให้ไม้กันทุนติดลบ) และ **TP2 (40%)** ที่ ~`+1.00%–1.50%`
+จำลองด้วย `round3_combined` (`h1_pullback_cta` + `h1_donchian_48`), สเปกเหรียญจริงจาก `fapi.binance.com` (`BTC: stepSize 0.001 / minNotional \$50`, `ETH: 0.001 / \$20`, `SOL: 0.01 / \$5`), และค่า Fee `USDT-M` (หักส่วนลด BNB `10%`: **`0.018%` Maker / `0.045%` Taker**):
 
-### ข้อค้นพบที่ 2 — อัปเกรดสมอง AI เป็น 3 ชั้น (3-Tier AI Brain จาก Google AI Ultra)
-- **Tier 1 (`Gemini Flash`, ~1 วิ — Signal Filter)**: ทำงานเฉพาะโหมด `AI_HYBRID` เมื่อ Rule เจอสัญญาณ เพื่อประเมิน `APPROVE`/`REJECT` + `confidence` + เหตุผลภาษาไทย
-- **Tier 2 (`Gemini Pro`, ทุก 2–4 ชม. — Market Regime Detector)** *(อัปเกรดใหม่!)*: อ่านกราฟใหญ่ (`1h / 4h`) + Volatility + Funding Rate แล้วระบุสถานะตลาดลง Supabase (`TRENDING_UP`, `TRENDING_DOWN`, `RANGING`, `HIGH_RISK`):
-  - ตลาด **`TRENDING`** → ใช้สูตร **Pullback / Breakout** ตามเทรนด์ (ห้ามสวนเทรนด์)
-  - ตลาด **`RANGING`** → ใช้สูตร **Liquidity Sweep (Mean Reversion)**
-  - ตลาด **`HIGH_RISK`** (ข่าวแรง/ผันผวนผิดปกติ) → พักบอทหรือลดขนาดอัตโนมัติ
-- **Tier 3 (`Gemini Pro` + Antigravity `/schedule` — Daily Analyst & Shadow A/B Auditor)**: สรุปผลทุกเช้า + บันทึก **"What-If Shadow Log"** สำหรับไม้ที่ AI สั่ง `REJECT` เพื่อพิสูจน์ด้วยตัวเลขจริงว่าโหมด `AI_HYBRID` ชนะ `RULE_ONLY` จริงไหม
+| ทุนเริ่มต้น / ชุดเหรียญ | โหมด | กำไรสุทธิ (1 ปี) | Profit Factor | MaxDD | Untouched OOS | ข้อสังเกตสำคัญ |
+|---|---|---:|---:|---:|---:|---|
+| **`\$100` — `ETH,SOL`** | **`STATIC`** | **`+\$38.20 (+38.20%)`** | **`1.47`** | `10.14%` | **`+6.17%` (PF `1.25`)** | **คุ้มสุดสำหรับทุน `\$100`** — ไม่ติดขั้นต่ำ BTC |
+| `\$100` — `BTC,ETH,SOL` | `STATIC` | `+\$28.52 (+28.52%)` | — | — | — | BTC โดนปัดตก **35 สัญญาณ** และแบ่ง TP1/Runner ไม่ได้ **43/43 ไม้** |
+| `\$150–\$200` — `BTC,ETH,SOL` | `STATIC` | `+17.4%` ถึง `+23.6%` | — | — | — | โซนก้ำกึ่ง ปัดไซส์ BTC ลงบ่อย |
+| **`\$300` — `BTC,ETH,SOL`** | **`STATIC`** | **`+\$102.13 (+34.04%)`** | **`1.33`** | `12.69%` | **`+10.49%` (PF `1.37`)** | **BTC skip = `0`** ปลดล็อกครบ 3 เหรียญ |
+| `\$300` — `BTC,ETH,SOL` | `ADAPTIVE` | `+\$21.67 (+7.22%)` | — | — | — | หลังแก้ Bandit look-ahead (`BUG-011`) **แพ้ `STATIC` ชัดเจน** จึงล็อก `STATIC` |
 
-### ข้อค้นพบที่ 3 — คุมบอท 2 ทาง + กันบอทตายเงียบ (Cloudflare Workers + Supabase)
-- ทำ **2-Way Telegram Control** ผ่าน Cloudflare Worker: `/status`, `/pause`, `/resume`, `/mode hybrid`, `/mode rule`, `/kill`
-- ทำ **Watchdog Cron** บน Cloudflare Worker เช็ก Heartbeat ใน Supabase ทุก 5 นาที — ถ้าบอทเงียบเกิน 2 นาที แจ้งเตือนด่วนเข้า Telegram ทันที
+**หมายเหตุค่า Fee:**
+- `USDT-M` ปกติ: `0.020%` Maker / `0.050%` Taker (ใช้ BNB จ่าย Fee ลด 10% เหลือ `0.018% / 0.045%`)
+- `USDC-M` (โปรโมชัน): `0.000%` Maker / `0.040%` Taker — สลับได้ง่ายๆ แค่แก้ `BINANCE_QUOTE_ASSET=USDC`
 
-### ข้อค้นพบที่ 4 — การตรวจสอบความเสี่ยงแบบตรงไปตรงมา (Honest Risk Audit)
-- ป้องกัน Overfitting ด้วย **Walk-Forward Backtest (In-Sample vs Out-of-Sample)** รวม Maker/Taker Fee + Slippage จริง + Funding + Partial TP 60/40 + Time Stop
-- รัน **Hyperliquid Testnet** อย่างน้อย **1–2 สัปดาห์** ให้เห็นระบบเสถียรและสถิติจริงก่อนโอน \$100
-- ตัวบอท Python รันบน Mac ช่วงปรับจูน → ย้าย Docker ขึ้น **GCP VM โซน Singapore (`asia-southeast1`)** ด้วยเครดิต Google AI Ultra ตอนรัน 24/7 *(ไม่รันตัว Execution Engine บน Cloudflare Workers เพื่อหลีกเลี่ยง US Geo-block ของ Hyperliquid และปัญหา WebSocket Python)*
+**บทเรียนความเสี่ยงแบบตรงไปตรงมา:**
+- แพ้ติดต่อกันสูงสุดใน 1 ปีอยู่ที่ **8 ไม้** และบางเดือน (ก.ค./ก.ย./ต.ค.) มีขาดทุนติดกัน (`-5%` ถึง `-12.8% DD`) ต้องรับแรงเหวี่ยงได้จริงโดยไม่แทรกแซงระบบกลางคัน
 
 ---
 
-## 3. แผนแบ่งงบ 10,000 บาท (3 ขั้น) & กฎเซฟตี้ (Locked Risk Parameters)
+## 3. แผนปล่อยทุน 3 ขั้น & ชุดค่า `.env` พร้อมใช้ (3-Stage Deployment & `.env` Presets)
 
-- **งบตั้งต้นก้อนแรกรวม**: **10,000 บาท (~\$285–\$300 USD)**
-  - **ขั้น 0 — 0 บาท (กำลังทำตอนนี้)**: Backtest ยาว 6 เดือน (180 วัน) ข้ามทุกภาวะตลาด + รัน Testnet ฟรี 2–4 สัปดาห์
-  - **ขั้น 1 — Pilot 1/3 (\$100 ≈ 3,400 บาท)**: เทรดจริง 1–2 เดือน (30–50 ไม้) — Risk 1% = **\$1.00/ไม้**, Max Notional **\$250**, Daily Loss Limit 3% = **\$3.00**, Equity Floor **\$80** (เสี่ยงจริงเต็มที่ ~700 บาท)
-  - **ขั้น 2 — เติมเต็มงบ 10,000 บาท (\$300 USD)** *(เฉพาะเมื่อขั้น 1 ผ่านเกณฑ์ `PF >= 1.25` และ `MaxDD < 10%`)* — Risk 1% = **\$3.00/ไม้**, Max Notional **\$750**, Daily Loss Limit 3% = **\$9.00**, Equity Floor **\$240**
-- **Margin & Leverage**: **Isolated Margin 5x** (Liquidation ห่าง ~18–19% vs Hard SL ~`0.60%–1.60%`)
-- **Position Sizing**: `Notional = Risk / SL%`, แบ่งปิด 60%/40% ด้วย `reduce_only=True` + ดึง `szDecimals` สดจาก Hyperliquid `meta` เสมอ
-- **Max Open Positions**: **สูงสุด 1 ไม้พร้อมกัน** (สแกน `BTC/ETH/SOL` เลือกสัญญาณคมสุด กันความเสี่ยงซ้ำซ้อนและกัน Margin ตึง)
-- **Circuit Breakers**:
-  - **Max Daily Loss**: ขาดทุนรวมเกิน **3%/วัน** (\$3 ที่ทุน \$100 / \$9 ที่ทุน \$300) → หยุดเปิดไม้ใหม่ทันที + แจ้งเตือน Telegram
-  - **Consecutive Loss Cooldown**: แพ้ติดกัน **3 ไม้** → พักบอทอัตโนมัติ 2 ชม.
-  - **Hard Account Equity Floor**: **-20%** (\$80 ที่ทุน \$100 / \$240 ที่ทุน \$300) → ทำงาน Kill Switch หยุดบอทถาวรจนกว่าพี่จะตรวจและปลดล็อก
-  - **AI Filter Fail-safe**: ถ้า Gemini API ล่ม/Timeout → Default เป็น `SKIP`
-  - **Emergency Kill Switch**: กดหยุด/ปิดโพซิชันฉุกเฉินได้ทั้งจาก Web Dashboard และ Telegram
+| ตัวแปร `.env` | **Stage 0: Demo (`0฿`, รันอยู่ตอนนี้)** | **Stage 1: Pilot (`\$100` ≈ 3,400฿)** | **Stage 2: เต็มงบ (`\$300` = 10,000฿)** |
+|---|---|---|---|
+| `EXCHANGE_VENUE` | `binance` | `binance` | `binance` |
+| `EXCHANGE_MODE` | `testnet` | `mainnet` | `mainnet` |
+| `BINANCE_TESTNET_URL` | `https://demo-fapi.binance.com` | *(ไม่ถูกใช้ใน mainnet)* | *(ไม่ถูกใช้ใน mainnet)* |
+| `BINANCE_QUOTE_ASSET` | `USDT` | `USDT` *(หรือ `USDC`)* | `USDT` *(หรือ `USDC`)* |
+| `SYMBOLS` | **`ETH,SOL`** | **`ETH,SOL`** *(งด BTC ชั่วคราว)* | **`BTC,ETH,SOL`** *(ปลดล็อกครบ)* |
+| `ADAPTIVE_MODE` | **`STATIC`** | **`STATIC`** | **`STATIC`** |
+| `AI_MODE` | `AI_HYBRID` | `AI_HYBRID` | `AI_HYBRID` |
+| `TIMEFRAME` | `1h` | `1h` | `1h` |
+| `INITIAL_CAPITAL` | `100.0` | `100.0` | **`300.0`** |
+| `RISK_PER_TRADE_PCT` | `0.01` (`\$1`/ไม้) | `0.01` (`\$1`/ไม้) | `0.01` (**`\$3`/ไม้**) |
+| `LEVERAGE` | `5` (Isolated) | `5` (Isolated) | `5` (Isolated) |
+| `MAX_NOTIONAL_USD` | `250.0` | `250.0` | **`750.0`** |
+| `DAILY_LOSS_LIMIT_PCT` | `0.03` | `0.03` (`-\$3`/วัน) | `0.03` (**`-\$9`/วัน**) |
+| `EQUITY_FLOOR_USD` | `80.0` | **`80.0`** (`-20%`) | **`240.0`** (`-20%`) |
+| `MAX_OPEN_POSITIONS` | `1` | `1` | `1` |
+| `MAX_CONSEC_LOSSES` / `COOLDOWN_MINUTES` | `3` / `120` | `3` / `120` | `3` / `120` |
+| `TP1_CLOSE_RATIO` / `BE_FEE_BUFFER_PCT` / `RUNNER_TRAIL_ATR_MULT` | `0.45` / `0.0010` / `2.3` | `0.45` / `0.0010` / `2.3` | `0.45` / `0.0010` / `2.3` |
 
----
-
-## 4. กลยุทธ์ไม้สั้น 3 สูตร (ผูกกับ Market Regime + Backtest แข่งกัน)
-
-1. **`VWAP + EMA Micro-Pullback (5m / 15m)`** — สำหรับตลาด `TRENDING` (ย่อแตะแนวแล้วดีด เน้น Maker Limit)
-2. **`Micro-Breakout + Volume Squeeze (5m)`** — สำหรับตลาด `TRENDING` / บีบตัวพร้อมระเบิด
-3. **`Liquidity Sweep Scalp (5m)`** — สำหรับตลาด `RANGING` (ดักตบไส้เทียนกลับกรอบ เน้น Maker Limit)
-
----
-
-## 5. แผนโครงสร้างระบบที่จะสร้างทีเดียว (Planned Repo Layout)
-
-- **`bot/`** — Python Core Engine, Walk-Forward Backtest Arena (3 สูตรบนทุน \$100), Risk Manager, `PaperAdapter` + `HyperliquidAdapter` (Testnet & Mainnet), 3-Tier Gemini AI Brain + Shadow A/B Logger, Supabase Sync, Telegram Notifier, `Dockerfile` + `docker-compose.yml`
-- **`supabase/`** — SQL Schema + RLS Policies + Views + Shadow A/B Analytics
-- **`dashboard/`** — Cloudflare Pages Web Dashboard + Cloudflare Worker สำหรับ 2-Way Telegram Webhook & Watchdog Cron
+**เกณฑ์สอบผ่านก่อนขยับขั้น:**
+- **Stage 0 → Stage 1 (`\$100`):** รัน **2–4 สัปดาห์** ไม่มีบั๊กส่งออเดอร์/วาง SL-TP/Trail, ยอด PnL & Fee ใน Supabase ตรงกับ Binance Demo (`userTrades`)
+- **Stage 1 → Stage 2 (`\$300`):** เทรดจริงครบ **30–50 ไม้** โดย **`PF >= 1.25`** และ **`MaxDD < 10%`** (ห้ามเติมทุนเพิ่มถ้ายังไม่ผ่านเกณฑ์)
 
 ---
 
-## 6. Checklist เตรียมพร้อมก่อนขึ้น Testnet / Live
+## 4. กลยุทธ์ที่ใช้งานจริง vs ของเก่า (Strategies Summary)
 
-- [x] ตั้งค่า **Supabase Free Org แยกต่างหาก** (`hbot-trading`, `\$0/เดือน`) + โปรเจกต์ **`hbot-futures-testnet`** โซน Singapore (`ap-southeast-1`, `https://eqorhxgtlvyihhnsutfo.supabase.co`) + รัน SQL Migration ครบ 11 ตาราง + RLS + Realtime
-- [x] ตรวจสอบบัญชี **Cloudflare Workers Paid** (`5ee58b6444a5be865c91a05a238eeffd`, `aontopspeed.workers.dev`) พร้อมใช้งานและโควตาเหลือเฟือ
-- [x] สร้างไฟล์ตั้งค่าเริ่มต้น [bot/.env](file:///Users/tanapol/Desktop/เทรดหุ้น/bot/.env) (`hyperliquid`, `testnet`, `1h`, `AI_HYBRID`, `APPROVAL_REQUIRED`, `h1_pullback_cta,h1_donchian_48`) และ [dashboard/.env](file:///Users/tanapol/Desktop/เทรดหุ้น/dashboard/.env)
-- [x] สร้าง Owner User ใน Supabase `Authentication -> Users`, นำ `User UID` ไปใส่ `BOT_OWNER_ID` ใน `bot/.env` และรัน SQL ใน [seed_owner_example.sql](file:///Users/tanapol/Desktop/เทรดหุ้น/supabase/seed_owner_example.sql)
-- [x] วาง `service_role` / `Secret key` ของ Supabase ลงใน `SUPABASE_SERVICE_ROLE_KEY` ใน `bot/.env` *(ทดสอบเชื่อมจริงผ่าน `--mode paper --once` แล้ว: เขียน `bot_heartbeat`, `regime_snapshots`, `equity_snapshots` ได้ HTTP 201)*
-- [x] Deploy **Web Dashboard** ขึ้น **Cloudflare Pages**: `https://hbot-dashboard.pages.dev/` (HTTP 200, Supabase Auth login พร้อมใช้งาน, 0 errors)
-- [x] สร้างสคริปต์ตรวจความพร้อม [check_setup.py](file:///Users/tanapol/Desktop/เทรดหุ้น/bot/scripts/check_setup.py) (Supabase OK + Hyperliquid Public Live Prices OK)
-- [x] เช็กสิทธิ์เครดิตรายเดือน **Google AI Ultra** (Google AI Studio / Developer Program) + สร้าง Gemini API Key ใส่ใน `bot/.env` (บรรทัด 51) *(อัปเกรดเป็น `gemini-3.8-flash` + fallback `gemini-3.5-flash-lite` แล้ว)*
-- [x] สร้าง Telegram Bot Token (`@aon_hbot_2027_bot`) + `TELEGRAM_CHAT_ID` ใส่ใน `bot/.env` (บรรทัด 66–67)
-- [x] Deploy `worker/` (`hbot-control-worker`) ขึ้น Cloudflare Workers: `https://hbot-control-worker.aontopspeed.workers.dev` (`/health` 200 OK, `/telegram` 403-protected, Secrets 6/6, Webhook & slash commands ลงทะเบียนแล้ว, Watchdog Cron `*/5 * * * *` ทำงานอัตโนมัติ)
-- [x] ย้าย Docker Bot ขึ้น **GCP Singapore VM (`hbot-sg-01`, `asia-southeast1-a`, `e2-micro`, `35.198.212.16`)** รัน **Live Paper Mode 24/7** สำเร็จแล้ว (`check_setup.py` ในคอนเทนเนอร์ `[OK]` ครบ 4/4, `restart: unless-stopped`, 1 GB swapfile, ปิดตัวรันบน Mac แล้ว — พี่ปิด Mac ได้เลย! เครดิตฟรี `฿1,361.52/เดือน` + Budget Alert `฿500/เดือน`)
-- [x] อัปเกรด [Dockerfile](file:///Users/tanapol/Desktop/เทรดหุ้น/bot/Dockerfile) + [docker-compose.yml](file:///Users/tanapol/Desktop/เทรดหุ้น/bot/docker-compose.yml) (`512m` cap) + สคริปต์ติดตั้งอัตโนมัติ [gcp_vm_bootstrap.sh](file:///Users/tanapol/Desktop/เทรดหุ้น/bot/scripts/gcp_vm_bootstrap.sh) (1 GB swapfile สำหรับ `e2-micro` Singapore) และ Push ขึ้น **GitHub Private Repo**: `https://github.com/aontopspeed-rgb/hbot-futures-trader` (`main`, ผ่านการตรวจไม่หลุด Secret 100%)
+- **เปิดใช้งานจริง (Round 3 — `1h` Entry + `4h/1d` Macro Context CTA):**
+  1. `h1_pullback_cta` (`bot/src/hbot/strategies/h1_pullback_cta.py`) — ย่อแตะ `EMA50` ในเทรนด์ `1d+4h` เข้าด้วย Post-Only **`GTX` Maker Limit**, `SL 1.8x ATR`, `TP1 1.8R` (`45%`), เลื่อนกันทุน `Entry ± 0.10%` แล้วรัน Chandelier Trail
+  2. `h1_donchian_48` (`bot/src/hbot/strategies/h1_donchian_48.py`) — ทะลุกรอบ Donchian 48 ชม. พร้อมโวลุ่ม เข้าด้วย `MARKET`, `SL 2.2x ATR`, `TP1 1.8R` (`45%`), เลื่อนกันทุน `Entry ± 0.10%` + Chandelier Trail
+- **เก็บไว้อ้างอิงเท่านั้น (ไม่ผ่าน Backtest — ดู `BUG_LOG.md`):**
+  - Round 1 (`5m/15m`): `vwap_pullback`, `micro_breakout`, `liquidity_sweep`
+  - Round 2 (`15m+1h/4h`): `htf_deep_pullback`, `htf_donchian_runner`
+
+---
+
+## 5. คำสั่งดูแลเซิร์ฟเวอร์ด่วน (Ops Cheat Sheet on `hbot-sg-01`)
+
+```bash
+# ดู Log สดของบอท
+sudo docker logs -f --tail 50 hyperliquid-hbot
+
+# ตรวจความพร้อม 5/5 (ไม่พิมพ์ Secret)
+sudo docker exec hyperliquid-hbot python scripts/check_setup.py
+
+# ดูประวัติ Auto-Deploy จาก GitHub Cron
+tail -n 30 /home/tanapol/hbot_auto_update.log
+
+# รีสตาร์ตหลังแก้ bot/.env ด้วยมือ
+cd /home/tanapol/hbot-futures-trader/bot && sudo docker compose up -d
+
+# Rollback ไฟล์ .env กลับค่าก่อนหน้า (กรณีฉุกเฉิน)
+cp /home/tanapol/hbot-futures-trader/bot/.env.bak /home/tanapol/hbot-futures-trader/bot/.env
+cd /home/tanapol/hbot-futures-trader/bot && sudo docker compose up -d
+```
+
+**ข้อควรจำเรื่อง Auto-Deploy:** แก้โค้ดใต้ `bot/src/`, `bot/scripts/`, `pyproject.toml`, `Dockerfile`, `docker-compose.yml` แล้ว `git push origin main` → VM อัปเดตเองใน 5 นาที | แก้เฉพาะ `.md` → ดึงไฟล์อย่างเดียว **ไม่รีสตาร์ตบอท** | แก้ `bot/.env` → ทำบน VM โดยตรงเท่านั้น
+
+---
+
+## 6. Checklist รวม (เสร็จแล้ว vs งานถัดไป)
+
+### เสร็จสมบูรณ์แล้ว
+- [x] ตั้งค่า Supabase Free Org (`hbot-futures-testnet`, Singapore, 11 ตาราง + RLS + Realtime) และ Seed owner UID
+- [x] Deploy Web Dashboard (`https://hbot-dashboard.pages.dev/`) และ Cloudflare Worker (`https://hbot-control-worker.aontopspeed.workers.dev`, Watchdog Cron + Telegram Webhook)
+- [x] เชื่อม Telegram Bot (`@aon_hbot_2027_bot`) และ Gemini AI (`gemini-3.5-flash-lite` → fallback `gemini-3.8-flash`)
+- [x] เปิด GCP Singapore VM `hbot-sg-01` (`35.198.212.16`, `e2-micro`, 1 GB swapfile, เครดิตฟรี + Budget Alert `฿500/เดือน`)
+- [x] ผูก GitHub Read-Only Deploy Key (`hbot-sg-01-readonly`) + Auto-Deploy Cron ทุก 5 นาที
+- [x] จัดทำแผนผังระบบ [SYSTEM_FLOW.md](SYSTEM_FLOW.md) และตรวจแก้ลอจิกรอบที่ 1 (`BUG-009`..`BUG-014`) + รอบที่ 2 (`BUG-015` circular import)
+- [x] พัฒนา `BinanceFuturesPublicData` ([binance_data.py](bot/src/hbot/data/binance_data.py)) + `BinanceFuturesAdapter` ([binance.py](bot/src/hbot/adapters/binance.py)) + Live Sync Loop ใน [runner.py](bot/src/hbot/runner.py) (`GTX`, `/fapi/v1/algoOrder` `STOP_MARKET`, `reduceOnly` TP1/TP2, `-2021` safety guard, `userTrades` reconcile, tick/minNotional guards)
+- [x] อัปเดต Testnet endpoint ให้ตรงกับ Unified Demo Trading ใหม่ (`https://demo-fapi.binance.com`)
+- [x] รัน Unit Tests ผ่านครบ **`38/38 passed`** (รวม [test_binance_adapter.py](bot/tests/test_binance_adapter.py))
+- [x] สร้างคีย์ Binance Demo (`hbot-demo`), ผูกเข้า `bot/.env` บน `hbot-sg-01` อย่างปลอดภัย (ลบไฟล์ชั่วคราวแล้ว), ซิงก์ Supabase `bot_config` (`testnet`, `STATIC`), สตาร์ตบอท **Stage 0 Live Demo 24/7** สำเร็จ (`check_setup.py` **`5/5 [OK]`**, ยอด **`\$5,000.00` USDT**)
+
+### ขั้นตอนถัดไปที่รอทำ
+- [ ] *(แนะนำ)* เปิด Supabase SQL Editor ของ `hbot-futures-testnet` แล้วรัน [20270101000200_add_binance_venue.sql](supabase/migrations/20270101000200_add_binance_venue.sql) เพื่ออนุญาตค่า `'binance'` ใน `bot_config` / `bot_heartbeat`
+- [ ] *(ตัวเลือก)* ถ้าอยากให้ยอดเงินจำลองตรงกับพอร์ต `\$100` แบบ 1:1 ให้โอน `4,900 USDT` จาก **Futures → Spot** ภายใน `demo.binance.com` ให้เหลือ `100 USDT` ใน Futures
+- [ ] เฝ้าสังเกต **Stage 0 (Binance Demo)** 2–4 สัปดาห์ — ตรวจไม้แรกที่เข้าออกจริง (`GTX` → `STOP_MARKET` → `TP1` → BE `+0.10%` → Chandelier Trail → `userTrades` PnL/Fee)
+- [ ] **Stage 1 (`\$100` เงินจริงบน `binance.bh`):** สร้าง API Key จริง (ติ๊กเฉพาะ `Enable Futures`, **ห้ามเปิด Withdraw**, IP Whitelist `35.198.212.16`) แล้วสลับ `.env` เป็นชุด Stage 1 (`EXCHANGE_MODE=mainnet`, `SYMBOLS=ETH,SOL`, `ADAPTIVE_MODE=STATIC`, `EQUITY_FLOOR_USD=80.0`)
+- [ ] **Stage 2 (`\$300` เต็มงบ 10,000฿):** ปลดล็อก `SYMBOLS=BTC,ETH,SOL`, `INITIAL_CAPITAL=300.0`, `MAX_NOTIONAL_USD=750.0`, `EQUITY_FLOOR_USD=240.0` เฉพาะเมื่อ Stage 1 ผ่าน `PF >= 1.25` และ `MaxDD < 10%` (30–50 ไม้)
