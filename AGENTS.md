@@ -12,6 +12,12 @@ This repository runs a 24/7 automated Binance USDⓈ-M Futures trading bot (`hbo
   - `BOT_LOGIC.md` (one-page summary of live Round 3 CTA entry/exit/risk/order rules)
   - `SYSTEM_FLOW.md` (architecture & execution flow)
   - `BUG_LOG.md` (past bugs, lessons learned, rejected strategies)
+- **Mandatory Doc-Sync After Any Change (กฎอัปเดตเอกสารทุกครั้งหลังแก้/จูน):** Whenever strategy logic, parameters, `.env` settings, architecture, or bugs are changed or tuned, ALWAYS update the corresponding Markdown file(s) in the same session and push to `main` so docs never drift from live code:
+  - Entry/exit rules, indicators, SL/TP/Trail, Risk sizing → update `BOT_LOGIC.md`
+  - Live symbols, Stage presets, `.env` non-secret params, Backtest benchmarks, Checklist → update `PROJECT_NOTES.md`
+  - Architecture, 60s runner loop, Cloud/Worker/Auto-Deploy flow → update `SYSTEM_FLOW.md`
+  - Bugs found/fixed or rejected strategy ideas → log in `BUG_LOG.md`
+  - Master recipe or core safety rules changed → update `AGENTS.md`
 
 ## 3. Antigravity Model Strategy & Auto-Reminder (Anti-Forget Rule)
 - **Daily work (80%) — Backtest analysis, stats, tuning, debugging, routine coding:**
