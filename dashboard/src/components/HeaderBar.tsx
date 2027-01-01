@@ -38,7 +38,7 @@ export const HeaderBar: React.FC<Props> = ({
     <>
       <header className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between border-b border-slate-800 pb-4">
         <div className="flex flex-wrap items-center gap-2.5">
-          <h1 className="text-xl font-bold tracking-tight text-white">Hyperliquid Bot</h1>
+          <h1 className="text-xl font-bold tracking-tight text-white">HBot Futures</h1>
           <span
             className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-medium ${
               isOnline
@@ -53,7 +53,9 @@ export const HeaderBar: React.FC<Props> = ({
             {regime}
           </span>
           <span className="rounded-full border border-slate-700 bg-slate-800/70 px-2.5 py-0.5 text-xs text-slate-300 uppercase">
-            {config.exchange_mode}
+            {heartbeat?.exchange_venue || config.exchange_venue
+              ? `${heartbeat?.exchange_venue || config.exchange_venue} • ${config.exchange_mode}`
+              : config.exchange_mode}
           </span>
         </div>
 

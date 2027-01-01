@@ -55,6 +55,8 @@ logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
 )
+for _noisy_logger in ("httpx", "httpx2", "httpcore", "hpack"):
+    logging.getLogger(_noisy_logger).setLevel(logging.WARNING)
 logger = logging.getLogger("hbot.runner")
 
 

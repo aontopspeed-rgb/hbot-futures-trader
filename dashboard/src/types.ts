@@ -1,6 +1,7 @@
 export interface BotConfig {
   owner_id: string;
   ai_mode: "RULE_ONLY" | "AI_HYBRID";
+  exchange_venue?: "hyperliquid" | "lighter" | "binance" | string;
   exchange_mode: "paper" | "testnet" | "mainnet";
   is_paused: boolean;
   kill_switch: boolean;
@@ -11,6 +12,7 @@ export interface BotConfig {
 
 export interface Heartbeat {
   status: string;
+  exchange_venue?: "hyperliquid" | "lighter" | "binance" | string;
   exchange_mode: string;
   ai_mode: string;
   current_equity: number;

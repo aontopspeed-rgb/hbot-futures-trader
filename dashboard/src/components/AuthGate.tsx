@@ -30,7 +30,7 @@ export const AuthGate: React.FC<Props> = ({ onEnterDemo }) => {
             <ShieldCheck className="w-6 h-6" />
           </div>
           <div>
-            <h1 className="text-lg font-semibold text-white">Hyperliquid Bot Terminal</h1>
+            <h1 className="text-lg font-semibold text-white">HBot Futures Terminal</h1>
             <p className="text-xs text-slate-400">พอร์ต Pilot $100 • Supabase Auth + RLS Protected</p>
           </div>
         </div>
