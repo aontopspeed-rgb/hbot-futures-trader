@@ -1,9 +1,9 @@
 # แผนผังการทำงานและคู่มือปรับจูนระบบ (System Flow & Tuning Guide)
 
 > **อัปเดตล่าสุด:** 2027-01-01  
-> **Baseline ปัจจุบัน:** Round 3 (`1h` Entry + `4h/1d` Macro Context CTA) — รัน 24/7 บน GCP Singapore (`hbot-sg-01`, **Stage 0 — Binance Demo Futures `testnet` @ `https://demo-fapi.binance.com`, `SYMBOLS=ETH,SOL`, `ADAPTIVE_MODE=STATIC`, `AI_MODE=AI_HYBRID`**)
+> **Baseline ปัจจุบัน:** Round 3 (`1h` Entry + `4h/1d` Macro Context CTA) — รัน 24/7 บน GCP Singapore (`hbot-sg-01`, **Stage 0 — Binance Demo Futures `testnet` @ `https://demo-fapi.binance.com`, `SYMBOLS=ETH,SOL,BNB`, `ADAPTIVE_MODE=STATIC`, `AI_MODE=RULE_ONLY` *(สลับ `AI_HYBRID` ได้)*, `EQUITY_CAP_USD=100.0`**)
 
-เอกสารนี้สรุปโฟลว์การทำงานจริงจากโค้ดปัจจุบัน แผนผังไฟล์ที่ใช้งานจริง vs ของเก่า ตารางปรับจูนระบบแบบเร็ว และข้อสังเกตที่ควรรู้ก่อนแก้โค้ดหรือขึ้นเงินจริง
+เอกสารนี้สรุปโฟลว์การทำงานจริงจากโค้ดปัจจุบัน แผนผังไฟล์ที่ใช้งานจริง vs ของเก่า ตารางปรับจูนระบบแบบเร็ว และข้อสังเกตที่ควรรู้ก่อนแก้โค้ดหรือขึ้นเงินจริง *(ถ้าอยากอ่านเฉพาะเงื่อนไขเข้า-ออกไม้แบบจบในหน้าเดียว ดู [BOT_LOGIC.md](BOT_LOGIC.md))*
 
 ---
 
@@ -75,7 +75,7 @@ flowchart TD
     S9 -->|"ไม่มี"| END_SKIP["จบกรอบ รอรอบ 60 วิถัดไป"]
     S9 -->|"มีแท่งใหม่"| S10{"10. RiskManager.check_can_open"}
     S10 -->|"ไม่ผ่าน (Pause/Kill/Floor/DailyLoss/Cooldown/มีไม้ค้าง)"| END_SKIP
-    S10 -->|"ผ่าน"| S11["11. สแกน BTC, ETH, SOL ด้วยกลยุทธ์ที่ตรง Regime + คูณน้ำหนัก Bandit"]
+    S10 -->|"ผ่าน"| S11["11. สแกน ETH, SOL, BNB (ตาม SYMBOLS) ด้วยกลยุทธ์ที่ตรง Regime + คูณน้ำหนัก Bandit"]
     S11 --> S12{"พบสัญญาณหรือไม่?"}
     S12 -->|"ไม่พบ"| END_SKIP
     S12 -->|"เลือกตัว score สูงสุด"| S13["12. AdaptiveScaler (ปรับ risk_mult, sl_mult_adj, trail_mult_adj)"]

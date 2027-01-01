@@ -9,6 +9,7 @@ This repository runs a 24/7 automated Binance USDⓈ-M Futures trading bot (`hbo
 ## 2. Project Source of Truth
 - Before modifying strategy logic, order execution, risk rules, or deployment config, align with:
   - `PROJECT_NOTES.md` (current live state, 3-stage roadmap, resource inventory, checklist)
+  - `BOT_LOGIC.md` (one-page summary of live Round 3 CTA entry/exit/risk/order rules)
   - `SYSTEM_FLOW.md` (architecture & execution flow)
   - `BUG_LOG.md` (past bugs, lessons learned, rejected strategies)
 
