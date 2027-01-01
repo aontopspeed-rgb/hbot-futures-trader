@@ -230,4 +230,4 @@ def test_rule_only_regime_never_calls_gemini() -> None:
     runner.run_cycle()
     assert runner.regime_map["ETH"] == Regime.TRENDING_UP
     assert len(runner.store.recorded) == 1
-    assert runner.store.recorded[0].source == "RULE_ONLY"
+    assert runner.store.recorded[0].source == "RULE_PROXY"

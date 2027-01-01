@@ -97,7 +97,7 @@ flowchart TD
 2. **`sync_config_and_commands()`**: ดึง `ai_mode`, `adaptive_mode`, `is_paused`, `kill_switch` จาก `bot_config` และเคลียร์คิว `bot_commands` ที่เป็น `PENDING` (`PAUSE`, `RESUME`, `KILL`, `MODE_HYBRID`, `MODE_RULE`)
 3. **Startup heartbeat**: ส่ง heartbeat ทันทีตั้งแต่รอบแรก (`last_regime_refresh_ts == 0.0`) ตามการแก้ `BUG-008`
 4. **`_fetch_datasets()`**: ดึงราคาสด `mids`, `asset_ctxs` (`funding`) ผ่าน persistent keep-alive `httpx.Client` (cache server time offset `60s`, แก้ `BUG-016a`) และแท่งเทียน `1h` (`14` วัน) + **`4h` รอบเดียว (`200` วัน = `1,200` แท่ง)** เพื่อสร้าง `4h` context และ resample เป็น `1d` พร้อม `adx14_1d`, `ema50_slope5d_1d`, `trend_strength_1d`
-5. **Refresh Market Regime**: ในโหมด `RULE_ONLY` คำนวณ `detect_rule_regime_from_row()` ทุกรอบ (**ไม่เรียก Gemini**, บันทึก `RegimeSnapshot(source="RULE_ONLY")` ลง Supabase ทุก `120` นาที); ในโหมด `AI_HYBRID` ใช้ `GeminiBrain.detect_regime()` ทุก `120` นาที
+5. **Refresh Market Regime**: ในโหมด `RULE_ONLY` คำนวณ `detect_rule_regime_from_row()` ทุกรอบ (**ไม่เรียก Gemini**, บันทึก `RegimeSnapshot(source="RULE_PROXY")` ลง Supabase ทุก `120` นาที); ในโหมด `AI_HYBRID` ใช้ `GeminiBrain.detect_regime()` ทุก `120` นาที
 6. **จัดการโพซิชันค้าง**: `BinanceFuturesAdapter` / `PaperAdapter` จัดการ SL/BE → TP1 (`45%`, เลื่อน SL กันทุน `Entry ± 0.10%`) → TP2 → Time Stop (ปิดไว้เมื่อค่าเป็น `0`) → Chandelier ATR Trailing Stop (`2.3x ATR`)
 7. **ประเมิน Shadow Trades**: `ShadowTracker.evaluate_due()` เช็กสัญญาณที่ AI เคยปัดทิ้งเมื่อผ่านไปครบ 12 แท่ง แล้วบันทึกลง `shadow_evaluations`
 8. **ส่ง Telemetry**: อัปเดต `bot_heartbeat` และเพิ่มแถว `equity_snapshots`

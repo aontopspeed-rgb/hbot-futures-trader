@@ -780,7 +780,8 @@ class TradingBotRunner:
                 c_idx = self._latest_closed_index(df, now_ms)
                 if c_idx is None:
                     c_idx = len(df) - 2
-                reg = detect_rule_regime_from_row(df.iloc[c_idx])
+                row = df.iloc[c_idx]
+                reg = detect_rule_regime_from_row(row)
                 self.regime_map[sym] = reg
                 if need_regime_persist:
                     self.store.record_regime(
@@ -789,7 +790,14 @@ class TradingBotRunner:
                             regime=reg,
                             confidence=0.70,
                             summary_th="ประเมินตามกฎ EMA/ATR อัตโนมัติ (RULE_ONLY)",
-                            source="RULE_ONLY",
+                            source="RULE_PROXY",
+                            metrics={
+                                "timeframe": self.settings.timeframe,
+                                "spread_1d_pct": round(float(row.get("trend_spread_1d", 0.0) or 0.0) * 100, 3),
+                                "spread_4h_pct": round(float(row.get("trend_spread_4h", 0.0) or 0.0) * 100, 3),
+                                "adx4h": round(float(row.get("adx14_4h", 0.0) or 0.0), 1),
+                                "adx1d": round(float(row.get("adx14_1d", 0.0) or 0.0), 1),
+                            },
                         )
                     )
             if need_regime_persist:
