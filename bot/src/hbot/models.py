@@ -33,6 +33,10 @@ class AssetMeta:
     symbol: str
     sz_decimals: int
     max_leverage: int
+    min_notional: float = 10.0
+    price_decimals: Optional[int] = None
+    tick_size: Optional[float] = None
+    min_qty: float = 0.0
 
 
 @dataclass

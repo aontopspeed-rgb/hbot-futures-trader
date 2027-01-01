@@ -17,7 +17,7 @@ class Settings(BaseSettings):
     )
 
     # Runtime mode
-    exchange_venue: Literal["hyperliquid", "lighter"] = "hyperliquid"
+    exchange_venue: Literal["hyperliquid", "lighter", "binance"] = "hyperliquid"
     exchange_mode: Literal["paper", "testnet", "mainnet"] = "paper"
     # 1h (Round 3 CTA validated 365d) | 15m (Round 2) | 5m (legacy scalp)
     timeframe: Literal["5m", "15m", "1h"] = "1h"
@@ -68,6 +68,16 @@ class Settings(BaseSettings):
     lighter_api_private_key: str = ""
     lighter_api_key_index: int = 2
     lighter_account_index: int = 0
+
+    # Binance USD-M Futures credentials & fee profile (Trade-only API key, NO Withdraw permission)
+    binance_api_key: str = ""
+    binance_api_secret: str = ""
+    binance_quote_asset: Literal["USDT", "USDC"] = "USDT"
+    binance_maker_fee_rate: float = 0.00018
+    binance_taker_fee_rate: float = 0.00045
+    binance_usdc_maker_fee_rate: float = 0.0
+    binance_usdc_taker_fee_rate: float = 0.00040
+    binance_slippage_bps: float = 1.5
 
     # Optional runtime DynamicPlaybook (set programmatically by MetaCoach / backtest)
     playbook: Optional[Any] = None
@@ -120,6 +130,14 @@ class Settings(BaseSettings):
         """Returns (maker_fee_rate, taker_fee_rate, slippage_bps) for the active venue."""
         if self.exchange_venue == "lighter":
             return (0.0, 0.0, self.lighter_slippage_bps)
+        if self.exchange_venue == "binance":
+            if self.binance_quote_asset.upper() == "USDC":
+                return (
+                    self.binance_usdc_maker_fee_rate,
+                    self.binance_usdc_taker_fee_rate,
+                    self.binance_slippage_bps,
+                )
+            return (self.binance_maker_fee_rate, self.binance_taker_fee_rate, self.binance_slippage_bps)
         return (self.maker_fee_rate, self.taker_fee_rate, self.slippage_bps)
 
     @field_validator("risk_per_trade_pct")

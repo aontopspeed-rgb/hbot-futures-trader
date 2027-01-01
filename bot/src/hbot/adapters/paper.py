@@ -1,11 +1,10 @@
 from __future__ import annotations
 
 from datetime import datetime, timedelta, timezone
-from typing import Dict, Optional
+from typing import Any, Dict, Optional
 
 from hbot.adapters.base import ExchangeAdapter
 from hbot.config import Settings
-from hbot.data.hyperliquid_data import HyperliquidPublicData
 from hbot.models import (
     AIMode,
     AssetMeta,
@@ -18,9 +17,9 @@ from hbot.models import (
 
 
 class PaperAdapter(ExchangeAdapter):
-    """Local paper trading adapter backed by live Hyperliquid public prices & exact fee math."""
+    """Local paper trading adapter backed by live public prices & exact venue fee math."""
 
-    def __init__(self, settings: Settings, public_data: HyperliquidPublicData):
+    def __init__(self, settings: Settings, public_data: Any):
         self.settings = settings
         self.public_data = public_data
         self.equity = settings.initial_capital

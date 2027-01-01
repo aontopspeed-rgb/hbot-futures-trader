@@ -74,20 +74,55 @@ def main() -> None:
         except Exception as exc:
             print(f"[ERROR]   Telegram: {type(exc).__name__}")
 
-    # 4. Hyperliquid Public Quotes + Wallet Credentials
-    try:
-        mids = HyperliquidPublicData(testnet=False).fetch_all_mids()
-        prices = {sym: mids.get(sym) for sym in ("BTC", "ETH", "SOL")}
-        print(f"[OK]      Hyperliquid Public (Live Prices): {prices}")
-    except Exception as exc:
-        print(f"[ERROR]   Hyperliquid Public: {type(exc).__name__}")
+    # 4. Active Exchange Venue Public Quotes + Credentials
+    venue = s.exchange_venue.lower()
+    is_testnet = s.exchange_mode == "testnet"
+    if venue == "binance":
+        from hbot.adapters.binance import BinanceFuturesAdapter
+        from hbot.data.binance_data import BinanceFuturesPublicData
 
-    hl_addr = bool(s.hyperliquid_account_address.strip())
-    hl_key = bool(s.hyperliquid_api_wallet_private_key.strip())
-    if hl_addr and hl_key:
-        print("[OK]      Hyperliquid Wallet: address & API wallet private key are SET")
+        try:
+            bpub = BinanceFuturesPublicData(testnet=is_testnet, quote_asset=s.binance_quote_asset)
+            mids = bpub.fetch_all_mids()
+            prices = {sym: mids.get(sym) for sym in ("BTC", "ETH", "SOL")}
+            label = "Testnet" if is_testnet else "Mainnet"
+            print(f"[OK]      Binance Futures Public ({label} {s.binance_quote_asset}): {prices}")
+        except Exception as exc:
+            print(f"[ERROR]   Binance Futures Public: {type(exc).__name__}")
+
+        b_key = bool(s.binance_api_key.strip())
+        b_sec = bool(s.binance_api_secret.strip())
+        if b_key and b_sec:
+            if s.exchange_mode in ("testnet", "mainnet"):
+                try:
+                    badapter = BinanceFuturesAdapter(s, testnet=is_testnet)
+                    eq = badapter.get_equity()
+                    print(f"[OK]      Binance Futures API ({s.exchange_mode}): equity=${eq:.2f}")
+                except Exception as exc:
+                    print(f"[ERROR]   Binance Futures API ({s.exchange_mode}): {type(exc).__name__}")
+            else:
+                print("[OK]      Binance Futures API: BINANCE_API_KEY & BINANCE_API_SECRET are SET (paper mode)")
+        else:
+            print(
+                "[MISSING] Binance Futures API: BINANCE_API_KEY/BINANCE_API_SECRET empty "
+                "(optional until ready for Testnet/Mainnet orders)"
+            )
+    elif venue == "lighter":
+        print("[INFO]    Lighter DEX selected (adapter skeleton — see KNOWN-001 in BUG_LOG.md)")
     else:
-        print("[MISSING] Hyperliquid Wallet: lines 41-42 empty (optional until ready for Testnet/Live orders)")
+        try:
+            mids = HyperliquidPublicData(testnet=False).fetch_all_mids()
+            prices = {sym: mids.get(sym) for sym in ("BTC", "ETH", "SOL")}
+            print(f"[OK]      Hyperliquid Public (Live Prices): {prices}")
+        except Exception as exc:
+            print(f"[ERROR]   Hyperliquid Public: {type(exc).__name__}")
+
+        hl_addr = bool(s.hyperliquid_account_address.strip())
+        hl_key = bool(s.hyperliquid_api_wallet_private_key.strip())
+        if hl_addr and hl_key:
+            print("[OK]      Hyperliquid Wallet: address & API wallet private key are SET")
+        else:
+            print("[MISSING] Hyperliquid Wallet: lines 41-42 empty (optional until ready for Testnet/Live orders)")
 
 
 if __name__ == "__main__":

@@ -10,6 +10,7 @@ from typing import Dict, List, Optional
 
 import pandas as pd
 
+from hbot.adapters.binance import BinanceAPIError, BinanceFuturesAdapter
 from hbot.adapters.hyperliquid import HyperliquidAdapter
 from hbot.adapters.lighter import LighterAdapter
 from hbot.adapters.paper import PaperAdapter
@@ -19,6 +20,7 @@ from hbot.adaptive.tactical_ai import TacticalAiTrader
 from hbot.ai.gemini_client import GeminiBrain
 from hbot.ai.shadow_tracker import ShadowTracker
 from hbot.config import Settings
+from hbot.data.binance_data import BinanceFuturesPublicData
 from hbot.data.hyperliquid_data import HyperliquidPublicData
 from hbot.indicators import (
     align_15m_to_5m,
@@ -46,7 +48,7 @@ from hbot.models import (
     Signal,
     TradeRecord,
 )
-from hbot.risk import RiskManager
+from hbot.risk import RiskManager, round_price_to_tick
 from hbot.strategies.registry import detect_rule_regime_from_row, select_strategies_for_regime
 
 logging.basicConfig(
@@ -66,10 +68,12 @@ class PendingMakerOrder:
     ai_decision: Optional[AIDecision]
     created_bar_ms: int
     expires_at: datetime
+    exchange_order_id: Optional[int] = None
+    placed_entry_price: Optional[float] = None
 
 
 class TradingBotRunner:
-    """Dual-Venue (Hyperliquid + Lighter 0% Fee) runner with Bounded Adaptive Trader Brain."""
+    """Multi-Venue (Hyperliquid + Lighter 0% Fee + Binance USD-M Futures) runner with Bounded Adaptive Brain."""
 
     def __init__(self, settings: Settings):
         self.settings = settings
@@ -77,7 +81,13 @@ class TradingBotRunner:
             timeframe="1h" if settings.timeframe == "1h" else "15m"
         )
         self.settings.playbook = self.playbook
-        self.public = HyperliquidPublicData(testnet=(settings.exchange_mode == "testnet"))
+        if settings.exchange_venue == "binance":
+            self.public = BinanceFuturesPublicData(
+                testnet=(settings.exchange_mode == "testnet"),
+                quote_asset=settings.binance_quote_asset,
+            )
+        else:
+            self.public = HyperliquidPublicData(testnet=(settings.exchange_mode == "testnet"))
         self.risk = RiskManager(settings)
         self.ai = GeminiBrain(settings)
         self.tactical = TacticalAiTrader(self.ai, settings)
@@ -90,6 +100,12 @@ class TradingBotRunner:
 
         if settings.exchange_mode == "paper":
             self.adapter = PaperAdapter(settings, self.public)
+        elif settings.exchange_venue == "binance":
+            self.adapter = BinanceFuturesAdapter(
+                settings,
+                testnet=(settings.exchange_mode == "testnet"),
+                public_data=self.public,
+            )
         elif settings.exchange_venue == "lighter":
             self.adapter = LighterAdapter(settings, testnet=(settings.exchange_mode == "testnet"))
         else:
@@ -174,7 +190,7 @@ class TradingBotRunner:
         self.peak_equity = max(cur_eq, self.day_start_equity, db_peak or 0.0)
 
         row = self.store.fetch_open_position()
-        if row and isinstance(self.adapter, PaperAdapter):
+        if row and isinstance(self.adapter, (PaperAdapter, BinanceFuturesAdapter)):
             try:
                 side = Side(str(row["side"]))
                 entry_px = float(row["entry_price"])
@@ -245,6 +261,70 @@ class TradingBotRunner:
             except Exception as exc:
                 logger.warning("Failed to restore open position from Supabase: %s", exc)
 
+        if isinstance(self.adapter, BinanceFuturesAdapter):
+            if self.active_position is not None:
+                pos = self.active_position
+                try:
+                    live_qty, live_entry = self.adapter.get_live_position_qty(pos.symbol, pos.side)
+                    if live_qty <= 1e-12:
+                        self.adapter.cancel_all_orders(pos.symbol)
+                        self.adapter.reconcile_position_fills(pos)
+                        self._finalize_closed_position(pos, "EXCHANGE_CLOSE_WHILE_OFFLINE", pos.entry_price)
+                    else:
+                        pos.qty_remaining = live_qty
+                        if live_entry > 0:
+                            pos.entry_price = live_entry
+                except Exception as exc:
+                    logger.warning("Startup Binance position sync warning: %s", exc)
+            else:
+                try:
+                    risk_rows = self.adapter.get_position_risk()
+                    for r in risk_rows:
+                        pair = str(r.get("symbol", "")).upper()
+                        base = self.adapter.public_data.from_pair(pair)
+                        if not base or base not in self.settings.symbols:
+                            continue
+                        amt = float(r.get("positionAmt", 0.0) or 0.0)
+                        if abs(amt) <= 1e-12:
+                            continue
+                        live_side = Side.LONG if amt > 0 else Side.SHORT
+                        live_qty = abs(amt)
+                        live_entry = float(r.get("entryPrice", 0.0) or 0.0)
+                        lev = int(float(r.get("leverage", self.settings.leverage) or self.settings.leverage))
+                        now = datetime.now(timezone.utc)
+                        sl_fallback = live_entry * (0.98 if live_side == Side.LONG else 1.02)
+                        tp_fallback = live_entry * (1.03 if live_side == Side.LONG else 0.97)
+                        self.active_position = Position(
+                            symbol=base,
+                            side=live_side,
+                            strategy="recovered_live",
+                            ai_mode=AIMode(self.ai_mode),
+                            regime=self.regime_map.get(base, Regime.RANGING),
+                            entry_type=EntryType.TAKER_MARKET,
+                            entry_price=live_entry,
+                            qty_initial=live_qty,
+                            qty_remaining=live_qty,
+                            notional_usd=live_qty * live_entry,
+                            margin_usd=(live_qty * live_entry) / max(lev, 1),
+                            leverage=lev,
+                            stop_loss=sl_fallback,
+                            tp1_price=tp_fallback,
+                            tp2_price=tp_fallback,
+                            opened_at=now,
+                            time_stop_at=now + timedelta(minutes=self.settings.time_stop_minutes),
+                            current_price=float(r.get("markPrice", live_entry) or live_entry),
+                        )
+                        logger.warning(
+                            "Adopted unexpected live Binance position on startup: %s %s qty=%s entry=%.4f",
+                            base,
+                            live_side.value,
+                            live_qty,
+                            live_entry,
+                        )
+                        break
+                except Exception as exc:
+                    logger.warning("Startup Binance orphan position check failed: %s", exc)
+
         logger.info(
             "Restored state from Supabase | equity=$%.2f | peak=$%.2f | trades=%d | open_pos=%s | consec_losses=%d",
             self.adapter.get_equity(),
@@ -287,7 +367,7 @@ class TradingBotRunner:
             try:
                 if action == "PAUSE":
                     self.is_paused = True
-                    self.pending_order = None
+                    self._cancel_pending_order_if_live()
                     self.store.update_config({"is_paused": True})
                     msg = "พักบอทชั่วคราวแล้ว"
                 elif action == "RESUME":
@@ -296,7 +376,7 @@ class TradingBotRunner:
                     msg = "เปิดบอทกลับมาทำงานต่อแล้ว"
                 elif action == "KILL":
                     self.kill_switch = True
-                    self.pending_order = None
+                    self._cancel_pending_order_if_live()
                     self.store.update_config({"kill_switch": True, "is_paused": True})
                     if self.active_position is not None:
                         mids = self.public.fetch_all_mids()
@@ -314,6 +394,86 @@ class TradingBotRunner:
             except Exception as exc:
                 self.store.resolve_command(cmd_id, "FAILED", str(exc))
 
+    def _cancel_pending_order_if_live(self) -> None:
+        pending = self.pending_order
+        if pending is None:
+            return
+        if isinstance(self.adapter, BinanceFuturesAdapter) and pending.exchange_order_id is not None:
+            try:
+                self.adapter.cancel_order(pending.signal.symbol, pending.exchange_order_id)
+            except BinanceAPIError as exc:
+                if exc.code != -2011:
+                    logger.warning("Failed canceling pending Binance order %s: %s", pending.exchange_order_id, exc)
+            except Exception as exc:
+                logger.warning("Failed canceling pending Binance order %s: %s", pending.exchange_order_id, exc)
+        self.pending_order = None
+
+    def _record_opened_position(
+        self,
+        pos: Position,
+        signal: Signal,
+        risk_mult: float,
+        trail_mult: float,
+        ai_decision: Optional[AIDecision],
+        df_sym: Optional[pd.DataFrame],
+    ) -> Position:
+        self.active_position = pos
+        self.active_trail_mult = trail_mult
+        self.last_trail_bar_ms = (
+            int(df_sym.iloc[-2]["close_time_ms"])
+            if df_sym is not None and len(df_sym) >= 2
+            else 0
+        )
+        self.store.insert_position(pos)
+        if ai_decision is not None:
+            self.store.insert_ai_decision(ai_decision, executed=True)
+
+        self.tg.send(
+            f"🚀 <b>เปิดไม้ [{html.escape(self.settings.exchange_venue.upper())}] "
+            f"{html.escape(signal.symbol)} {html.escape(signal.side.value)}</b> "
+            f"({html.escape(self.adaptive_mode)})\n"
+            f"กลยุทธ์: {html.escape(signal.strategy)} | risk_mult={risk_mult:.2f}x\n"
+            f"เข้า: {pos.entry_price:.4f} | ขนาด: ${pos.notional_usd:.1f} (Margin ${pos.margin_usd:.1f})\n"
+            f"SL: {pos.stop_loss:.4f} | TP1: {pos.tp1_price:.4f} | Trail: {self.active_trail_mult:.2f}x ATR"
+        )
+        return pos
+
+    def _adopt_filled_binance_order(
+        self,
+        pending: PendingMakerOrder,
+        ord_info: Dict[str, object],
+        cur_px: float,
+        df_sym: Optional[pd.DataFrame],
+    ) -> None:
+        sig = pending.signal
+        meta = self.meta_map[sig.symbol]
+        exec_qty = float(ord_info.get("executedQty", 0.0) or 0.0)
+        if exec_qty <= 0:
+            return
+        fill_px = (
+            float(ord_info.get("avgPrice", 0.0) or 0.0)
+            or float(ord_info.get("price", 0.0) or 0.0)
+            or pending.placed_entry_price
+            or sig.entry_price
+        )
+        pos = self.adapter.build_position_from_fill(
+            symbol=sig.symbol,
+            side=sig.side,
+            strategy=sig.strategy,
+            ai_mode=pending.ai_mode,
+            regime=sig.regime,
+            entry_type=sig.entry_type,
+            fill_price=fill_px,
+            executed_qty=exec_qty,
+            leverage=pending.plan.leverage,
+            stop_loss=sig.stop_loss,
+            tp1_price=sig.tp1_price,
+            tp2_price=sig.tp2_price,
+            current_market_price=cur_px,
+        )
+        self.adapter.place_protective_orders(pos, meta)
+        self._record_opened_position(pos, sig, pending.risk_mult, pending.trail_mult, pending.ai_decision, df_sym)
+
     def _process_pending_order(
         self,
         mids: Dict[str, float],
@@ -324,17 +484,70 @@ class TradingBotRunner:
         pending = self.pending_order
         if pending is None:
             return
+        sig = pending.signal
+        cur_px = mids.get(sig.symbol, sig.entry_price)
+        df_sym = datasets.get(sig.symbol)
+        df_frame = df_sym if isinstance(df_sym, pd.DataFrame) else None
+
+        if isinstance(self.adapter, BinanceFuturesAdapter) and pending.exchange_order_id is not None:
+            if self.kill_switch or self.is_paused:
+                try:
+                    cancel_resp = self.adapter.cancel_order(sig.symbol, pending.exchange_order_id)
+                except BinanceAPIError as exc:
+                    cancel_resp = {} if exc.code == -2011 else {"executedQty": 0}
+                exec_qty = float((cancel_resp or {}).get("executedQty", 0.0) or 0.0)
+                if exec_qty > 0:
+                    self._adopt_filled_binance_order(pending, cancel_resp, cur_px, df_frame)
+                self.pending_order = None
+                return
+
+            try:
+                ord_info = self.adapter.get_order(sig.symbol, pending.exchange_order_id)
+            except BinanceAPIError as exc:
+                if exc.code == -2011:
+                    self.pending_order = None
+                    return
+                raise
+
+            st = str(ord_info.get("status", "")).upper()
+            exec_qty = float(ord_info.get("executedQty", 0.0) or 0.0)
+            if st == "FILLED" and exec_qty > 0:
+                self._adopt_filled_binance_order(pending, ord_info, cur_px, df_frame)
+                self.pending_order = None
+            elif st in ("CANCELED", "EXPIRED", "REJECTED"):
+                if exec_qty > 0:
+                    self._adopt_filled_binance_order(pending, ord_info, cur_px, df_frame)
+                self.pending_order = None
+            elif now >= pending.expires_at:
+                try:
+                    cancel_resp = self.adapter.cancel_order(sig.symbol, pending.exchange_order_id)
+                    c_qty = float(cancel_resp.get("executedQty", 0.0) or 0.0)
+                    if c_qty > 0:
+                        self._adopt_filled_binance_order(pending, cancel_resp, cur_px, df_frame)
+                except BinanceAPIError as exc:
+                    if exc.code == -2011:
+                        latest = self.adapter.get_order(sig.symbol, pending.exchange_order_id)
+                        if float(latest.get("executedQty", 0.0) or 0.0) > 0:
+                            self._adopt_filled_binance_order(pending, latest, cur_px, df_frame)
+                    else:
+                        logger.warning("Failed expiring Binance GTX order %s: %s", pending.exchange_order_id, exc)
+                logger.info(
+                    "Pending Binance GTX expired: %s %s orderId=%s",
+                    sig.symbol,
+                    sig.side.value,
+                    pending.exchange_order_id,
+                )
+                self.pending_order = None
+            return
+
         if self.kill_switch or self.is_paused:
             self.pending_order = None
             return
 
-        sig = pending.signal
-        cur_px = mids.get(sig.symbol, sig.entry_price)
-        df_sym = datasets.get(sig.symbol)
         wick_low = cur_px
         wick_high = cur_px
-        if isinstance(df_sym, pd.DataFrame) and not df_sym.empty:
-            after = df_sym[df_sym["open_time_ms"] > pending.created_bar_ms]
+        if df_frame is not None and not df_frame.empty:
+            after = df_frame[df_frame["open_time_ms"] > pending.created_bar_ms]
             if not after.empty:
                 wick_low = min(wick_low, float(after["low"].min()))
                 wick_high = max(wick_high, float(after["high"].max()))
@@ -364,7 +577,7 @@ class TradingBotRunner:
                     pending.risk_mult,
                     pending.trail_mult,
                     pending.ai_decision,
-                    df_sym if isinstance(df_sym, pd.DataFrame) else None,
+                    df_frame,
                 )
             else:
                 logger.info("Pending MAKER_LIMIT skipped on fill (%s): %s %s", reason, sig.symbol, sig.side.value)
@@ -392,26 +605,7 @@ class TradingBotRunner:
         pos = self.adapter.open_position(signal, plan, ai_mode, cur_px)
         if pos is None:
             return None
-        self.active_position = pos
-        self.active_trail_mult = trail_mult
-        self.last_trail_bar_ms = (
-            int(df_sym.iloc[-2]["close_time_ms"])
-            if df_sym is not None and len(df_sym) >= 2
-            else 0
-        )
-        self.store.insert_position(pos)
-        if ai_decision is not None:
-            self.store.insert_ai_decision(ai_decision, executed=True)
-
-        self.tg.send(
-            f"🚀 <b>เปิดไม้ [{html.escape(self.settings.exchange_venue.upper())}] "
-            f"{html.escape(signal.symbol)} {html.escape(signal.side.value)}</b> "
-            f"({html.escape(self.adaptive_mode)})\n"
-            f"กลยุทธ์: {html.escape(signal.strategy)} | risk_mult={risk_mult:.2f}x\n"
-            f"เข้า: {pos.entry_price:.4f} | ขนาด: ${pos.notional_usd:.1f} (Margin ${pos.margin_usd:.1f})\n"
-            f"SL: {pos.stop_loss:.4f} | TP1: {pos.tp1_price:.4f} | Trail: {self.active_trail_mult:.2f}x ATR"
-        )
-        return pos
+        return self._record_opened_position(pos, signal, risk_mult, trail_mult, ai_decision, df_sym)
 
     def run_cycle(self) -> None:
         now = datetime.now(timezone.utc)
@@ -467,6 +661,12 @@ class TradingBotRunner:
             df_sym = datasets.get(sym)
             if isinstance(self.adapter, PaperAdapter):
                 self._manage_paper_position(
+                    cur_px,
+                    df_sym if isinstance(df_sym, pd.DataFrame) else None,
+                    now,
+                )
+            elif isinstance(self.adapter, BinanceFuturesAdapter):
+                self._manage_binance_position(
                     cur_px,
                     df_sym if isinstance(df_sym, pd.DataFrame) else None,
                     now,
@@ -653,6 +853,59 @@ class TradingBotRunner:
             return
 
         cur_px = mids.get(best.symbol, best.entry_price)
+        if isinstance(self.adapter, BinanceFuturesAdapter) and best.entry_type == EntryType.MAKER_LIMIT:
+            order_resp = self.adapter.place_maker_entry_order(best, plan)
+            status_ord = str(order_resp.get("status", "")).upper()
+            exec_qty = float(order_resp.get("executedQty", 0.0) or 0.0)
+            if status_ord == "FILLED" and exec_qty > 0:
+                fill_px = (
+                    float(order_resp.get("avgPrice", 0.0) or 0.0)
+                    or float(order_resp.get("price", 0.0) or 0.0)
+                    or best.entry_price
+                )
+                pos = self.adapter.build_position_from_fill(
+                    symbol=best.symbol,
+                    side=best.side,
+                    strategy=best.strategy,
+                    ai_mode=self.ai_mode,
+                    regime=best.regime,
+                    entry_type=best.entry_type,
+                    fill_price=fill_px,
+                    executed_qty=exec_qty,
+                    leverage=plan.leverage,
+                    stop_loss=best.stop_loss,
+                    tp1_price=best.tp1_price,
+                    tp2_price=best.tp2_price,
+                    current_market_price=cur_px,
+                )
+                self.adapter.place_protective_orders(pos, meta)
+                self._record_opened_position(pos, best, risk_mult, trail_mult, ai_decision, sym_df)
+            elif status_ord in ("NEW", "PARTIALLY_FILLED") and order_resp.get("orderId") is not None:
+                bar_minutes = {"5m": 5, "15m": 15, "1h": 60}.get(self.settings.timeframe, 60)
+                expires_at = now + timedelta(minutes=bar_minutes * max(1, best.ttl_bars))
+                placed_px = float(order_resp.get("price", 0.0) or best.entry_price)
+                self.pending_order = PendingMakerOrder(
+                    signal=best,
+                    plan=plan,
+                    ai_mode=self.ai_mode,
+                    risk_mult=risk_mult,
+                    trail_mult=trail_mult,
+                    ai_decision=ai_decision,
+                    created_bar_ms=int(last_row["open_time_ms"]),
+                    expires_at=expires_at,
+                    exchange_order_id=int(order_resp["orderId"]),
+                    placed_entry_price=placed_px,
+                )
+                logger.info(
+                    "Tracking live Binance GTX order: %s %s orderId=%s px=%.4f (expires=%s)",
+                    best.symbol,
+                    best.side.value,
+                    order_resp["orderId"],
+                    placed_px,
+                    expires_at.isoformat(),
+                )
+            return
+
         if isinstance(self.adapter, PaperAdapter) and best.entry_type == EntryType.MAKER_LIMIT:
             crossed_now = (
                 (best.side == Side.LONG and cur_px <= best.entry_price)
@@ -763,14 +1016,112 @@ class TradingBotRunner:
                         self.adapter.move_stop_loss(pos, candidate_sl, meta)
                         self.store.update_position(pos, status="OPEN")
 
-    def _close_active_position(self, price: float, reason: str) -> None:
+    def _manage_binance_position(
+        self,
+        cur_px: float,
+        df_sym: Optional[pd.DataFrame],
+        now: datetime,
+    ) -> None:
         pos = self.active_position
-        if pos is None:
+        if pos is None or not isinstance(self.adapter, BinanceFuturesAdapter):
             return
-        self.adapter.close_position_market(pos, price, reason)
+        meta = self.meta_map[pos.symbol]
+        trail_mult = self.active_trail_mult
+        be_pct = self.settings.be_fee_buffer_pct * 100.0
+
+        live_qty, _live_entry = self.adapter.get_live_position_qty(pos.symbol, pos.side)
+        if live_qty <= 1e-12:
+            self.adapter.cancel_all_orders(pos.symbol)
+            self.adapter.reconcile_position_fills(pos)
+            avg_exit = (
+                pos.exit_weighted_sum / pos.exit_qty_sum
+                if pos.exit_qty_sum > 0
+                else cur_px
+            )
+            if (pos.side == Side.LONG and avg_exit >= pos.tp2_price * 0.9985) or (
+                pos.side == Side.SHORT and avg_exit <= pos.tp2_price * 1.0015
+            ):
+                reason = "TP2"
+            elif pos.tp1_filled or pos.be_moved:
+                if pos.side == Side.LONG:
+                    be_ref = pos.entry_price * (1.0 + self.settings.be_fee_buffer_pct * 1.5)
+                    reason = "TRAIL_STOP" if pos.stop_loss > be_ref else "BE_STOP"
+                else:
+                    be_ref = pos.entry_price * (1.0 - self.settings.be_fee_buffer_pct * 1.5)
+                    reason = "TRAIL_STOP" if pos.stop_loss < be_ref else "BE_STOP"
+            else:
+                reason = "SL"
+            self._finalize_closed_position(pos, reason, cur_px)
+            return
+
+        if not pos.tp1_filled:
+            tp1_gone = False
+            if live_qty < pos.qty_initial - 1e-9:
+                try:
+                    open_orders = self.adapter.get_open_orders(pos.symbol)
+                    tp1_gone = not any(
+                        str(o.get("clientOrderId", "")).startswith("hbot_tp1_") for o in open_orders
+                    )
+                except Exception as exc:
+                    logger.warning("get_open_orders warning during TP1 check on %s: %s", pos.symbol, exc)
+            if live_qty < pos.qty_initial * 0.85 or tp1_gone:
+                pos.qty_remaining = live_qty
+                pos.tp1_filled = True
+                be_sl = (
+                    pos.entry_price * (1.0 + self.settings.be_fee_buffer_pct)
+                    if pos.side == Side.LONG
+                    else pos.entry_price * (1.0 - self.settings.be_fee_buffer_pct)
+                )
+                self.adapter.move_stop_loss(pos, be_sl, meta)
+                if pos.qty_remaining <= 1e-12:
+                    self._finalize_closed_position(pos, "BE_STOP", cur_px)
+                    return
+                self.store.update_position(pos, status="OPEN")
+                self.tg.send(
+                    f"🎯 <b>TP1 สำเร็จ!</b> [BINANCE] {html.escape(pos.symbol)} เลื่อน SL กันทุน +{be_pct:.2f}% + ATR Trail"
+                )
+                return
+
+        if self.settings.time_stop_minutes > 0 and now >= pos.time_stop_at:
+            self._close_active_position(cur_px, "TIME_STOP")
+            return
+
+        if pos.tp1_filled and trail_mult > 0 and df_sym is not None and len(df_sym) >= 2:
+            closed_row = df_sym.iloc[-2]
+            closed_ms = int(closed_row["close_time_ms"])
+            atr_val = float(closed_row.get("atr14", 0.0) or 0.0)
+            if (
+                atr_val > 0
+                and closed_ms > self.last_trail_bar_ms
+                and closed_ms >= int(pos.opened_at.timestamp() * 1000)
+            ):
+                self.last_trail_bar_ms = closed_ms
+                min_step = (meta.tick_size or 0.0) * 0.5
+                if pos.side == Side.LONG:
+                    candidate_sl = round_price_to_tick(float(closed_row["high"]) - trail_mult * atr_val, meta)
+                    if candidate_sl > pos.stop_loss + min_step and candidate_sl < cur_px:
+                        self.adapter.move_stop_loss(pos, candidate_sl, meta)
+                        if pos.qty_remaining <= 1e-12:
+                            self._finalize_closed_position(pos, "TRAIL_STOP", cur_px)
+                            return
+                        self.store.update_position(pos, status="OPEN")
+                else:
+                    candidate_sl = round_price_to_tick(float(closed_row["low"]) + trail_mult * atr_val, meta)
+                    if candidate_sl < pos.stop_loss - min_step and candidate_sl > cur_px:
+                        self.adapter.move_stop_loss(pos, candidate_sl, meta)
+                        if pos.qty_remaining <= 1e-12:
+                            self._finalize_closed_position(pos, "TRAIL_STOP", cur_px)
+                            return
+                        self.store.update_position(pos, status="OPEN")
+
+    def _finalize_closed_position(self, pos: Position, reason: str, fallback_exit_price: float) -> None:
         closed_at = datetime.now(timezone.utc)
         net = pos.realized_gross_pnl - pos.fees_paid_usd - pos.funding_paid_usd
-        avg_exit = pos.exit_weighted_sum / max(pos.exit_qty_sum, 1e-12)
+        avg_exit = (
+            pos.exit_weighted_sum / pos.exit_qty_sum
+            if pos.exit_qty_sum > 0
+            else fallback_exit_price
+        )
         hold_mins = max(0.0, (closed_at - pos.opened_at).total_seconds() / 60.0)
         equity_after = self.adapter.get_equity()
         trade = TradeRecord(
@@ -818,10 +1169,17 @@ class TradingBotRunner:
         )
         self.active_position = None
 
+    def _close_active_position(self, price: float, reason: str) -> None:
+        pos = self.active_position
+        if pos is None:
+            return
+        self.adapter.close_position_market(pos, price, reason)
+        self._finalize_closed_position(pos, reason, price)
+
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Dual-Venue Adaptive Trader Bot Runner")
-    parser.add_argument("--venue", choices=["hyperliquid", "lighter"], default=None)
+    parser = argparse.ArgumentParser(description="Multi-Venue Adaptive Trader Bot Runner")
+    parser.add_argument("--venue", choices=["hyperliquid", "lighter", "binance"], default=None)
     parser.add_argument("--mode", choices=["paper", "testnet", "mainnet"], default=None)
     parser.add_argument("--ai-mode", choices=["RULE_ONLY", "AI_HYBRID"], default=None)
     parser.add_argument("--adaptive-mode", choices=["STATIC", "APPROVAL_REQUIRED", "AUTO_ADAPT"], default=None)

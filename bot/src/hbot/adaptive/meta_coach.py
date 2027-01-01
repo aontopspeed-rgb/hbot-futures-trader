@@ -9,7 +9,6 @@ import pandas as pd
 
 from hbot.adaptive.playbook import DynamicPlaybook
 from hbot.ai.gemini_client import GeminiBrain
-from hbot.backtest.engine import WalkForwardBacktester, compute_walk_forward_split
 from hbot.config import Settings
 from hbot.models import AssetMeta
 from hbot.strategies.registry import ALL_STRATEGIES
@@ -141,6 +140,8 @@ class MetaCoach:
         meta_map: Dict[str, AssetMeta],
         bar_minutes: int = 60,
     ) -> PlaybookGateResult:
+        from hbot.backtest.engine import WalkForwardBacktester, compute_walk_forward_split
+
         _start_ms, split_ms, end_ms = compute_walk_forward_split(datasets, train_ratio=0.70)
         strats = [ALL_STRATEGIES[n] for n in current.active_strategies if n in ALL_STRATEGIES]
         prop_strats = [ALL_STRATEGIES[n] for n in proposed.active_strategies if n in ALL_STRATEGIES] or strats

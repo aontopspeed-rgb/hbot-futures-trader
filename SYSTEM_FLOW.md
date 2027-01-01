@@ -130,8 +130,10 @@ flowchart TD
 | `bot/src/hbot/ai/shadow_tracker.py` | `ShadowTracker` จำลอง What-If ไม้ที่ AI สั่ง `SKIP` เพื่อเทียบผลย้อนหลัง |
 | `bot/src/hbot/adapters/base.py` | Interface กลางสำหรับ Exchange Adapter |
 | `bot/src/hbot/adapters/paper.py` | **[ใช้งานจริง Stage 0]** จำลองเทรดบนราคาสด + Fee/Slippage จริง |
-| `bot/src/hbot/adapters/hyperliquid.py` | Adapter สำหรับ Hyperliquid Testnet / Mainnet (ใช้สำหรับ Stage 1+) |
+| `bot/src/hbot/adapters/binance.py` | **[พร้อมเชื่อม Testnet/Mainnet]** Adapter สำหรับ Binance USDⓈ-M Futures (`GTX` Post-Only, `/fapi/v1/algoOrder` `STOP_MARKET`, TP1/TP2 `reduceOnly`, BE + Chandelier Trail, `userTrades` reconcile, `-2021` safety guard) |
+| `bot/src/hbot/adapters/hyperliquid.py` | Adapter สำหรับ Hyperliquid Testnet / Mainnet (ยังไม่มี Live Sync loop — ดู `KNOWN-002`) |
 | `bot/src/hbot/adapters/lighter.py` | โครง skeleton สำหรับ Lighter 0% Fee (ดู `KNOWN-001` ใน `BUG_LOG.md`) |
+| `bot/src/hbot/data/binance_data.py` | ดึง `exchangeInfo`, `premiumIndex` (Mark/Funding), และ `klines` สดจาก Binance USDⓈ-M Futures (พร้อม fallback `data-api.binance.vision` เมื่อติด HTTP 451) |
 | `bot/src/hbot/data/hyperliquid_data.py` | ดึงแท่งเทียน, `allMids`, และ Funding/Context สดจาก Hyperliquid Public API |
 | `bot/src/hbot/data/historical_data.py` | โหลด/แคชข้อมูลย้อนหลังสำหรับ Backtest |
 | `bot/src/hbot/integrations/supabase_store.py` | ซิงก์ config, commands, heartbeat, equity, regime, positions, trades, ai_decisions, shadow |
@@ -179,6 +181,7 @@ flowchart TD
 | `dashboard/public/*.json` | ไฟล์ JSON ผล Backtest / Stress Test / Adaptive ล่าสุดสำหรับแสดงบนเว็บ |
 | `supabase/migrations/20270101000000_init_trading_bot.sql` | สร้าง 10 ตารางหลัก + RLS + Indexes + Trigger `updated_at` |
 | `supabase/migrations/20270101000100_adaptive_brain.sql` | อัปเกรด `bot_config`/`ai_decisions` และเพิ่มตารางที่ 11 `strategy_playbooks` |
+| `supabase/migrations/20270101000200_add_binance_venue.sql` | ขยาย `exchange_venue` check constraint ให้รองรับ `'binance'` ใน `bot_config` และ `bot_heartbeat` |
 
 **รายชื่อตาราง Supabase ทั้ง 11 ตาราง:**  
 `bot_config`, `bot_heartbeat`, `regime_snapshots`, `positions`, `trades`, `ai_decisions`, `shadow_evaluations`, `equity_snapshots`, `daily_reports`, `bot_commands`, `strategy_playbooks`
@@ -223,12 +226,13 @@ flowchart TD
 
 ## 6. สถานะการตรวจลอจิกและจุดที่ต้องทำก่อนขึ้นเงินจริง (Audit Status)
 
-- **แก้ไขครบแล้วในรอบที่ 1 (`BUG-009` ถึง `BUG-014` — ดูรายละเอียดใน `BUG_LOG.md`):**
+- **แก้ไขครบแล้วในรอบที่ 1–2 (`BUG-009` ถึง `BUG-015` — ดูรายละเอียดใน `BUG_LOG.md`):**
   1. `runner.py` รองรับคิว `PendingMakerOrder` สำหรับ `MAKER_LIMIT` ในโหมด Paper (รอราคาแตะ/ยกเลิกเมื่อครบ `ttl_bars`), กู้คืน Equity / Open Position / `daily_pnl` / `consec_losses` / `peak_equity` / `Bandit` จาก Supabase ตอนรีสตาร์ต, และเลื่อน Paper Chandelier Trail เฉพาะตอนปิดแท่ง `1h` พร้อม sync ลงฐานข้อมูล
   2. `AdaptiveScaler` และ `TacticalAiTrader` ปรับ SL ในกรอบ `[min_sl, max_sl]` พร้อมขยับ `tp1_price` รักษา R:R, ส่งค่า default ตรงตามกลยุทธ์ (`pullback` vs `donchian`), และนำ `sl_atr_mult` / `tp1_rr` ที่ AI เสนอไปใช้จริงเมื่ออยู่ในกรอบปลอดภัย
   3. `StrategyBanditAllocator` ส่งสัญญาณที่โดนพักเข้า `ShadowTracker` (`source="BANDIT_DEMOTED"`) เพื่อให้ฟื้นกลับมาเทรดเองได้โดยไม่ปนตาราง `shadow_evaluations` และฝั่ง Backtest เปลี่ยนเป็นคิวรอเวลาจริง (ไม่มี look-ahead)
   4. `ShadowTracker` ใช้ horizon ตาม TF (`24` แท่งบน `1h`), คิด fee/slippage/ATR trail จริง, และข้ามออเดอร์ `UNFILLED`; `TelegramNotifier` escape HTML + fallback plain-text เมื่อเจอ `HTTP 400`; `resample_4h_to_1d()` clamp เวลาปิดสิ้นวัน UTC; และ Dashboard ดึง `equity_snapshots` 100 จุดล่าสุด, `trades` 200 ไม้, ตัดวัน UTC และปรับเกณฑ์ `ONLINE` เป็น `240s` ตรงกับ Watchdog
-- **ข้อจำกัดที่ยังเปิดอยู่ (ต้องทำก่อนขึ้นเงินจริง Stage 1):**
-  1. **`KNOWN-002` — `HyperliquidAdapter` Live Sync (`bot/src/hbot/adapters/hyperliquid.py`, `bot/src/hbot/runner.py`)**: ยังไม่มี Loop ดึง `user_state()` / `open_orders()` จริงเพื่อรอ `Alo` limit fill ก่อนวาง SL/TP, ยกเลิกเมื่อหมดอายุ, เลื่อน BE / Chandelier Trail บนกระดานจริง และบันทึก `trades` ตอนปิดไม้ (ต้องทำก่อนสลับจาก Paper → Testnet/Mainnet)
+  5. **`BinanceFuturesAdapter` + Live Sync (`BUG-015` + Stage 0–2)**: แก้ circular import ใน `meta_coach.py` และสร้าง `binance_data.py` + `adapters/binance.py` + live sync loop ใน `runner.py` (รอ `GTX` Post-Only fill ก่อนวาง `/fapi/v1/algoOrder` `STOP_MARKET` และ TP1/TP2 `reduceOnly`, ยกเลิกเมื่อครบ `ttl_bars` / `PAUSE` / `KILL`, TP1 → BE `+0.10%` → Chandelier Trail เฉพาะแท่งปิด, กัน `-2021` พอร์ตเปลือย, และ reconcile `userTrades` PnL/Fee ตอนปิดไม้)
+- **ข้อจำกัดที่ยังเปิดอยู่:**
+  1. **`KNOWN-002` — `HyperliquidAdapter` Live Sync**: ฝั่ง **Binance พร้อมเชื่อม Testnet/Mainnet แล้ว** แต่ `HyperliquidAdapter` ยังไม่มี Live Sync loop แบบเดียวกัน
   2. **`KNOWN-001` — `LighterAdapter`**: ยังเป็นโครง skeleton รอเชื่อมและทดสอบบน Lighter Testnet
   3. **In-memory queues & `MetaCoach`**: คิว `ShadowTracker.pending` ยังอยู่ใน RAM (รีสตาร์ตแล้วคิวรอประเมินหาย) และ `MetaCoach` Backtest Gate พร้อมใช้แบบ manual/scheduled ไม่ได้รันอยู่ในลูป 60 วิ

@@ -16,9 +16,13 @@
 | **5. เครื่องพัฒนาหลัก (macOS)** | `/Users/tanapol/Desktop/เทรดหุ้น` มี `python3`, `node`, `npm` พร้อม (ยังไม่มี `docker`, `gcloud` — ลงเพิ่มตอน Deploy Cloud) | พร้อมใช้งาน |
 | **6. Google Workspace Plugins ในแอป** | `Google Sheets`, `Google Drive`, `Gmail` — ตัวเสริมสำหรับ Export Trading Journal / บัญชีสรุปรายเดือน / Backup รายงาน | ติดตั้งแล้ว *(ยังไม่ Sign-in — เปิดใช้ภายหลังได้)* |
 | **7. Telegram Bot** | แจ้งเตือนสด + สั่งงานบอทแบบ 2-Way (ฟรี) | สร้างได้ทันทีผ่าน `@BotFather` |
-| **8. บัญชีเทรด** | ยังไม่มี (เริ่มใหม่) → เล็ง **Hyperliquid** (Mainnet \$100 ผ่าน API Wallet ถอนเงินไม่ได้ + Gas Arbitrum ~\$1–\$2) — *หมายเหตุสำคัญ: Testnet Faucet (`/drip`) ต้องใช้ Browser Wallet (MetaMask/Rabby — ไม่ใช่ Email login) ที่เคยมีประวัติฝาก Mainnet มาก่อน ดังนั้นช่วง Stage 0 เริ่มด้วย **Live Paper Mode (0 บาท, ราคาตลาดจริง 100%)** ได้ทันที* | เริ่ม Paper Mode 0 บาทก่อนเชื่อม Wallet |
+| **8. บัญชีเทรด** | เลือกใช้ **Binance USDⓈ-M Futures** เป็นกระดานหลัก (`https://www.binance.bh/en/my/dashboard` — REST API `https://fapi.binance.com` & Testnet `https://testnet.binancefuture.com` ไม่โดน Geo-block จาก GCP Singapore `35.198.212.16`!) และคง `Hyperliquid` / `Lighter` ไว้ในโค้ด — แผน 3 ขั้น: **Stage 0** `Testnet` (`0฿`, 2–4 สัปดาห์) → **Stage 1 Pilot** `\$100` (`SYMBOLS=ETH,SOL`, `ADAPTIVE_MODE=STATIC`) → **Stage 2 Full** `\$300` (`SYMBOLS=BTC,ETH,SOL`, `ADAPTIVE_MODE=STATIC`) | `BinanceFuturesAdapter` พร้อมแล้ว (รอ Testnet API Key) |
 
-> **ข้อควรระวังเรื่องกระดานเทรด**: ไม่ใช้เว็บที่ถูก ก.ล.ต./ดีอี สั่งบล็อกในไทย (Bybit, OKX, CoinEx, 1000X, XT.COM) — Hyperliquid เป็น On-chain DeFi นอกการกำกับ ก.ล.ต. ไทย ต้องเก็บรักษา Seed Phrase ของ Wallet หลักแบบ Offline เองอย่างเคร่งครัด
+> **ผลจำลอง 365 วันบน Binance USDⓈ-M (`0.018%/0.045%` Fee, `round3_combined`, `2026-01-01` → `2027-01-01`)**:
+> - `\$100 ETH,SOL` (`STATIC`): **`+\$38.20 (+38.20%)`**, `PF = 1.47`, `MaxDD = 10.14%`, `OOS = +6.17% (PF 1.25)` *(ชนะ `\$100 BTC,ETH,SOL` `+\$28.52` เพราะ `BTC` ติด `stepSize 0.001` & `minNotional \$50`)*
+> - `\$300 BTC,ETH,SOL` (`STATIC`): **`+\$102.13 (+34.04%)`**, `PF = 1.33`, `MaxDD = 12.69%`, `OOS = +10.49% (PF 1.37)`, `BTC skip = 0`
+> - **หมายเหตุสำคัญ**: หลังแก้ Bandit look-ahead (`BUG-011`) โหมด `STATIC` ชนะ `ADAPTIVE` ชัดเจน (`\$300`: `+\$102.13` vs `+\$21.67`) จึงแนะนำ `ADAPTIVE_MODE=STATIC` บน Binance
+> - **ข้อควรระวังเรื่องกระดานเทรด**: เปิด API Key แบบ **Trade-Only (ห้ามเปิด Withdraw เด็ดขาด)** และจำกัด IP Whitelist ไว้ที่ `35.198.212.16` (`hbot-sg-01`) — และไม่ใช้เว็บที่ถูก ก.ล.ต./ดีอี สั่งบล็อกในไทย (Bybit, OKX, CoinEx, 1000X, XT.COM)
 
 ---
 

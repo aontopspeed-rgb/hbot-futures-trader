@@ -6,14 +6,14 @@
 
 ## โครงสร้างโปรเจกต์
 
-- `bot/` — Python 3.12 Core Engine, **Bounded Adaptive Trader Brain** (`adaptive/`: `DynamicPlaybook` + `AdaptiveScaler` + `StrategyBanditAllocator` + `TacticalAiTrader` + `MetaCoach` Backtest Gate), Dual-Venue Walk-Forward Backtest Arena (`Hyperliquid` vs `Lighter 0%`), Risk Manager คุมทุน 10,000฿ (3 ขั้น), `PaperAdapter` + `HyperliquidAdapter` + `LighterAdapter`, Round 3 (`1h/4h/1d` CTA ผ่าน 365d Stress Test), `Dockerfile` + `docker-compose.yml`
-- `supabase/` — Migrations (`20270101000000_init_trading_bot.sql` + `20270101000100_adaptive_brain.sql`) พร้อม RLS, Indexes, Reporting Views, `strategy_playbooks`, และ Realtime publication
+- `bot/` — Python 3.12 Core Engine, **Bounded Adaptive Trader Brain** (`adaptive/`: `DynamicPlaybook` + `AdaptiveScaler` + `StrategyBanditAllocator` + `TacticalAiTrader` + `MetaCoach` Backtest Gate), Multi-Venue Walk-Forward Backtest Arena (`Hyperliquid` vs `Lighter 0%` vs `Binance USDⓈ-M Futures`), Risk Manager คุมทุน 10,000฿ (3 ขั้น), `PaperAdapter` + `BinanceFuturesAdapter` (พร้อม Live Sync ครบวงจร) + `HyperliquidAdapter` + `LighterAdapter`, Round 3 (`1h/4h/1d` CTA ผ่าน 365d Stress Test), `Dockerfile` + `docker-compose.yml`
+- `supabase/` — Migrations (`20270101000000_init_trading_bot.sql` + `20270101000100_adaptive_brain.sql` + `20270101000200_add_binance_venue.sql`) พร้อม RLS, Indexes, Reporting Views, `strategy_playbooks`, และ Realtime publication
 - `worker/` — Cloudflare Worker สำหรับ **2-Way Telegram Control** (`/status`, `/pause`, `/resume`, `/mode hybrid`, `/mode rule`, `/kill`) + **Watchdog Cron ทุก 5 นาที**
 - `dashboard/` — Cloudflare Pages Web Dashboard (React + Vite + Tailwind CSS) รองรับทั้งโหมด Live (Supabase Auth + RLS) และโหมด Preview ผล Backtest Arena จริง
 
 ---
 
-## 1. ทดสอบบน Mac ทันที (ไม่ต้องใช้ API Key หรือเงินจริง)
+## 1. ทดสอบทันที (ไม่ต้องใช้ API Key หรือเงินจริง)
 
 ```bash
 # รัน Unit Tests
@@ -24,7 +24,8 @@ cd bot
 .venv/bin/python -m hbot.backtest.arena
 cp reports/backtest_arena_latest.json ../dashboard/public/backtest_arena_latest.json
 
-# ทดสอบ Paper Trading 1 รอบบนราคาสด (เลือก Venue ได้ทั้งคู่)
+# ทดสอบ Paper Trading 1 รอบบนราคาสด (เลือก Venue ได้ทั้ง 3 กระดาน)
+.venv/bin/python -m hbot.runner --mode paper --venue binance --ai-mode RULE_ONLY --adaptive-mode STATIC --once
 .venv/bin/python -m hbot.runner --mode paper --venue hyperliquid --ai-mode RULE_ONLY --once
 .venv/bin/python -m hbot.runner --mode paper --venue lighter --ai-mode RULE_ONLY --once
 ```
