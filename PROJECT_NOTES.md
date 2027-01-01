@@ -86,14 +86,14 @@
 | `BINANCE_QUOTE_ASSET` | `USDT` | `USDT` *(หรือ `USDC`)* | `USDT` *(หรือ `USDC`)* |
 | `SYMBOLS` | **`ETH,SOL,BNB`** | **`ETH,SOL,BNB`** *(งด BTC ชั่วคราว)* | **`BTC,ETH,SOL`** *(ปลดล็อก BTC ครบ; พิจารณาคง `BNB` เพิ่มหลังผ่าน Stage 1)* |
 | `ADAPTIVE_MODE` | **`STATIC`** | **`STATIC`** | **`STATIC`** |
-| `AI_MODE` | `AI_HYBRID` | `AI_HYBRID` | `AI_HYBRID` |
+| `AI_MODE` | `RULE_ONLY` *(สลับ `AI_HYBRID` ได้)* | `AI_HYBRID` *(หรือ `RULE_ONLY`)* | `AI_HYBRID` |
 | `TIMEFRAME` | `1h` | `1h` | `1h` |
 | `INITIAL_CAPITAL` | `100.0` | `100.0` | **`300.0`** |
-| `RISK_PER_TRADE_PCT` | `0.01` (`\$1`/ไม้) | `0.01` (`\$1`/ไม้) | `0.01` (**`\$3`/ไม้**) |
+| `RISK_PER_TRADE_PCT` | `0.01` (`$1`/ไม้) | `0.01` *(หรือ **`0.02` แนะนำสายลุย** สูงสุด `0.025` หลังปลดเพดาน `risk.py`)* | `0.01`–`0.02` (**`$3–$6`/ไม้**) |
 | `LEVERAGE` | `5` (Isolated) | `5` (Isolated) | `5` (Isolated) |
 | `MAX_NOTIONAL_USD` | `250.0` | `250.0` | **`750.0`** |
-| `DAILY_LOSS_LIMIT_PCT` | `0.03` | `0.03` (`-\$3`/วัน) | `0.03` (**`-\$9`/วัน**) |
-| `EQUITY_FLOOR_USD` | `80.0` | **`80.0`** (`-20%`) | **`240.0`** (`-20%`) |
+| `DAILY_LOSS_LIMIT_PCT` | `0.03` | `0.03` *(หรือ `0.06` เมื่อใช้ Risk `2%`)* | `0.03`–`0.06` (**`-$9` ถึง `-$18`/วัน**) |
+| `EQUITY_FLOOR_USD` | `80.0` | **`80.0`** *(หรือ **`65.0–70.0`** เมื่อใช้ Risk `2%`)* | **`240.0`** *(หรือ `200.0–210.0` เมื่อใช้ Risk `2%`)* |
 | `EQUITY_CAP_USD` | **`100.0`** *(จำลองทุน `$100` บน Demo `$5,000`)* | `0.0` *(ใช้ทุนจริง)* | `0.0` *(ใช้ทุนจริง)* |
 | `MAX_OPEN_POSITIONS` | `1` | `1` | `1` |
 | `MAX_CONSEC_LOSSES` / `COOLDOWN_MINUTES` | `3` / `120` | `3` / `120` | `3` / `120` |
@@ -174,6 +174,6 @@ cd /home/tanapol/hbot-futures-trader/bot && sudo docker compose up -d
 - [x] ขยายคู่เทรด Stage 0 (Demo) เป็น `SYMBOLS=ETH,SOL,BNB` (ตัวเลือก 1, คง `ADX 22` เดิม) บน `hbot-sg-01` และซิงก์ Supabase `bot_config.symbols` แล้ว (`ENV/DB=['ETH','SOL','BNB']`, รอบแรก `Cycle clean` ครบ 3 เหรียญ)
 
 ### ขั้นตอนถัดไปที่รอทำ
-- [ ] เฝ้าสังเกต **Stage 0 (Binance Demo)** 2–4 สัปดาห์ — ตรวจไม้แรกที่เข้าออกจริง (`GTX` → `STOP_MARKET` → `TP1` → BE `+0.10%` → Chandelier Trail → `userTrades` PnL/Fee)
-- [ ] **Stage 1 (`\$100` เงินจริงบน `binance.bh`):** **สลับเป็น `Gemini Carbon (High)` ทำ Audit ลอจิกและความปลอดภัยก่อนเปิดเงินจริง** → สร้าง API Key จริง (ติ๊กเฉพาะ `Enable Futures`, **ห้ามเปิด Withdraw**, IP Whitelist `35.198.212.16`) แล้วสลับ `.env` เป็นชุด Stage 1 (`EXCHANGE_MODE=mainnet`, `SYMBOLS=ETH,SOL,BNB`, `ADAPTIVE_MODE=STATIC`, `EQUITY_FLOOR_USD=80.0`, `EQUITY_CAP_USD=0.0`)
+- [ ] เฝ้าสังเกต **Stage 0 (Binance Demo)** 2–4 สัปดาห์ *(เป้าขั้นต่ำ 5–10 ไม้จริงเพื่อเช็กความนิ่งโค้ด)* — ตรวจไม้แรกที่เข้าออกจริง (`GTX` → `STOP_MARKET` → `TP1` → BE `+0.10%` → Chandelier Trail → `userTrades` PnL/Fee)
+- [ ] **Stage 1 (`\$100` เงินจริงบน `binance.bh`):** **สลับเป็น `Gemini Carbon (High)` ทำ Audit ลอจิกและความปลอดภัยก่อนเปิดเงินจริง** *(ถ้าใช้สูตรสายลุย `Risk 2.0%` ให้ปลดเพดาน `0.015` ใน [risk.py](bot/src/hbot/risk.py) + ปรับ `EQUITY_FLOOR_USD=65–70` และ `DAILY_LOSS_LIMIT_PCT=0.06` ก่อนและให้ Carbon Audit ด้วย)* → สร้าง API Key จริง (ติ๊กเฉพาะ `Enable Futures`, **ห้ามเปิด Withdraw**, IP Whitelist `35.198.212.16`) แล้วสลับ `.env` เป็นชุด Stage 1 (`EXCHANGE_MODE=mainnet`, `SYMBOLS=ETH,SOL,BNB`, `ADAPTIVE_MODE=STATIC`, `EQUITY_CAP_USD=0.0`)
 - [ ] **Stage 2 (`\$300` เต็มงบ 10,000฿):** **สลับเป็น `Gemini Carbon (High)` ทำ Audit อีกรอบก่อนเติมทุน** → ปลดล็อก `SYMBOLS=BTC,ETH,SOL`, `INITIAL_CAPITAL=300.0`, `MAX_NOTIONAL_USD=750.0`, `EQUITY_FLOOR_USD=240.0` เฉพาะเมื่อ Stage 1 ผ่าน `PF >= 1.25` และ `MaxDD < 10%` (30–50 ไม้)

@@ -30,3 +30,12 @@ This repository runs a 24/7 automated Binance USDⓈ-M Futures trading bot (`hbo
   - Do not commit `bot/.env`; edit environment secrets only on GCP VM `hbot-sg-01` (`chmod 600`).
   - Pushing `.md`-only changes to `main` syncs docs on `hbot-sg-01` **without** restarting the running `hyperliquid-hbot` Docker container.
   - Pushing changes under `bot/src/`, `bot/scripts/`, `pyproject.toml`, `Dockerfile`, or `docker-compose.yml` triggers an automatic rebuild & restart within 5 minutes.
+
+## 5. Agreed Master Trading Recipe (สูตรเดียวจบ)
+- **Strategy & Regime:** Round 3 CTA (`h1_pullback_cta`, `h1_donchian_48`), keep **`ADX 22`** (do not loosen to `18`), **`ADAPTIVE_MODE=STATIC`**, **`5x` Isolated**, `MAX_OPEN_POSITIONS=1`.
+- **Symbols:** **`ETH,SOL,BNB`** for Stage 0 & Stage 1 (`$100`); unlock **`BTC,ETH,SOL`** (+ optional `BNB`) for Stage 2 (`$300`).
+- **Risk per trade progression:**
+  - **Stage 0 Demo (`0฿`):** `1.0%` (`EQUITY_CAP_USD=100.0`, Floor `$80`) until **5–10 clean live Demo trades** + exact `userTrades` reconciliation.
+  - **Stage 1 Live (`$100`):** preferred aggressive-but-safe target **`2.0%`** (hard max **`2.5%`**; **NEVER `5%–10%`** due to Volatility Drag). Requires lifting the `0.015` clamp in `bot/src/hbot/risk.py`, adjusting `EQUITY_FLOOR_USD` to `$65–$70` (and `DAILY_LOSS_LIMIT_PCT=0.06`), plus a mandatory **`Gemini Carbon (High)` Audit** first.
+  - **Stage 2 Live (`$300`):** `1.5%–2.0%` only after Stage 1 passes 30–50 trades (`PF >= 1.25`).
+- **Separate-account discipline:** Never place manual trades inside the bot's Binance Futures account.
