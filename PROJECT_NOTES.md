@@ -2,10 +2,10 @@
 
 > **สถานะล่าสุด (2027-01-01):** **รันจริง 24/7 ในขั้น Stage 0 — Binance USDⓈ-M Futures Demo** บน GCP Singapore (`hbot-sg-01`, `35.198.212.16`, Docker `hyperliquid-hbot`)
 > - **กระดาน & โหมดปัจจุบัน:** `EXCHANGE_VENUE=binance` | `EXCHANGE_MODE=testnet` → `https://demo-fapi.binance.com` (`check_setup.py` เขียวครบ **`5/5 [OK]`**, ยอดเงินจำลองตั้งต้น **`\$5,000.00` USDT**, คีย์ชื่อ `hbot-demo`)
-> - **พารามิเตอร์ที่รันอยู่:** `TIMEFRAME=1h` | `SYMBOLS=ETH,SOL` | `ADAPTIVE_MODE=STATIC` | `AI_MODE=AI_HYBRID` | `ACTIVE_STRATEGIES=h1_pullback_cta,h1_donchian_48` | `MAX_NOTIONAL_USD=250` (`5x` Isolated)
+> - **พารามิเตอร์ที่รันอยู่:** `TIMEFRAME=1h` | `SYMBOLS=ETH,SOL` | `ADAPTIVE_MODE=STATIC` | `AI_MODE=RULE_ONLY` *(สลับ `RULE_ONLY` / `AI_HYBRID` ได้ตลอดผ่าน Telegram `/mode` หรือ Dashboard)* | `ACTIVE_STRATEGIES=h1_pullback_cta,h1_donchian_48` | `EQUITY_CAP_USD=100.0` *(จำลองพอร์ต `$100` แบบ 1:1 บนยอด Demo `$5,000`)* | `MAX_NOTIONAL_USD=250` (`5x` Isolated)
 > - **Auto-Deploy:** GitHub `main` → Read-Only Deploy Key `hbot-sg-01-readonly` (ID `175173438`) → Cron ทุก 5 นาที (`bot/scripts/auto_update_gcp.sh`)
 > - **Antigravity Cloud Project:** `เทรดหุ้น (Cloud)` (ID: `18117ff7-ccbb-470c-9738-20a418dfa464`)
-> - **เอกสารที่เกี่ยวข้อง:** [README.md](README.md) | [SYSTEM_FLOW.md](SYSTEM_FLOW.md) | [BUG_LOG.md](BUG_LOG.md) | [bot/.env.example](bot/.env.example)
+> - **เอกสารที่เกี่ยวข้อง:** [AGENTS.md](AGENTS.md) | [README.md](README.md) | [SYSTEM_FLOW.md](SYSTEM_FLOW.md) | [BUG_LOG.md](BUG_LOG.md) | [bot/.env.example](bot/.env.example)
 
 > [!CAUTION]
 > **กฎความปลอดภัย:** ห้ามบันทึก `API Key`, `API Secret`, `SUPABASE_SERVICE_ROLE_KEY`, `TELEGRAM_BOT_TOKEN`, หรือ Private Key ลงไฟล์ใน Git เด็ดขาด คีย์จริงทั้งหมดเก็บอยู่ใน `/home/tanapol/hbot-futures-trader/bot/.env` (`chmod 600`) บน VM เท่านั้น
@@ -47,6 +47,17 @@
 
 **บทเรียนความเสี่ยงแบบตรงไปตรงมา:**
 - แพ้ติดต่อกันสูงสุดใน 1 ปีอยู่ที่ **8 ไม้** และบางเดือน (ก.ค./ก.ย./ต.ค.) มีขาดทุนติดกัน (`-5%` ถึง `-12.8% DD`) ต้องรับแรงเหวี่ยงได้จริงโดยไม่แทรกแซงระบบกลางคัน
+
+### ผลจำลอง 365 วัน: ตัวเลือกเพิ่มจำนวนไม้ต่อสัปดาห์ (`$100`, `STATIC`, `1h CTA`, `MAX_OPEN_POSITIONS=1`)
+
+| ตัวเลือก | ชุดเหรียญ / เงื่อนไข | จำนวนไม้ (เฉลี่ย/สัปดาห์) | กำไรสุทธิ (1 ปี) | Profit Factor | MaxDD | Untouched OOS | ข้อสังเกต |
+|---|---|---:|---:|---:|---:|---:|---|
+| Baseline *(รันอยู่)* | `ETH,SOL` (`ADX 22`) | `115` (`2.2/สัปดาห์`) | `+$37.22` | `1.46` | `10.17%` | `+$5.22` (`PF 1.21`) | ค่าตั้งต้นที่ใช้งานจริงตอนนี้ |
+| **ตัวเลือก 1** | `ETH,SOL,BNB` (`ADX 22`) | `130` (`2.5/สัปดาห์`) | `+$54.02` | `1.57` | **`8.86%`** | `+$11.11` (`PF 1.41`) | **ปลอดภัยสุด** ลด MaxDD ลงได้จริง |
+| **ตัวเลือก 2** | `ETH,SOL,BNB,AVAX` (`ADX 22`) | `139` (`2.6/สัปดาห์`) | `+$64.87` | `1.62` | `9.36%` | `+$16.15` (`PF 1.53`) | ระวัง **selection bias** จากการคัดเหรียญ |
+| **ตัวเลือก 3** | `ETH,SOL,BNB,AVAX` + `ADX 18` | `154` (`2.9/สัปดาห์`) | `+$82.41` | `1.68` | `12.55%` | `+$25.18` (`PF 1.83`) | DD สูงขึ้น (`ADX 16` พุ่ง `17.65% DD` ไม่แนะนำ) |
+
+> **ข้อควรระวัง:** หลีกเลี่ยง `XRP` (`OOS -$6.24` ในชุดรวม / `-$7.17` เดี่ยว) และ `DOGE` (`DD 16.27%`) — ยังไม่ได้แก้พารามิเตอร์บนบอทจริง รอตัดสินใจหลังดูผล Demo หรือตามที่พี่เลือก
 
 ---
 
@@ -90,7 +101,20 @@
 
 ---
 
-## 5. คำสั่งดูแลเซิร์ฟเวอร์ด่วน (Ops Cheat Sheet on `hbot-sg-01`)
+## 5. สูตรเลือกโมเดล Antigravity & ระบบกันลืม
+
+| สัดส่วนการใช้งาน | โมเดลที่แนะนำ | งานที่เหมาะ | ข้อดี / ข้อควรระวัง |
+|---|---|---|---|
+| **80% (ใช้งานประจำ)** | **`Orchestrator (Neon)`** หรือ **`Gemini Neon (High)`** *(ปรับ **`Extra`** เมื่อวิเคราะห์เชิงลึก)* | วิเคราะห์ Backtest, ดูสถิติ, ปรับจูนพารามิเตอร์, แก้บั๊กทั่วไป, คุยถาม-ตอบทุกวัน | มั่ว/หลอนตัวเลขต่ำที่สุด (lowest fabrication rate), เร็วกว่า, **ประหยัดโควตากว่า Carbon ~32%** |
+| **20% (ตรวจเข้มก่อนลงเงินจริง)** | **`Gemini Carbon (High)`** | Audit ลอจิกและความปลอดภัยก่อนขยับขั้น **Stage 1 (`$100`) / Stage 2 (`$300`)**, หาบั๊กซ่อนข้ามหลายไฟล์ (`adapters/`, `runner.py`, `risk.py`) | ขุดละเอียดกว่าและตรวจ Edge Case ได้ลึก แต่กินโควตาและช้ากว่า |
+
+**ระบบกันลืม 2 ชั้นที่เปิดใช้งานแล้ว:**
+1. **[AGENTS.md](AGENTS.md) (Auto-Load ทุกแชตใหม่):** Antigravity จะอ่านไฟล์นี้ให้อัตโนมัติทุกครั้งที่เปิดแชตในโปรเจกต์ `hbot-futures-trader` (Cloud / Mobile / App / CLI) เพื่อยึดสไตล์การคุย `พี่/ผม`, เกณฑ์ Stage Gate, สูตรเลือก **Neon vs Carbon**, และ **เตือนให้สลับไปใช้ `Gemini Carbon (High)` อัตโนมัติ** ก่อนเปิดเงินจริงหรือแก้โค้ดระบบส่งออเดอร์/ความเสี่ยง
+2. **[PROJECT_NOTES.md](PROJECT_NOTES.md) (สมุดจดหลักฉบับนี้):** รวมสถานะสด, ชุดค่า `.env`, ตัวเลือกเพิ่มจำนวนไม้ และ Checklist ตรวจก่อนขยับขั้น
+
+---
+
+## 6. คำสั่งดูแลเซิร์ฟเวอร์ด่วน (Ops Cheat Sheet on `hbot-sg-01`)
 
 ```bash
 # ดู Log สดของบอท
@@ -114,7 +138,7 @@ cd /home/tanapol/hbot-futures-trader/bot && sudo docker compose up -d
 
 ---
 
-## 6. Checklist รวม (เสร็จแล้ว vs งานถัดไป)
+## 7. Checklist รวม (เสร็จแล้ว vs งานถัดไป)
 
 ### เสร็จสมบูรณ์แล้ว
 - [x] ตั้งค่า Supabase Free Org (`hbot-futures-testnet`, Singapore, 11 ตาราง + RLS + Realtime) และ Seed owner UID
@@ -125,13 +149,16 @@ cd /home/tanapol/hbot-futures-trader/bot && sudo docker compose up -d
 - [x] จัดทำแผนผังระบบ [SYSTEM_FLOW.md](SYSTEM_FLOW.md) และตรวจแก้ลอจิกรอบที่ 1 (`BUG-009`..`BUG-014`) + รอบที่ 2 (`BUG-015` circular import)
 - [x] พัฒนา `BinanceFuturesPublicData` ([binance_data.py](bot/src/hbot/data/binance_data.py)) + `BinanceFuturesAdapter` ([binance.py](bot/src/hbot/adapters/binance.py)) + Live Sync Loop ใน [runner.py](bot/src/hbot/runner.py) (`GTX`, `/fapi/v1/algoOrder` `STOP_MARKET`, `reduceOnly` TP1/TP2, `-2021` safety guard, `userTrades` reconcile, tick/minNotional guards)
 - [x] อัปเดต Testnet endpoint ให้ตรงกับ Unified Demo Trading ใหม่ (`https://demo-fapi.binance.com`)
-- [x] รัน Unit Tests ผ่านครบ **`38/38 passed`** (รวม [test_binance_adapter.py](bot/tests/test_binance_adapter.py))
+- [x] รัน Unit Tests ผ่านครบ **`39/39 passed`** (รวม [test_binance_adapter.py](bot/tests/test_binance_adapter.py))
 - [x] สร้างคีย์ Binance Demo (`hbot-demo`), ผูกเข้า `bot/.env` บน `hbot-sg-01` อย่างปลอดภัย (ลบไฟล์ชั่วคราวแล้ว), ซิงก์ Supabase `bot_config` (`testnet`, `STATIC`), สตาร์ตบอท **Stage 0 Live Demo 24/7** สำเร็จ (`check_setup.py` **`5/5 [OK]`**, ยอด **`\$5,000.00` USDT**)
-
-- [x] เพิ่ม `EQUITY_CAP_USD=100.0` (Virtual Sub-Account) ให้บอทเทรด/คำนวณ `1%` Risk, `-3%` Daily Loss, `-20%` Floor และกราฟ Dashboard ตรงกับพอร์ต `\$100` แบบ 1:1 บน Binance Demo `\$5,000` (เพราะ `demo.binance.com` ไม่มีปุ่ม `Transfer`)
+- [x] รัน Live Binance Demo Smoke Test ([smoke_test_binance_demo.py](bot/scripts/smoke_test_binance_demo.py)) ผ่านครบทุกขั้นตอน (`GTX`, `MARKET` + `/fapi/v1/algoOrder` `STOP_MARKET` + `reduceOnly` TP1/TP2, `move_stop_loss` และ `userTrades` PnL/Fee reconcile)
+- [x] เพิ่ม `EQUITY_CAP_USD=100.0` (Virtual Sub-Account) ให้บอทเทรด/คำนวณ `1%` Risk, `-3%` Daily Loss, `-20%` Floor และกราฟ Dashboard ตรงกับพอร์ต `$100` แบบ 1:1 บน Binance Demo `$5,000` (เพราะ `demo.binance.com` ไม่มีปุ่ม `Transfer`)
+- [x] Deploy Cloudflare Pages Dashboard เวอร์ชันล่าสุด (`https://hbot-dashboard.pages.dev/`, `HBot Futures Terminal ($100 Pilot)`, ปรับป้าย Round 3 `TP1 45%` / `TP2 55%` / `BE+0.10%` / `Trail`)
+- [x] รัน Supabase SQL Migration [20270101000200_add_binance_venue.sql](supabase/migrations/20270101000200_add_binance_venue.sql), ซิงก์ `bot_config` / `bot_heartbeat` (`exchange_venue='binance'`, `symbols=['ETH','SOL']`), และล้าง snapshot `$5,000` เก่าออกแล้ว
+- [x] สร้างไฟล์กฎอัตโนมัติ [AGENTS.md](AGENTS.md) (Auto-Load ทุกแชตใหม่) + บันทึกสูตรเลือกโมเดล **Neon vs Carbon** และระบบแจ้งเตือนทำ Audit ก่อนลงเงินจริง
 
 ### ขั้นตอนถัดไปที่รอทำ
-- [ ] *(แนะนำ)* เปิด Supabase SQL Editor ของ `hbot-futures-testnet` แล้วรัน [20270101000200_add_binance_venue.sql](supabase/migrations/20270101000200_add_binance_venue.sql) เพื่ออนุญาตค่า `'binance'` ใน `bot_config` / `bot_heartbeat`
 - [ ] เฝ้าสังเกต **Stage 0 (Binance Demo)** 2–4 สัปดาห์ — ตรวจไม้แรกที่เข้าออกจริง (`GTX` → `STOP_MARKET` → `TP1` → BE `+0.10%` → Chandelier Trail → `userTrades` PnL/Fee)
-- [ ] **Stage 1 (`\$100` เงินจริงบน `binance.bh`):** สร้าง API Key จริง (ติ๊กเฉพาะ `Enable Futures`, **ห้ามเปิด Withdraw**, IP Whitelist `35.198.212.16`) แล้วสลับ `.env` เป็นชุด Stage 1 (`EXCHANGE_MODE=mainnet`, `SYMBOLS=ETH,SOL`, `ADAPTIVE_MODE=STATIC`, `EQUITY_FLOOR_USD=80.0`)
-- [ ] **Stage 2 (`\$300` เต็มงบ 10,000฿):** ปลดล็อก `SYMBOLS=BTC,ETH,SOL`, `INITIAL_CAPITAL=300.0`, `MAX_NOTIONAL_USD=750.0`, `EQUITY_FLOOR_USD=240.0` เฉพาะเมื่อ Stage 1 ผ่าน `PF >= 1.25` และ `MaxDD < 10%` (30–50 ไม้)
+- [ ] *(ตัวเลือกเสริม)* ตัดสินใจว่าจะเพิ่มเหรียญเพิ่มจำนวนไม้ต่อสัปดาห์ (เช่น `+BNB` ดูตารางหัวข้อ 2) หรือรอดูผล `ETH,SOL` เดิมก่อน
+- [ ] **Stage 1 (`\$100` เงินจริงบน `binance.bh`):** **สลับเป็น `Gemini Carbon (High)` ทำ Audit ลอจิกและความปลอดภัยก่อนเปิดเงินจริง** → สร้าง API Key จริง (ติ๊กเฉพาะ `Enable Futures`, **ห้ามเปิด Withdraw**, IP Whitelist `35.198.212.16`) แล้วสลับ `.env` เป็นชุด Stage 1 (`EXCHANGE_MODE=mainnet`, `SYMBOLS=ETH,SOL`, `ADAPTIVE_MODE=STATIC`, `EQUITY_FLOOR_USD=80.0`, `EQUITY_CAP_USD=0.0`)
+- [ ] **Stage 2 (`\$300` เต็มงบ 10,000฿):** **สลับเป็น `Gemini Carbon (High)` ทำ Audit อีกรอบก่อนเติมทุน** → ปลดล็อก `SYMBOLS=BTC,ETH,SOL`, `INITIAL_CAPITAL=300.0`, `MAX_NOTIONAL_USD=750.0`, `EQUITY_FLOOR_USD=240.0` เฉพาะเมื่อ Stage 1 ผ่าน `PF >= 1.25` และ `MaxDD < 10%` (30–50 ไม้)
