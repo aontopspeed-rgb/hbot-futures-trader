@@ -5,7 +5,7 @@
 > - **พารามิเตอร์ที่รันอยู่:** `TIMEFRAME=1h` | `SYMBOLS=ETH,SOL,BNB,AVAX,LINK,DOGE,XRP,DOT` (`U8_NoADA`) | **`TOP_K_SYMBOLS=2`** + **`MACRO_MIN_ADX_1D=20.0`** + **`MACRO_MIN_SPREAD_1D=0.010`** + **`MACRO_REQUIRE_1D_SLOPE=true`** | **`DONCHIAN_MIN_ADX_4H=22.0`** | **`COOLDOWN_MINUTES=1440` (`24 ชม.`)** | `ADAPTIVE_MODE=STATIC` | `AI_MODE=RULE_ONLY` *(สลับ `AI_HYBRID` ได้ตลอดผ่าน Telegram `/mode` หรือ Dashboard)* | `ACTIVE_STRATEGIES=h1_pullback_cta,h1_donchian_48` | `EQUITY_CAP_USD=100.0` *(จำลองพอร์ต `$100` แบบ 1:1 บนยอด Demo `$5,000`)* | `MAX_NOTIONAL_USD=250` (`5x` Isolated)
 > - **Auto-Deploy:** GitHub `main` → Read-Only Deploy Key `hbot-sg-01-readonly` (ID `175173438`) → Cron ทุก 5 นาที (`bot/scripts/auto_update_gcp.sh`)
 > - **Antigravity Cloud Project:** `เทรดหุ้น (Cloud)` (ID: `18117ff7-ccbb-470c-9738-20a418dfa464`)
-> - **เอกสารที่เกี่ยวข้อง:** [AGENTS.md](AGENTS.md) | [BOT_LOGIC.md](BOT_LOGIC.md) | [EXPERIMENTS.md](EXPERIMENTS.md) | [README.md](README.md) | [SYSTEM_FLOW.md](SYSTEM_FLOW.md) | [BUG_LOG.md](BUG_LOG.md) | [bot/.env.example](bot/.env.example)
+> - **เอกสารที่เกี่ยวข้อง:** [AGENTS.md](AGENTS.md) | [BOT_LOGIC.md](BOT_LOGIC.md) | [EXPERIMENTS.md](EXPERIMENTS.md) | [CARBON_AUDIT_LOG.md](CARBON_AUDIT_LOG.md) | [README.md](README.md) | [SYSTEM_FLOW.md](SYSTEM_FLOW.md) | [BUG_LOG.md](BUG_LOG.md) | [bot/.env.example](bot/.env.example)
 
 > [!CAUTION]
 > **กฎความปลอดภัย:** ห้ามบันทึก `API Key`, `API Secret`, `SUPABASE_SERVICE_ROLE_KEY`, `TELEGRAM_BOT_TOKEN`, หรือ Private Key ลงไฟล์ใน Git เด็ดขาด คีย์จริงทั้งหมดเก็บอยู่ใน `/home/tanapol/hbot-futures-trader/bot/.env` (`chmod 600`) บน VM เท่านั้น
