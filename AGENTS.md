@@ -55,6 +55,7 @@ This repository runs a 24/7 automated Binance USDⓈ-M Futures trading bot (`hbo
 3. **Safety Fence (`.md` vs `bot/`):**
    - `.md`-only doc updates may always be auto-pushed to `main` (zero container restart on `hbot-sg-01`).
    - Code changes under `bot/` (`bot/src/`, `bot/scripts/`, `pyproject.toml`, `Dockerfile`, `docker-compose.yml`) MUST ONLY be pushed to `main` after explicit user approval and passing `pytest` (never push untested experimental strategy changes under `bot/src/` to `main`; keep research read-only or on a separate branch and log results in `EXPERIMENTS.md`).
-4. **Role Split:**
-   - **Mac Local (secondary email):** Real-time Voice Mode, backtest research, drafting code/docs → push to GitHub.
-   - **Cloud (`aontopspeed@gmail.com`):** Mobile control when Mac is off, GCP VM `hbot-sg-01` SSH/ops (`indigo-almanac-519506-s0`), live `bot/.env` edits, and mandatory pre-live **`Gemini Carbon (High)` Audit**.
+4. **Full-Capability Parity (ทั้งฝั่ง Cloud และ Mac Local จัดการได้ครบทุกอย่างไม่ว่าจะใช้เมลไหนเป็นโควตา):**
+   - Both Cloud and Mac Local are full peers: never refuse or defer a task (backtests, strategy tuning, coding, docs, dashboard deploy, or GCP VM `hbot-sg-01` ops) just because of which device or email is active.
+   - Always execute directly using whatever credentials/tools are available in the active environment (GitHub `git`/`gh`, local Mac SSH/`gcloud`, or Cloud connected plugins). Only if a specific environment genuinely lacks credentials for a direct remote op (e.g., GCP SSH or Cloudflare token), fall back cleanly to GitHub `main` Auto-Deploy (5-min cron on `hbot-sg-01`) or clearly state the one missing credential.
+   - Mandatory pre-live **`Gemini Carbon (High)` Audit** applies regardless of device whenever an account with Carbon access is used before real-money stages or major order/risk code edits.
