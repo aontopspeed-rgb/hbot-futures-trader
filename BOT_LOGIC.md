@@ -2,7 +2,7 @@
 
 > **สถานะที่รันจริงตอนนี้ (Stage 0 — Binance Demo `testnet` @ `https://demo-fapi.binance.com`):**  
 > `SYMBOLS=ETH,SOL,BNB` | `TIMEFRAME=1h` (+ เทรนด์ `4h/1d`) | `ADAPTIVE_MODE=STATIC` | `AI_MODE=RULE_ONLY` *(สลับ `AI_HYBRID` ได้)* | `EQUITY_CAP_USD=100.0` | `RISK=1.0%` | `5x` Isolated  
-> **เอกสารที่เกี่ยวข้อง:** [PROJECT_NOTES.md](PROJECT_NOTES.md) | [SYSTEM_FLOW.md](SYSTEM_FLOW.md) | [BUG_LOG.md](BUG_LOG.md) | [AGENTS.md](AGENTS.md)
+> **เอกสารที่เกี่ยวข้อง:** [PROJECT_NOTES.md](PROJECT_NOTES.md) | [EXPERIMENTS.md](EXPERIMENTS.md) | [SYSTEM_FLOW.md](SYSTEM_FLOW.md) | [BUG_LOG.md](BUG_LOG.md) | [AGENTS.md](AGENTS.md)
 
 ---
 

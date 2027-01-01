@@ -38,6 +38,8 @@
 
 ## 3. บันทึกผลการทดสอบกลยุทธ์แบบตรงไปตรงมา (Empirical Strategy Audit Log)
 
+> **สมุดแล็บฉบับเต็ม & รอบใหม่ทั้งหมด:** แยกเก็บแบบเป็นระบบ (`EXP-001`–`EXP-007+`, พร้อม Backlog และแม่แบบ) ไว้ที่ **[EXPERIMENTS.md](EXPERIMENTS.md)**
+
 | รอบ | กลยุทธ์ / Timeframe | ช่วงข้อมูล | ผลจริง (Hyperliquid vs Lighter 0% vs Binance USDⓈ-M) | สรุปบทเรียน |
 |---|---|---|---|---|
 | **`STRAT-R1`** | `5m / 15m` Scalp (`vwap_pullback`, `micro_breakout`, `liquidity_sweep`) | 17 วัน (`2026-12-15` → `2027-01-01`) | `combined`: **-\$20.21** (Fee **\$16.56** = ~82% ของยอดขาดทุน, PF `0.72`, ชน Floor \$80) | **ไม่ผ่าน** — เทรดถี่เกิน (~9 ไม้/วัน) โดนค่า Fee + Noise 5m + Time Stop 60m ตัดจบไว |
