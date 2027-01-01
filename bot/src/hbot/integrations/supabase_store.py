@@ -291,3 +291,75 @@ class SupabaseStore:
             ).eq("id", cmd_id).execute()
         except Exception as exc:
             logger.warning("resolve_command failed: %s", exc)
+
+    def fetch_heartbeat(self) -> Optional[Dict[str, Any]]:
+        if not self.enabled:
+            return None
+        try:
+            resp = (
+                self.client.table("bot_heartbeat")
+                .select("*")
+                .eq("owner_id", self.owner_id)
+                .eq("bot_instance", self.settings.bot_instance)
+                .maybe_single()
+                .execute()
+            )
+            return resp.data if resp else None
+        except Exception as exc:
+            logger.warning("fetch_heartbeat failed: %s", exc)
+            return None
+
+    def fetch_open_position(self) -> Optional[Dict[str, Any]]:
+        if not self.enabled:
+            return None
+        try:
+            resp = (
+                self.client.table("positions")
+                .select("*")
+                .eq("owner_id", self.owner_id)
+                .eq("status", "OPEN")
+                .order("opened_at", desc=True)
+                .limit(1)
+                .maybe_single()
+                .execute()
+            )
+            return resp.data if resp else None
+        except Exception as exc:
+            logger.warning("fetch_open_position failed: %s", exc)
+            return None
+
+    def fetch_recent_trades(self, limit: int = 50) -> List[Dict[str, Any]]:
+        if not self.enabled:
+            return []
+        try:
+            resp = (
+                self.client.table("trades")
+                .select("*")
+                .eq("owner_id", self.owner_id)
+                .order("closed_at", desc=True)
+                .limit(limit)
+                .execute()
+            )
+            return list(reversed(resp.data or []))
+        except Exception as exc:
+            logger.warning("fetch_recent_trades failed: %s", exc)
+            return []
+
+    def fetch_peak_equity(self) -> Optional[float]:
+        if not self.enabled:
+            return None
+        try:
+            resp = (
+                self.client.table("equity_snapshots")
+                .select("equity_usd")
+                .eq("owner_id", self.owner_id)
+                .order("equity_usd", desc=True)
+                .limit(1)
+                .execute()
+            )
+            if resp.data:
+                return float(resp.data[0]["equity_usd"])
+            return None
+        except Exception as exc:
+            logger.warning("fetch_peak_equity failed: %s", exc)
+            return None

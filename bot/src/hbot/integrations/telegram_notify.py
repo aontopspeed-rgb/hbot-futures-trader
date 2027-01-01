@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import logging
+import re
 
 import httpx
 
@@ -36,6 +37,21 @@ class TelegramNotifier:
                         "disable_web_page_preview": True,
                     },
                 )
+                if resp.status_code == 400:
+                    plain = re.sub(
+                        r"</?(?:b|strong|i|em|u|ins|s|strike|del|code|pre|a|tg-spoiler|blockquote)(?:\s[^>]*)?>",
+                        "",
+                        text,
+                        flags=re.IGNORECASE,
+                    )
+                    resp = client.post(
+                        url,
+                        json={
+                            "chat_id": self.chat_id,
+                            "text": plain,
+                            "disable_web_page_preview": True,
+                        },
+                    )
                 resp.raise_for_status()
             return True
         except Exception as exc:

@@ -74,10 +74,10 @@ export default function App() {
         sb.from("bot_config").select("*").maybeSingle(),
         sb.from("bot_heartbeat").select("*").limit(1).maybeSingle(),
         sb.from("positions").select("*").eq("status", "OPEN").order("opened_at", { ascending: false }).limit(1).maybeSingle(),
-        sb.from("trades").select("*").order("closed_at", { ascending: false }).limit(30),
+        sb.from("trades").select("*").order("closed_at", { ascending: false }).limit(200),
         sb.from("ai_decisions").select("*").order("created_at", { ascending: false }).limit(20),
         sb.from("v_ai_shadow_ab_summary").select("*").maybeSingle(),
-        sb.from("equity_snapshots").select("recorded_at,equity_usd").order("recorded_at", { ascending: true }).limit(100),
+        sb.from("equity_snapshots").select("recorded_at,equity_usd").order("recorded_at", { ascending: false }).limit(100),
       ]);
       if (cfgRes.data) setConfig(cfgRes.data as BotConfig);
       if (hbRes.data) setHeartbeat(hbRes.data as Heartbeat);
@@ -87,7 +87,7 @@ export default function App() {
       if (shRes.data) setShadow(shRes.data as ShadowSummary);
       if (eqRes.data) {
         setEquityPoints(
-          eqRes.data.map((r: { recorded_at: string; equity_usd: number }) => ({
+          [...eqRes.data].reverse().map((r: { recorded_at: string; equity_usd: number }) => ({
             ts: new Date(r.recorded_at).toLocaleString("th-TH", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }),
             equity: Number(r.equity_usd),
           }))

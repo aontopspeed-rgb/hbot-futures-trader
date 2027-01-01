@@ -221,6 +221,21 @@ def align_htf_to_15m(df_15m: pd.DataFrame, df_1h: pd.DataFrame, df_4h: pd.DataFr
 
 def resample_4h_to_1d(df_4h: pd.DataFrame) -> pd.DataFrame:
     """Resample 4h OHLCV candles into UTC daily bars and compute macro 1d trend indicators."""
+    if df_4h.empty:
+        return pd.DataFrame(
+            columns=[
+                "open_time_ms",
+                "close_time_ms",
+                "open",
+                "high",
+                "low",
+                "close",
+                "volume",
+                "ema20_1d",
+                "ema50_1d",
+                "trend_spread_1d",
+            ]
+        )
     tmp = df_4h.copy()
     tmp["day"] = pd.to_datetime(tmp["open_time_ms"], unit="ms", utc=True).dt.floor("D")
     daily = (
@@ -236,6 +251,11 @@ def resample_4h_to_1d(df_4h: pd.DataFrame) -> pd.DataFrame:
         )
         .sort_values("open_time_ms")
         .reset_index(drop=True)
+    )
+    day_end_ms = daily["day"].map(lambda d: int(d.timestamp() * 1000) + 86_400_000 - 1)
+    daily["close_time_ms"] = np.maximum(
+        daily["close_time_ms"].astype("int64"),
+        day_end_ms.astype("int64"),
     )
     daily["ema20_1d"] = ema(daily["close"], 20)
     daily["ema50_1d"] = ema(daily["close"], 50)

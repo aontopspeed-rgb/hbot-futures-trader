@@ -126,6 +126,7 @@ class WalkForwardBacktester:
         maker_signals = 0
         maker_filled = 0
         pending_risk_mult = 1.0
+        pending_bandit_shadows: List[Tuple[int, str, str, Side, float]] = []
 
         for step, ts_ms in enumerate(timeline):
             dt = datetime.fromtimestamp(ts_ms / 1000.0, tz=timezone.utc)
@@ -134,6 +135,26 @@ class WalkForwardBacktester:
                 day_key = cur_day
                 day_start_equity = equity
                 daily_pnl = 0.0
+
+            # 0) Resolve due Bandit shadow outcomes strictly at current ts_ms (zero look-ahead)
+            if bandit is not None and pending_bandit_shadows:
+                still_pending_sh: List[Tuple[int, str, str, Side, float]] = []
+                for due_ts_ms, b_sym, b_strat, b_side, b_entry in pending_bandit_shadows:
+                    if ts_ms >= due_ts_ms:
+                        b_idx = idx_lookup.get(b_sym, {}).get(ts_ms)
+                        if b_idx is not None:
+                            end_c = float(datasets[b_sym].loc[b_idx, "close"])
+                            sh_pnl = (
+                                (end_c - b_entry) / b_entry
+                                if b_side == Side.LONG
+                                else (b_entry - end_c) / b_entry
+                            ) * 100.0
+                            bandit.record_shadow(b_strat, sh_pnl)
+                        else:
+                            still_pending_sh.append((due_ts_ms, b_sym, b_strat, b_side, b_entry))
+                    else:
+                        still_pending_sh.append((due_ts_ms, b_sym, b_strat, b_side, b_entry))
+                pending_bandit_shadows = still_pending_sh
 
             # 1) Manage pending Maker Limit order fill or expiration
             if pending is not None and pos is None:
@@ -237,16 +258,10 @@ class WalkForwardBacktester:
                         if bandit is not None:
                             weight = bandit.get_weight(sig.strategy)
                             if weight <= 0.0:
-                                # Demoted strategy: simulate lightweight shadow outcome so it can recover
-                                next_slice = df.iloc[row_idx + 1 : row_idx + 13]
-                                if not next_slice.empty:
-                                    end_c = float(next_slice.iloc[-1]["close"])
-                                    sh_pnl = (
-                                        (end_c - sig.entry_price) / sig.entry_price
-                                        if sig.side == Side.LONG
-                                        else (sig.entry_price - end_c) / sig.entry_price
-                                    ) * 100.0
-                                    bandit.record_shadow(sig.strategy, sh_pnl)
+                                # Demoted strategy: queue shadow outcome 12 bars ahead (zero look-ahead)
+                                pending_bandit_shadows.append(
+                                    (ts_ms + 12 * bar_ms, sym, sig.strategy, sig.side, sig.entry_price)
+                                )
                                 continue
                             sig.score *= weight
                         candidates.append(sig)
@@ -274,11 +289,21 @@ class WalkForwardBacktester:
                 )
                 risk_mult = adj.risk_mult
                 active_trail_mult = runner_trail_atr_mult * adj.trail_mult_adj
-                sl_dist = abs(best.entry_price - best.stop_loss) * adj.sl_mult_adj
+                orig_sl_dist = abs(best.entry_price - best.stop_loss)
+                orig_rr = (
+                    abs(best.tp1_price - best.entry_price) / orig_sl_dist
+                    if orig_sl_dist > 0
+                    else 1.8
+                )
+                min_dist = best.entry_price * self.settings.min_sl_pct_for(best.symbol)
+                max_dist = best.entry_price * self.settings.effective_max_sl_pct()
+                sl_dist = max(min_dist, min(max_dist, orig_sl_dist * adj.sl_mult_adj))
                 if best.side == Side.LONG:
                     best.stop_loss = best.entry_price - sl_dist
+                    best.tp1_price = best.entry_price + orig_rr * sl_dist
                 else:
                     best.stop_loss = best.entry_price + sl_dist
+                    best.tp1_price = best.entry_price - orig_rr * sl_dist
 
             if best.entry_type == EntryType.MAKER_LIMIT:
                 maker_signals += 1

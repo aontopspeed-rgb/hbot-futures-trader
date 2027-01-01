@@ -31,7 +31,7 @@ export const HeaderBar: React.FC<Props> = ({
   const [confirmKill, setConfirmKill] = useState(false);
 
   const ageSec = heartbeat ? Math.max(0, Math.round((Date.now() - Date.parse(heartbeat.last_seen_at)) / 1000)) : 9999;
-  const isOnline = demoMode || ageSec <= 120;
+  const isOnline = demoMode || ageSec <= 240;
   const regime = heartbeat?.last_regime ?? "RANGING";
 
   return (

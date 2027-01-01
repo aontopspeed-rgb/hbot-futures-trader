@@ -172,6 +172,7 @@ class ShadowEval:
     hypothetical_net_pnl: float
     ai_was_right: bool
     evaluated_at: datetime = field(default_factory=lambda: datetime.now(timezone.utc))
+    source: str = "AI_REJECT"
 
 
 @dataclass

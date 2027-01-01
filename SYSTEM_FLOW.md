@@ -221,11 +221,14 @@ flowchart TD
 
 ---
 
-## 6. จุดสังเกตในโค้ดปัจจุบัน (Honest Code Audit Notes)
+## 6. สถานะการตรวจลอจิกและจุดที่ต้องทำก่อนขึ้นเงินจริง (Audit Status)
 
-สิ่งที่ควรรู้ไว้ตรงไปตรงมาจากโค้ดจริงก่อนจูนหรือก่อนเปลี่ยนจาก Paper ไป Mainnet เงินจริง:
-
-1. **พารามิเตอร์ที่ AI เสนอบางตัวยังไม่ถูกนำไปคุมออเดอร์จริง**: `TacticalAiTrader` ส่งค่า `sl_atr_mult` และ `tp1_rr` กลับมา (และถูกบันทึกลง `ai_decisions.context_json` ไว้แล้ว) แต่ใน `runner.py` ปัจจุบันนำเฉพาะ `risk_multiplier` กับ `trail_atr_mult` ไปใช้กับออเดอร์จริง ส่วนการปรับระยะ SL ยังมาจาก `AdaptiveScaler.sl_mult_adj`
-2. **`ShadowTracker` นับตามจำนวนแท่งของ Timeframe ที่รันอยู่**: ใน `shadow_tracker.py` ใช้เกณฑ์ `12` แท่ง ซึ่งบน `1h` คือ **12 ชั่วโมง** (ไม่ใช่ 60 นาทีแบบ docstring เดิมที่ค้างจากสมัย `5m`) และคิว `pending` ยังเก็บไว้ในหน่วยความจำ (ถ้า container รีสตาร์ต คิวที่รอประเมินจะหาย)
-3. **สถานะ `Bandit` และ `MetaCoach`**: ประวัติผลงานของ `StrategyBanditAllocator` เก็บอยู่ในหน่วยความจำต่อโปรเซส (รีสตาร์ตแล้วเริ่มนับใหม่) ส่วน `MetaCoach` Backtest Gate (`OOS trades >= 8`, `OOS PF >= max(1.10, baseline)`, `MaxDD <= baseline + 1.5%`) พร้อมใช้งานใน `bot/src/hbot/adaptive/meta_coach.py` สำหรับรันทบทวนแบบ manual/scheduled ไม่ได้รันอัตโนมัติอยู่ในลูป 60 วินาที
-4. **การจัดการ TP1 / BE / Trailing Stop ยังผูกกับ Paper Mode เป็นหลัก**: ใน `runner.py` ฟังก์ชัน `_manage_paper_position()` (ปิด TP1 45% → เลื่อน SL กันทุน `+0.10%` → Chandelier ATR Trailing Stop) ทำงานเฉพาะเมื่อใช้ `PaperAdapter` เท่านั้น ก่อนขึ้น **Stage 1 Mainnet** ด้วย `HyperliquidAdapter` ต้องตรวจและทำ exchange-side TP1 / BE / Trailing Stop ให้ครบก่อน (และ `LighterAdapter` ยังเป็นโครง skeleton ตาม `KNOWN-001` ใน `BUG_LOG.md`)
+- **แก้ไขครบแล้วในรอบที่ 1 (`BUG-009` ถึง `BUG-014` — ดูรายละเอียดใน `BUG_LOG.md`):**
+  1. `runner.py` รองรับคิว `PendingMakerOrder` สำหรับ `MAKER_LIMIT` ในโหมด Paper (รอราคาแตะ/ยกเลิกเมื่อครบ `ttl_bars`), กู้คืน Equity / Open Position / `daily_pnl` / `consec_losses` / `peak_equity` / `Bandit` จาก Supabase ตอนรีสตาร์ต, และเลื่อน Paper Chandelier Trail เฉพาะตอนปิดแท่ง `1h` พร้อม sync ลงฐานข้อมูล
+  2. `AdaptiveScaler` และ `TacticalAiTrader` ปรับ SL ในกรอบ `[min_sl, max_sl]` พร้อมขยับ `tp1_price` รักษา R:R, ส่งค่า default ตรงตามกลยุทธ์ (`pullback` vs `donchian`), และนำ `sl_atr_mult` / `tp1_rr` ที่ AI เสนอไปใช้จริงเมื่ออยู่ในกรอบปลอดภัย
+  3. `StrategyBanditAllocator` ส่งสัญญาณที่โดนพักเข้า `ShadowTracker` (`source="BANDIT_DEMOTED"`) เพื่อให้ฟื้นกลับมาเทรดเองได้โดยไม่ปนตาราง `shadow_evaluations` และฝั่ง Backtest เปลี่ยนเป็นคิวรอเวลาจริง (ไม่มี look-ahead)
+  4. `ShadowTracker` ใช้ horizon ตาม TF (`24` แท่งบน `1h`), คิด fee/slippage/ATR trail จริง, และข้ามออเดอร์ `UNFILLED`; `TelegramNotifier` escape HTML + fallback plain-text เมื่อเจอ `HTTP 400`; `resample_4h_to_1d()` clamp เวลาปิดสิ้นวัน UTC; และ Dashboard ดึง `equity_snapshots` 100 จุดล่าสุด, `trades` 200 ไม้, ตัดวัน UTC และปรับเกณฑ์ `ONLINE` เป็น `240s` ตรงกับ Watchdog
+- **ข้อจำกัดที่ยังเปิดอยู่ (ต้องทำก่อนขึ้นเงินจริง Stage 1):**
+  1. **`KNOWN-002` — `HyperliquidAdapter` Live Sync (`bot/src/hbot/adapters/hyperliquid.py`, `bot/src/hbot/runner.py`)**: ยังไม่มี Loop ดึง `user_state()` / `open_orders()` จริงเพื่อรอ `Alo` limit fill ก่อนวาง SL/TP, ยกเลิกเมื่อหมดอายุ, เลื่อน BE / Chandelier Trail บนกระดานจริง และบันทึก `trades` ตอนปิดไม้ (ต้องทำก่อนสลับจาก Paper → Testnet/Mainnet)
+  2. **`KNOWN-001` — `LighterAdapter`**: ยังเป็นโครง skeleton รอเชื่อมและทดสอบบน Lighter Testnet
+  3. **In-memory queues & `MetaCoach`**: คิว `ShadowTracker.pending` ยังอยู่ใน RAM (รีสตาร์ตแล้วคิวรอประเมินหาย) และ `MetaCoach` Backtest Gate พร้อมใช้แบบ manual/scheduled ไม่ได้รันอยู่ในลูป 60 วิ

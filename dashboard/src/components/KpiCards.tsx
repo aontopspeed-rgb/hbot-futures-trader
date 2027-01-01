@@ -12,9 +12,9 @@ export const KpiCards: React.FC<Props> = ({ config, equity, trades }) => {
   const totalPnl = equity - startCap;
   const totalPct = (totalPnl / startCap) * 100;
 
-  const today = new Date().toLocaleDateString("en-CA");
+  const todayUtc = new Date().toISOString().slice(0, 10);
   const todayTrades = trades.filter(
-    (t) => new Date(t.closed_at).toLocaleDateString("en-CA") === today
+    (t) => new Date(t.closed_at).toISOString().slice(0, 10) === todayUtc
   );
   const dailyPnl = todayTrades.reduce((acc, t) => acc + Number(t.net_pnl), 0);
   const dailyLimit = startCap * config.daily_loss_limit_pct;

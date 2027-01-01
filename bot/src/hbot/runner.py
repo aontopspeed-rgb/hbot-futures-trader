@@ -1,10 +1,14 @@
 from __future__ import annotations
 
 import argparse
+import html
 import logging
 import time
+from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from typing import Dict, List, Optional
+
+import pandas as pd
 
 from hbot.adapters.hyperliquid import HyperliquidAdapter
 from hbot.adapters.lighter import LighterAdapter
@@ -31,7 +35,17 @@ from hbot.indicators import (
 )
 from hbot.integrations.supabase_store import SupabaseStore
 from hbot.integrations.telegram_notify import TelegramNotifier
-from hbot.models import AIDecision, AIMode, Position, Regime, Signal, TradeRecord
+from hbot.models import (
+    AIDecision,
+    AIMode,
+    EntryType,
+    Position,
+    PositionSizePlan,
+    Regime,
+    Side,
+    Signal,
+    TradeRecord,
+)
 from hbot.risk import RiskManager
 from hbot.strategies.registry import detect_rule_regime_from_row, select_strategies_for_regime
 
@@ -40,6 +54,18 @@ logging.basicConfig(
     format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
 )
 logger = logging.getLogger("hbot.runner")
+
+
+@dataclass
+class PendingMakerOrder:
+    signal: Signal
+    plan: PositionSizePlan
+    ai_mode: str
+    risk_mult: float
+    trail_mult: float
+    ai_decision: Optional[AIDecision]
+    created_bar_ms: int
+    expires_at: datetime
 
 
 class TradingBotRunner:
@@ -71,6 +97,7 @@ class TradingBotRunner:
 
         self.meta_map = self.adapter.get_meta()
         self.active_position: Optional[Position] = None
+        self.pending_order: Optional[PendingMakerOrder] = None
         self.ai_mode: str = settings.ai_mode
         self.adaptive_mode: str = settings.adaptive_mode
         self.is_paused: bool = False
@@ -84,7 +111,148 @@ class TradingBotRunner:
         self.last_regime_refresh_ts: float = 0.0
         self.regime_map: Dict[str, Regime] = {s: Regime.RANGING for s in settings.symbols}
         self.last_processed_bar_ms: int = 0
+        self.last_trail_bar_ms: int = 0
         self.active_trail_mult: float = settings.runner_trail_atr_mult
+        self._restore_state_from_store()
+
+    def _strategy_defaults(self, strategy_name: str) -> tuple[float, float, float]:
+        pb = self.playbook
+        if "donchian" in strategy_name:
+            return (pb.donchian_sl_atr_mult, pb.donchian_tp1_rr, pb.donchian_trail_atr_mult)
+        return (pb.pullback_sl_atr_mult, pb.pullback_tp1_rr, pb.pullback_trail_atr_mult)
+
+    def _restore_state_from_store(self) -> None:
+        if not self.store.enabled:
+            return
+
+        recent_trades = self.store.fetch_recent_trades(limit=50)
+        if isinstance(self.adapter, PaperAdapter):
+            hb = self.store.fetch_heartbeat()
+            if hb and str(hb.get("exchange_mode", "")) == "paper" and hb.get("current_equity") is not None:
+                self.adapter.equity = float(hb["current_equity"])
+            elif recent_trades:
+                self.adapter.equity = self.settings.initial_capital + sum(
+                    float(t.get("net_pnl", 0.0) or 0.0) for t in recent_trades
+                )
+
+        self.daily_pnl = 0.0
+        self.recent_outcomes = []
+        for t in recent_trades:
+            net = float(t.get("net_pnl", 0.0) or 0.0)
+            strat = str(t.get("strategy", ""))
+            if strat:
+                self.bandit.record_live(strat, net)
+            self.recent_outcomes.append(net > 0)
+            if str(t.get("closed_at", ""))[:10] == self.day_key:
+                self.daily_pnl += net
+        self.recent_outcomes = self.recent_outcomes[-12:]
+
+        cur_eq = self.adapter.get_equity()
+        self.day_start_equity = max(cur_eq - self.daily_pnl, 1e-6)
+
+        streak = 0
+        for t in reversed(recent_trades):
+            if float(t.get("net_pnl", 0.0) or 0.0) <= 0:
+                streak += 1
+            else:
+                break
+        self.consec_losses = streak
+        if self.consec_losses >= self.settings.max_consec_losses and recent_trades:
+            last_closed_raw = str(recent_trades[-1].get("closed_at", "") or "")
+            if last_closed_raw:
+                try:
+                    last_closed = datetime.fromisoformat(last_closed_raw.replace("Z", "+00:00"))
+                    if last_closed.tzinfo is None:
+                        last_closed = last_closed.replace(tzinfo=timezone.utc)
+                    cd = last_closed + timedelta(minutes=self.settings.cooldown_minutes)
+                    if cd > datetime.now(timezone.utc):
+                        self.cooldown_until = cd
+                except ValueError:
+                    pass
+
+        db_peak = self.store.fetch_peak_equity()
+        self.peak_equity = max(cur_eq, self.day_start_equity, db_peak or 0.0)
+
+        row = self.store.fetch_open_position()
+        if row and isinstance(self.adapter, PaperAdapter):
+            try:
+                side = Side(str(row["side"]))
+                entry_px = float(row["entry_price"])
+                qty_init = float(row["qty_initial"])
+                qty_rem = float(row["qty_remaining"])
+                tp1_px = float(row["tp1_price"])
+                tp2_px = float(row["tp2_price"])
+                tp1_filled = bool(row.get("tp1_filled", False))
+                strat_name = str(row["strategy"])
+                entry_type = (
+                    EntryType.TAKER_MARKET
+                    if ("donchian" in strat_name or "breakout" in strat_name)
+                    else EntryType.MAKER_LIMIT
+                )
+                maker_fee, taker_fee, _ = self.settings.effective_fee_profile()
+                entry_fee = qty_init * entry_px * (
+                    maker_fee if entry_type == EntryType.MAKER_LIMIT else taker_fee
+                )
+                realized_gross = 0.0
+                fees_paid = entry_fee
+                exit_w_sum = 0.0
+                exit_q_sum = 0.0
+                if tp1_filled and qty_init > qty_rem:
+                    qty_tp1_done = qty_init - qty_rem
+                    realized_gross = (
+                        (tp1_px - entry_px) if side == Side.LONG else (entry_px - tp1_px)
+                    ) * qty_tp1_done
+                    fees_paid += qty_tp1_done * tp1_px * maker_fee
+                    exit_w_sum = tp1_px * qty_tp1_done
+                    exit_q_sum = qty_tp1_done
+
+                opened_at = datetime.fromisoformat(str(row["opened_at"]).replace("Z", "+00:00"))
+                if opened_at.tzinfo is None:
+                    opened_at = opened_at.replace(tzinfo=timezone.utc)
+                time_stop_at = datetime.fromisoformat(str(row["time_stop_at"]).replace("Z", "+00:00"))
+                if time_stop_at.tzinfo is None:
+                    time_stop_at = time_stop_at.replace(tzinfo=timezone.utc)
+
+                lev = int(row.get("leverage", self.settings.leverage))
+                self.active_position = Position(
+                    symbol=str(row["symbol"]),
+                    side=side,
+                    strategy=strat_name,
+                    ai_mode=AIMode(str(row.get("ai_mode", self.ai_mode))),
+                    regime=self.regime_map.get(str(row["symbol"]), Regime.RANGING),
+                    entry_type=entry_type,
+                    entry_price=entry_px,
+                    qty_initial=qty_init,
+                    qty_remaining=qty_rem,
+                    notional_usd=float(row.get("notional_usd", qty_init * entry_px)),
+                    margin_usd=float(row.get("margin_usd", (qty_init * entry_px) / max(lev, 1))),
+                    leverage=lev,
+                    stop_loss=float(row["stop_loss"]),
+                    tp1_price=tp1_px,
+                    tp2_price=tp2_px,
+                    opened_at=opened_at,
+                    time_stop_at=time_stop_at,
+                    tp1_filled=tp1_filled,
+                    be_moved=bool(row.get("be_moved", False)),
+                    realized_gross_pnl=realized_gross,
+                    fees_paid_usd=fees_paid,
+                    exit_weighted_sum=exit_w_sum,
+                    exit_qty_sum=exit_q_sum,
+                    current_price=float(row.get("current_price") or entry_px),
+                    db_id=int(row["id"]),
+                )
+                self.active_trail_mult = self._strategy_defaults(strat_name)[2]
+            except Exception as exc:
+                logger.warning("Failed to restore open position from Supabase: %s", exc)
+
+        logger.info(
+            "Restored state from Supabase | equity=$%.2f | peak=$%.2f | trades=%d | open_pos=%s | consec_losses=%d",
+            self.adapter.get_equity(),
+            self.peak_equity,
+            len(recent_trades),
+            self.active_position.symbol if self.active_position else None,
+            self.consec_losses,
+        )
 
     def _fetch_datasets(self) -> Dict[str, object]:
         datasets = {}
@@ -119,6 +287,7 @@ class TradingBotRunner:
             try:
                 if action == "PAUSE":
                     self.is_paused = True
+                    self.pending_order = None
                     self.store.update_config({"is_paused": True})
                     msg = "พักบอทชั่วคราวแล้ว"
                 elif action == "RESUME":
@@ -127,6 +296,7 @@ class TradingBotRunner:
                     msg = "เปิดบอทกลับมาทำงานต่อแล้ว"
                 elif action == "KILL":
                     self.kill_switch = True
+                    self.pending_order = None
                     self.store.update_config({"kill_switch": True, "is_paused": True})
                     if self.active_position is not None:
                         mids = self.public.fetch_all_mids()
@@ -140,9 +310,108 @@ class TradingBotRunner:
                 else:
                     msg = f"ไม่รู้จักคำสั่ง: {action}"
                 self.store.resolve_command(cmd_id, "PROCESSED", msg)
-                self.tg.send(f"🤖 <b>คำสั่งสำเร็จ:</b> {msg}")
+                self.tg.send(f"🤖 <b>คำสั่งสำเร็จ:</b> {html.escape(msg)}")
             except Exception as exc:
                 self.store.resolve_command(cmd_id, "FAILED", str(exc))
+
+    def _process_pending_order(
+        self,
+        mids: Dict[str, float],
+        datasets: Dict[str, object],
+        now: datetime,
+        equity: float,
+    ) -> None:
+        pending = self.pending_order
+        if pending is None:
+            return
+        if self.kill_switch or self.is_paused:
+            self.pending_order = None
+            return
+
+        sig = pending.signal
+        cur_px = mids.get(sig.symbol, sig.entry_price)
+        df_sym = datasets.get(sig.symbol)
+        wick_low = cur_px
+        wick_high = cur_px
+        if isinstance(df_sym, pd.DataFrame) and not df_sym.empty:
+            after = df_sym[df_sym["open_time_ms"] > pending.created_bar_ms]
+            if not after.empty:
+                wick_low = min(wick_low, float(after["low"].min()))
+                wick_high = max(wick_high, float(after["high"].max()))
+
+        filled = (
+            (sig.side == Side.LONG and wick_low <= sig.entry_price)
+            or (sig.side == Side.SHORT and wick_high >= sig.entry_price)
+        )
+        if filled:
+            can_open, reason = self.risk.check_can_open(
+                equity=equity,
+                day_start_equity=self.day_start_equity,
+                daily_pnl=self.daily_pnl,
+                consec_losses=self.consec_losses,
+                cooldown_until=self.cooldown_until,
+                now=now,
+                open_positions_count=1 if self.active_position else 0,
+                kill_switch=self.kill_switch,
+                is_paused=self.is_paused,
+            )
+            if can_open:
+                self._execute_open(
+                    sig,
+                    pending.plan,
+                    pending.ai_mode,
+                    cur_px,
+                    pending.risk_mult,
+                    pending.trail_mult,
+                    pending.ai_decision,
+                    df_sym if isinstance(df_sym, pd.DataFrame) else None,
+                )
+            else:
+                logger.info("Pending MAKER_LIMIT skipped on fill (%s): %s %s", reason, sig.symbol, sig.side.value)
+            self.pending_order = None
+        elif now >= pending.expires_at:
+            logger.info(
+                "Pending MAKER_LIMIT expired unfilled: %s %s @ %.4f",
+                sig.symbol,
+                sig.side.value,
+                sig.entry_price,
+            )
+            self.pending_order = None
+
+    def _execute_open(
+        self,
+        signal: Signal,
+        plan: PositionSizePlan,
+        ai_mode: str,
+        cur_px: float,
+        risk_mult: float,
+        trail_mult: float,
+        ai_decision: Optional[AIDecision],
+        df_sym: Optional[pd.DataFrame],
+    ) -> Optional[Position]:
+        pos = self.adapter.open_position(signal, plan, ai_mode, cur_px)
+        if pos is None:
+            return None
+        self.active_position = pos
+        self.active_trail_mult = trail_mult
+        self.last_trail_bar_ms = (
+            int(df_sym.iloc[-2]["close_time_ms"])
+            if df_sym is not None and len(df_sym) >= 2
+            else 0
+        )
+        self.store.insert_position(pos)
+        if ai_decision is not None:
+            self.store.insert_ai_decision(ai_decision, executed=True)
+
+        self.tg.send(
+            f"🚀 <b>เปิดไม้ [{html.escape(self.settings.exchange_venue.upper())}] "
+            f"{html.escape(signal.symbol)} {html.escape(signal.side.value)}</b> "
+            f"({html.escape(self.adaptive_mode)})\n"
+            f"กลยุทธ์: {html.escape(signal.strategy)} | risk_mult={risk_mult:.2f}x\n"
+            f"เข้า: {pos.entry_price:.4f} | ขนาด: ${pos.notional_usd:.1f} (Margin ${pos.margin_usd:.1f})\n"
+            f"SL: {pos.stop_loss:.4f} | TP1: {pos.tp1_price:.4f} | Trail: {self.active_trail_mult:.2f}x ATR"
+        )
+        return pos
 
     def run_cycle(self) -> None:
         now = datetime.now(timezone.utc)
@@ -188,19 +457,28 @@ class TradingBotRunner:
                 self.store.record_regime(snap)
             self.last_regime_refresh_ts = time.time()
 
+        if self.pending_order is not None and self.active_position is None:
+            self._process_pending_order(mids, datasets, now, equity)
+
         if self.active_position is not None:
             sym = self.active_position.symbol
             cur_px = mids.get(sym, self.active_position.entry_price)
             self.active_position.current_price = cur_px
             df_sym = datasets.get(sym)
-            atr_val = float(df_sym.iloc[-2]["atr14"]) if df_sym is not None and len(df_sym) >= 2 else 0.0
             if isinstance(self.adapter, PaperAdapter):
-                self._manage_paper_position(cur_px, atr_val, now)
+                self._manage_paper_position(
+                    cur_px,
+                    df_sym if isinstance(df_sym, pd.DataFrame) else None,
+                    now,
+                )
             elif self.settings.time_stop_minutes > 0 and now >= self.active_position.time_stop_at:
                 self._close_active_position(cur_px, "TIME_STOP")
 
         for ev in self.shadow.evaluate_due(datasets):
-            self.store.insert_shadow_eval(ev)
+            if ev.source == "BANDIT_DEMOTED":
+                self.bandit.record_shadow(ev.strategy, ev.hypothetical_net_pnl)
+            else:
+                self.store.insert_shadow_eval(ev)
 
         status = (
             "KILLED" if self.kill_switch
@@ -227,6 +505,10 @@ class TradingBotRunner:
         if closed_ms <= self.last_processed_bar_ms:
             return
         self.last_processed_bar_ms = closed_ms
+
+        if self.pending_order is not None:
+            logger.info("Skip scan (PENDING_MAKER_ORDER) | venue=%s | Equity=$%.2f", self.settings.exchange_venue, equity)
+            return
 
         can_open, reason = self.risk.check_can_open(
             equity=equity,
@@ -256,7 +538,8 @@ class TradingBotRunner:
                     if self.adaptive_mode != "STATIC":
                         w = self.bandit.get_weight(sig.strategy)
                         if w <= 0.0:
-                            logger.info("Bandit shadow-only skipped %s (%s)", sym, sig.strategy)
+                            self.shadow.enqueue(None, sig, source="BANDIT_DEMOTED")
+                            logger.info("Bandit shadow-only queued %s (%s) for recovery audit", sym, sig.strategy)
                             continue
                         sig.score *= w
                     candidates.append(sig)
@@ -277,12 +560,24 @@ class TradingBotRunner:
         if meta is None:
             return
 
-        # Layer 1 & 2: Bounded Adaptive Volatility + Drawdown Sizing
+        # Layer 1 & 2: Strategy-aware Bounded Adaptive Volatility + Drawdown Sizing
+        base_sl_atr, base_tp1_rr, base_trail_atr = self._strategy_defaults(best.strategy)
+        orig_sl_dist = abs(best.entry_price - best.stop_loss)
+        orig_rr = (
+            abs(best.tp1_price - best.entry_price) / orig_sl_dist
+            if orig_sl_dist > 0
+            else base_tp1_rr
+        )
+        min_dist = best.entry_price * self.settings.min_sl_pct_for(best.symbol)
+        max_dist = best.entry_price * self.settings.effective_max_sl_pct()
+
         risk_mult = 1.0
-        self.active_trail_mult = self.settings.runner_trail_atr_mult
+        sl_adj = 1.0
+        trail_mult = base_trail_atr
+        sym_df = datasets[best.symbol]
+        last_row = sym_df.iloc[-2]
+        atr_val = float(last_row.get("atr14", 0.0) or 0.0)
         if self.adaptive_mode != "STATIC":
-            sym_df = datasets[best.symbol]
-            last_row = sym_df.iloc[-2]
             atr_rank = float(last_row.get("atr_pct_rank_4h", last_row.get("atr_pct_rank_1h", 0.5)) or 0.5)
             recent_wr = (sum(self.recent_outcomes) / len(self.recent_outcomes)) if len(self.recent_outcomes) >= 4 else None
             adj = self.scaler.evaluate(
@@ -292,9 +587,15 @@ class TradingBotRunner:
                 recent_win_rate=recent_wr,
             )
             risk_mult = adj.risk_mult
-            self.active_trail_mult = self.settings.runner_trail_atr_mult * adj.trail_mult_adj
-            sl_dist = abs(best.entry_price - best.stop_loss) * adj.sl_mult_adj
-            best.stop_loss = best.entry_price - sl_dist if best.side.value == "LONG" else best.entry_price + sl_dist
+            sl_adj = adj.sl_mult_adj
+            trail_mult = base_trail_atr * adj.trail_mult_adj
+            sl_dist = max(min_dist, min(max_dist, orig_sl_dist * sl_adj))
+            if best.side == Side.LONG:
+                best.stop_loss = best.entry_price - sl_dist
+                best.tp1_price = best.entry_price + orig_rr * sl_dist
+            else:
+                best.stop_loss = best.entry_price + sl_dist
+                best.tp1_price = best.entry_price - orig_rr * sl_dist
             logger.info("AdaptiveScaler: %s (risk_mult=%.2f, sl_adj=%.2f)", adj.reason_th, risk_mult, adj.sl_mult_adj)
 
         # Layer 3: Tactical AI Trader Plan (bounded parameters inside safety rails)
@@ -303,9 +604,9 @@ class TradingBotRunner:
             ctx = asset_ctxs.get(best.symbol, {})
             plan_ai = self.tactical.evaluate(
                 best,
-                default_sl_atr=self.playbook.pullback_sl_atr_mult,
-                default_tp1_rr=self.playbook.pullback_tp1_rr,
-                default_trail_atr=self.active_trail_mult,
+                default_sl_atr=round(base_sl_atr * sl_adj, 2),
+                default_tp1_rr=round(orig_rr, 2),
+                default_trail_atr=round(trail_mult, 2),
                 extra_context={"funding_rate": ctx.get("funding", 0.0), "venue": self.settings.exchange_venue},
             )
             ai_decision = AIDecision(
@@ -328,14 +629,23 @@ class TradingBotRunner:
             )
             if plan_ai.action != "ENTER":
                 dec_id = self.store.insert_ai_decision(ai_decision, executed=False)
-                self.shadow.enqueue(dec_id, best)
+                self.shadow.enqueue(dec_id, best, source="AI_REJECT")
                 self.tg.send(
-                    f"🧠 <b>AI ข้ามสัญญาณ</b> [{self.settings.exchange_venue}] {best.symbol} {best.side.value}\n"
-                    f"เหตุผล: {plan_ai.thesis_th}"
+                    f"🧠 <b>AI ข้ามสัญญาณ</b> [{html.escape(self.settings.exchange_venue)}] "
+                    f"{html.escape(best.symbol)} {html.escape(best.side.value)}\n"
+                    f"เหตุผล: {html.escape(plan_ai.thesis_th)}"
                 )
                 return
             risk_mult = max(0.35, min(1.25, risk_mult * plan_ai.risk_multiplier))
-            self.active_trail_mult = plan_ai.trail_atr_mult
+            trail_mult = plan_ai.trail_atr_mult
+            if self.adaptive_mode != "STATIC" and atr_val > 0:
+                ai_sl_dist = max(min_dist, min(max_dist, plan_ai.sl_atr_mult * atr_val))
+                if best.side == Side.LONG:
+                    best.stop_loss = best.entry_price - ai_sl_dist
+                    best.tp1_price = best.entry_price + plan_ai.tp1_rr * ai_sl_dist
+                else:
+                    best.stop_loss = best.entry_price + ai_sl_dist
+                    best.tp1_price = best.entry_price - plan_ai.tp1_rr * ai_sl_dist
 
         plan, size_status = self.risk.compute_position_size(best, equity, meta, risk_mult=risk_mult)
         if plan is None:
@@ -343,27 +653,57 @@ class TradingBotRunner:
             return
 
         cur_px = mids.get(best.symbol, best.entry_price)
-        pos = self.adapter.open_position(best, plan, self.ai_mode, cur_px)
-        if pos is None:
-            return
-        self.active_position = pos
-        self.store.insert_position(pos)
-        if ai_decision is not None:
-            self.store.insert_ai_decision(ai_decision, executed=True)
+        if isinstance(self.adapter, PaperAdapter) and best.entry_type == EntryType.MAKER_LIMIT:
+            crossed_now = (
+                (best.side == Side.LONG and cur_px <= best.entry_price)
+                or (best.side == Side.SHORT and cur_px >= best.entry_price)
+            )
+            if not crossed_now:
+                bar_minutes = {"5m": 5, "15m": 15, "1h": 60}.get(self.settings.timeframe, 60)
+                expires_at = now + timedelta(minutes=bar_minutes * max(1, best.ttl_bars))
+                self.pending_order = PendingMakerOrder(
+                    signal=best,
+                    plan=plan,
+                    ai_mode=self.ai_mode,
+                    risk_mult=risk_mult,
+                    trail_mult=trail_mult,
+                    ai_decision=ai_decision,
+                    created_bar_ms=int(last_row["open_time_ms"]),
+                    expires_at=expires_at,
+                )
+                logger.info(
+                    "Queued pending MAKER_LIMIT: %s %s @ %.4f (cur=%.4f, expires=%s)",
+                    best.symbol,
+                    best.side.value,
+                    best.entry_price,
+                    cur_px,
+                    expires_at.isoformat(),
+                )
+                return
 
-        self.tg.send(
-            f"🚀 <b>เปิดไม้ [{self.settings.exchange_venue.upper()}] {best.symbol} {best.side.value}</b> ({self.adaptive_mode})\n"
-            f"กลยุทธ์: {best.strategy} | risk_mult={risk_mult:.2f}x\n"
-            f"เข้า: {pos.entry_price:.4f} | ขนาด: ${pos.notional_usd:.1f} (Margin ${pos.margin_usd:.1f})\n"
-            f"SL: {pos.stop_loss:.4f} | TP1: {pos.tp1_price:.4f} | Trail: {self.active_trail_mult:.2f}x ATR"
+        self._execute_open(
+            best,
+            plan,
+            self.ai_mode,
+            cur_px,
+            risk_mult,
+            trail_mult,
+            ai_decision,
+            sym_df,
         )
 
-    def _manage_paper_position(self, cur_px: float, atr_val: float, now: datetime) -> None:
+    def _manage_paper_position(
+        self,
+        cur_px: float,
+        df_sym: Optional[pd.DataFrame],
+        now: datetime,
+    ) -> None:
         pos = self.active_position
         if pos is None:
             return
         meta = self.meta_map[pos.symbol]
         trail_mult = self.active_trail_mult
+        be_pct = self.settings.be_fee_buffer_pct * 100.0
         if pos.side.value == "LONG":
             if cur_px <= pos.stop_loss:
                 self._close_active_position(cur_px, "BE_STOP" if pos.tp1_filled else "SL")
@@ -372,15 +712,27 @@ class TradingBotRunner:
                 self.adapter.apply_partial_tp1(pos, pos.tp1_price, qty_tp1)
                 self.adapter.move_stop_loss(pos, pos.entry_price * (1.0 + self.settings.be_fee_buffer_pct), meta)
                 self.store.update_position(pos, status="OPEN")
-                self.tg.send(f"🎯 <b>TP1 สำเร็จ!</b> {pos.symbol} เลื่อน SL กันทุน +0.10% + ATR Trail")
+                self.tg.send(
+                    f"🎯 <b>TP1 สำเร็จ!</b> {html.escape(pos.symbol)} เลื่อน SL กันทุน +{be_pct:.2f}% + ATR Trail"
+                )
             elif pos.tp1_filled and cur_px >= pos.tp2_price:
                 self._close_active_position(pos.tp2_price, "TP2")
             elif self.settings.time_stop_minutes > 0 and now >= pos.time_stop_at:
                 self._close_active_position(cur_px, "TIME_STOP")
-            elif pos.tp1_filled and trail_mult > 0 and atr_val > 0:
-                candidate_sl = cur_px - trail_mult * atr_val
-                if candidate_sl > pos.stop_loss:
-                    self.adapter.move_stop_loss(pos, candidate_sl, meta)
+            elif pos.tp1_filled and trail_mult > 0 and df_sym is not None and len(df_sym) >= 2:
+                closed_row = df_sym.iloc[-2]
+                closed_ms = int(closed_row["close_time_ms"])
+                atr_val = float(closed_row.get("atr14", 0.0) or 0.0)
+                if (
+                    atr_val > 0
+                    and closed_ms > self.last_trail_bar_ms
+                    and closed_ms >= int(pos.opened_at.timestamp() * 1000)
+                ):
+                    self.last_trail_bar_ms = closed_ms
+                    candidate_sl = float(closed_row["high"]) - trail_mult * atr_val
+                    if candidate_sl > pos.stop_loss and candidate_sl < cur_px:
+                        self.adapter.move_stop_loss(pos, candidate_sl, meta)
+                        self.store.update_position(pos, status="OPEN")
         else:
             if cur_px >= pos.stop_loss:
                 self._close_active_position(cur_px, "BE_STOP" if pos.tp1_filled else "SL")
@@ -389,15 +741,27 @@ class TradingBotRunner:
                 self.adapter.apply_partial_tp1(pos, pos.tp1_price, qty_tp1)
                 self.adapter.move_stop_loss(pos, pos.entry_price * (1.0 - self.settings.be_fee_buffer_pct), meta)
                 self.store.update_position(pos, status="OPEN")
-                self.tg.send(f"🎯 <b>TP1 สำเร็จ!</b> {pos.symbol} เลื่อน SL กันทุน +0.10% + ATR Trail")
+                self.tg.send(
+                    f"🎯 <b>TP1 สำเร็จ!</b> {html.escape(pos.symbol)} เลื่อน SL กันทุน +{be_pct:.2f}% + ATR Trail"
+                )
             elif pos.tp1_filled and cur_px <= pos.tp2_price:
                 self._close_active_position(pos.tp2_price, "TP2")
             elif self.settings.time_stop_minutes > 0 and now >= pos.time_stop_at:
                 self._close_active_position(cur_px, "TIME_STOP")
-            elif pos.tp1_filled and trail_mult > 0 and atr_val > 0:
-                candidate_sl = cur_px + trail_mult * atr_val
-                if candidate_sl < pos.stop_loss:
-                    self.adapter.move_stop_loss(pos, candidate_sl, meta)
+            elif pos.tp1_filled and trail_mult > 0 and df_sym is not None and len(df_sym) >= 2:
+                closed_row = df_sym.iloc[-2]
+                closed_ms = int(closed_row["close_time_ms"])
+                atr_val = float(closed_row.get("atr14", 0.0) or 0.0)
+                if (
+                    atr_val > 0
+                    and closed_ms > self.last_trail_bar_ms
+                    and closed_ms >= int(pos.opened_at.timestamp() * 1000)
+                ):
+                    self.last_trail_bar_ms = closed_ms
+                    candidate_sl = float(closed_row["low"]) + trail_mult * atr_val
+                    if candidate_sl < pos.stop_loss and candidate_sl > cur_px:
+                        self.adapter.move_stop_loss(pos, candidate_sl, meta)
+                        self.store.update_position(pos, status="OPEN")
 
     def _close_active_position(self, price: float, reason: str) -> None:
         pos = self.active_position
@@ -447,7 +811,8 @@ class TradingBotRunner:
 
         icon = "✅" if net > 0 else "🛑"
         self.tg.send(
-            f"{icon} <b>ปิดไม้ [{self.settings.exchange_venue.upper()}] {pos.symbol} {pos.side.value}</b> ({reason})\n"
+            f"{icon} <b>ปิดไม้ [{html.escape(self.settings.exchange_venue.upper())}] "
+            f"{html.escape(pos.symbol)} {html.escape(pos.side.value)}</b> ({html.escape(reason)})\n"
             f"สุทธิ: <b>{net:+.2f} USD</b> (Fee ${pos.fees_paid_usd:.3f})\n"
             f"ถือ: {hold_mins:.1f} นาที | Equity: ${equity_after:.2f}"
         )
