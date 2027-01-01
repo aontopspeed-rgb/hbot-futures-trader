@@ -101,7 +101,8 @@ def main() -> None:
                 try:
                     badapter = BinanceFuturesAdapter(s, testnet=is_testnet)
                     eq = badapter.get_equity()
-                    print(f"[OK]      Binance Futures API ({s.exchange_mode}): equity=${eq:.2f}")
+                    cap_note = f" | virtual_cap=${s.equity_cap_usd:.2f}" if s.equity_cap_usd > 0 else ""
+                    print(f"[OK]      Binance Futures API ({s.exchange_mode}): equity=${eq:.2f}{cap_note}")
                 except Exception as exc:
                     print(f"[ERROR]   Binance Futures API ({s.exchange_mode}): {type(exc).__name__}")
             else:

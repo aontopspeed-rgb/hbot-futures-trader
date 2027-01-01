@@ -122,7 +122,8 @@ class TradingBotRunner:
         self.is_paused: bool = False
         self.kill_switch: bool = False
         self.day_key: str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-        self.day_start_equity: float = self.adapter.get_equity()
+        self.cumulative_net_pnl: float = 0.0
+        self.day_start_equity: float = self._effective_equity()
         self.daily_pnl: float = 0.0
         self.peak_equity: float = self.day_start_equity
         self.consec_losses: int = 0
@@ -134,6 +135,14 @@ class TradingBotRunner:
         self.active_trail_mult: float = settings.runner_trail_atr_mult
         self._restore_state_from_store()
 
+    def _effective_equity(self, raw_equity: Optional[float] = None) -> float:
+        real_eq = self.adapter.get_equity() if raw_equity is None else float(raw_equity)
+        cap = self.settings.equity_cap_usd
+        if cap > 0:
+            virtual_eq = max(0.0, cap + self.cumulative_net_pnl)
+            return min(real_eq, virtual_eq)
+        return real_eq
+
     def _strategy_defaults(self, strategy_name: str) -> tuple[float, float, float]:
         pb = self.playbook
         if "donchian" in strategy_name:
@@ -144,7 +153,7 @@ class TradingBotRunner:
         if not self.store.enabled:
             return
 
-        recent_trades = self.store.fetch_recent_trades(limit=50)
+        recent_trades = self.store.fetch_recent_trades(limit=500)
         if isinstance(self.adapter, PaperAdapter):
             hb = self.store.fetch_heartbeat()
             if hb and str(hb.get("exchange_mode", "")) == "paper" and hb.get("current_equity") is not None:
@@ -155,9 +164,11 @@ class TradingBotRunner:
                 )
 
         self.daily_pnl = 0.0
+        self.cumulative_net_pnl = 0.0
         self.recent_outcomes = []
         for t in recent_trades:
             net = float(t.get("net_pnl", 0.0) or 0.0)
+            self.cumulative_net_pnl += net
             strat = str(t.get("strategy", ""))
             if strat:
                 self.bandit.record_live(strat, net)
@@ -166,7 +177,7 @@ class TradingBotRunner:
                 self.daily_pnl += net
         self.recent_outcomes = self.recent_outcomes[-12:]
 
-        cur_eq = self.adapter.get_equity()
+        cur_eq = self._effective_equity()
         self.day_start_equity = max(cur_eq - self.daily_pnl, 1e-6)
 
         streak = 0
@@ -189,8 +200,16 @@ class TradingBotRunner:
                 except ValueError:
                     pass
 
-        db_peak = self.store.fetch_peak_equity()
-        self.peak_equity = max(cur_eq, self.day_start_equity, db_peak or 0.0)
+        if self.settings.equity_cap_usd > 0:
+            running = self.settings.equity_cap_usd
+            hist_peak = running
+            for t in recent_trades:
+                running += float(t.get("net_pnl", 0.0) or 0.0)
+                hist_peak = max(hist_peak, running)
+            self.peak_equity = max(cur_eq, self.day_start_equity, hist_peak)
+        else:
+            db_peak = self.store.fetch_peak_equity()
+            self.peak_equity = max(cur_eq, self.day_start_equity, db_peak or 0.0)
 
         row = self.store.fetch_open_position()
         if row and isinstance(self.adapter, (PaperAdapter, BinanceFuturesAdapter)):
@@ -330,7 +349,7 @@ class TradingBotRunner:
 
         logger.info(
             "Restored state from Supabase | equity=$%.2f | peak=$%.2f | trades=%d | open_pos=%s | consec_losses=%d",
-            self.adapter.get_equity(),
+            self._effective_equity(),
             self.peak_equity,
             len(recent_trades),
             self.active_position.symbol if self.active_position else None,
@@ -613,7 +632,7 @@ class TradingBotRunner:
     def run_cycle(self) -> None:
         now = datetime.now(timezone.utc)
         today = now.strftime("%Y-%m-%d")
-        equity = self.adapter.get_equity()
+        equity = self._effective_equity()
         if today != self.day_key:
             self.day_key = today
             self.day_start_equity = equity
@@ -629,7 +648,7 @@ class TradingBotRunner:
                 ai_mode=self.ai_mode,
                 current_equity=equity,
                 open_positions_count=1 if self.active_position else 0,
-                last_regime=self.regime_map.get("BTC", Regime.RANGING).value,
+                last_regime=self.regime_map.get(self.settings.symbols[0], Regime.RANGING).value,
             )
         mids = self.public.fetch_all_mids()
         asset_ctxs = self.public.fetch_asset_contexts()
@@ -1126,7 +1145,8 @@ class TradingBotRunner:
             else fallback_exit_price
         )
         hold_mins = max(0.0, (closed_at - pos.opened_at).total_seconds() / 60.0)
-        equity_after = self.adapter.get_equity()
+        self.cumulative_net_pnl += net
+        equity_after = self._effective_equity()
         trade = TradeRecord(
             symbol=pos.symbol,
             side=pos.side,
@@ -1208,14 +1228,16 @@ def main() -> None:
         runner.run_cycle()
         return
 
+    cap_note = f" (cap=${settings.equity_cap_usd:.2f})" if settings.equity_cap_usd > 0 else ""
     logger.info(
-        "Starting hbot loop | venue=%s | mode=%s | tf=%s | ai=%s | adaptive=%s | equity=$%.2f",
+        "Starting hbot loop | venue=%s | mode=%s | tf=%s | ai=%s | adaptive=%s | equity=$%.2f%s",
         settings.exchange_venue,
         settings.exchange_mode,
         settings.timeframe,
         runner.ai_mode,
         runner.adaptive_mode,
-        runner.adapter.get_equity(),
+        runner._effective_equity(),
+        cap_note,
     )
     while True:
         try:

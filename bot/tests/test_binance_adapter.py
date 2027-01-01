@@ -388,6 +388,7 @@ def test_binance_runner_full_lifecycle_pending_tp1_trail_and_close() -> None:
     runner.kill_switch = False
     runner.is_paused = False
     runner.daily_pnl = 0.0
+    runner.cumulative_net_pnl = 0.0
     runner.recent_outcomes = []
     runner.consec_losses = 0
     runner.cooldown_until = None
@@ -539,3 +540,83 @@ def test_binance_move_stop_loss_minus_2021_closes_market_immediately() -> None:
     assert len(mkt_close) == 1
     assert mkt_close[0][2]["type"] == "MARKET"
     assert mkt_close[0][2]["reduceOnly"] == "true"
+
+
+def test_equity_cap_usd_simulates_100_subaccount_on_5000_demo() -> None:
+    class _StubAdapter:
+        def get_equity(self) -> float:
+            return 5000.0
+
+    settings_capped = _make_settings(
+        equity_cap_usd=100.0,
+        initial_capital=100.0,
+        equity_floor_usd=80.0,
+        daily_loss_limit_pct=0.03,
+        risk_per_trade_pct=0.01,
+    )
+    runner = TradingBotRunner.__new__(TradingBotRunner)
+    runner.settings = settings_capped
+    runner.adapter = _StubAdapter()  # type: ignore[assignment]
+    runner.cumulative_net_pnl = 0.0
+
+    # Starts capped at $100.00 instead of raw $5,000.00
+    eq = runner._effective_equity()
+    assert eq == pytest.approx(100.0)
+
+    rm = RiskManager(settings_capped)
+    meta = _make_meta_map()["ETH"]
+    sig = Signal(
+        symbol="ETH",
+        side=Side.LONG,
+        strategy="h1_pullback_cta",
+        regime=Regime.TRENDING_UP,
+        entry_type=EntryType.MAKER_LIMIT,
+        entry_price=2500.0,
+        stop_loss=2462.5,  # 1.5% SL -> $1.00 risk = ~$66.67 notional (NOT $250 cap)
+        tp1_price=2567.5,
+        tp2_price=2650.0,
+        score=1.0,
+        reason="cap_test",
+        timestamp_ms=0,
+    )
+    plan, status = rm.compute_position_size(sig, eq, meta)
+    assert plan is not None and status == "OK"
+    assert plan.notional_usd == pytest.approx(65.0)
+    assert plan.risk_usd == pytest.approx(0.975)
+
+    # Daily loss -$3.10 trips 3% limit on $100 day_start_equity
+    now = datetime.now(timezone.utc)
+    can_open_dl, reason_dl = rm.check_can_open(
+        equity=96.90,
+        day_start_equity=100.0,
+        daily_pnl=-3.10,
+        consec_losses=1,
+        cooldown_until=None,
+        now=now,
+        open_positions_count=0,
+        kill_switch=False,
+        is_paused=False,
+    )
+    assert not can_open_dl and "DAILY_LOSS_LIMIT_HIT" in reason_dl
+
+    # Cumulative loss -$20.50 drops virtual equity to $79.50 -> trips $80 floor
+    runner.cumulative_net_pnl = -20.50
+    eq_floor = runner._effective_equity()
+    assert eq_floor == pytest.approx(79.50)
+    can_open_fl, reason_fl = rm.check_can_open(
+        equity=eq_floor,
+        day_start_equity=80.0,
+        daily_pnl=-0.50,
+        consec_losses=1,
+        cooldown_until=None,
+        now=now,
+        open_positions_count=0,
+        kill_switch=False,
+        is_paused=False,
+    )
+    assert not can_open_fl and "EQUITY_FLOOR_HIT" in reason_fl
+
+    # Disabled when equity_cap_usd=0.0
+    runner.settings = _make_settings(equity_cap_usd=0.0)
+    assert runner._effective_equity() == pytest.approx(5000.0)
+

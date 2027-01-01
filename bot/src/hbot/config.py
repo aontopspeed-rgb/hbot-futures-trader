@@ -43,6 +43,7 @@ class Settings(BaseSettings):
     max_consec_losses: int = 3
     cooldown_minutes: int = 120
     equity_floor_usd: float = 80.0
+    equity_cap_usd: float = 0.0  # >0 simulates a virtual sub-account base (e.g. 100.0 on $5,000 Binance Demo)
     tp1_close_ratio: float = 0.45
     be_fee_buffer_pct: float = 0.0010
     time_stop_minutes: int = 0

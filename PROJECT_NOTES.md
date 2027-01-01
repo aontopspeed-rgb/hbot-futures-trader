@@ -68,6 +68,7 @@
 | `MAX_NOTIONAL_USD` | `250.0` | `250.0` | **`750.0`** |
 | `DAILY_LOSS_LIMIT_PCT` | `0.03` | `0.03` (`-\$3`/วัน) | `0.03` (**`-\$9`/วัน**) |
 | `EQUITY_FLOOR_USD` | `80.0` | **`80.0`** (`-20%`) | **`240.0`** (`-20%`) |
+| `EQUITY_CAP_USD` | **`100.0`** *(จำลองทุน `$100` บน Demo `$5,000`)* | `0.0` *(ใช้ทุนจริง)* | `0.0` *(ใช้ทุนจริง)* |
 | `MAX_OPEN_POSITIONS` | `1` | `1` | `1` |
 | `MAX_CONSEC_LOSSES` / `COOLDOWN_MINUTES` | `3` / `120` | `3` / `120` | `3` / `120` |
 | `TP1_CLOSE_RATIO` / `BE_FEE_BUFFER_PCT` / `RUNNER_TRAIL_ATR_MULT` | `0.45` / `0.0010` / `2.3` | `0.45` / `0.0010` / `2.3` | `0.45` / `0.0010` / `2.3` |
@@ -127,9 +128,10 @@ cd /home/tanapol/hbot-futures-trader/bot && sudo docker compose up -d
 - [x] รัน Unit Tests ผ่านครบ **`38/38 passed`** (รวม [test_binance_adapter.py](bot/tests/test_binance_adapter.py))
 - [x] สร้างคีย์ Binance Demo (`hbot-demo`), ผูกเข้า `bot/.env` บน `hbot-sg-01` อย่างปลอดภัย (ลบไฟล์ชั่วคราวแล้ว), ซิงก์ Supabase `bot_config` (`testnet`, `STATIC`), สตาร์ตบอท **Stage 0 Live Demo 24/7** สำเร็จ (`check_setup.py` **`5/5 [OK]`**, ยอด **`\$5,000.00` USDT**)
 
+- [x] เพิ่ม `EQUITY_CAP_USD=100.0` (Virtual Sub-Account) ให้บอทเทรด/คำนวณ `1%` Risk, `-3%` Daily Loss, `-20%` Floor และกราฟ Dashboard ตรงกับพอร์ต `\$100` แบบ 1:1 บน Binance Demo `\$5,000` (เพราะ `demo.binance.com` ไม่มีปุ่ม `Transfer`)
+
 ### ขั้นตอนถัดไปที่รอทำ
 - [ ] *(แนะนำ)* เปิด Supabase SQL Editor ของ `hbot-futures-testnet` แล้วรัน [20270101000200_add_binance_venue.sql](supabase/migrations/20270101000200_add_binance_venue.sql) เพื่ออนุญาตค่า `'binance'` ใน `bot_config` / `bot_heartbeat`
-- [ ] *(ตัวเลือก)* ถ้าอยากให้ยอดเงินจำลองตรงกับพอร์ต `\$100` แบบ 1:1 ให้โอน `4,900 USDT` จาก **Futures → Spot** ภายใน `demo.binance.com` ให้เหลือ `100 USDT` ใน Futures
 - [ ] เฝ้าสังเกต **Stage 0 (Binance Demo)** 2–4 สัปดาห์ — ตรวจไม้แรกที่เข้าออกจริง (`GTX` → `STOP_MARKET` → `TP1` → BE `+0.10%` → Chandelier Trail → `userTrades` PnL/Fee)
 - [ ] **Stage 1 (`\$100` เงินจริงบน `binance.bh`):** สร้าง API Key จริง (ติ๊กเฉพาะ `Enable Futures`, **ห้ามเปิด Withdraw**, IP Whitelist `35.198.212.16`) แล้วสลับ `.env` เป็นชุด Stage 1 (`EXCHANGE_MODE=mainnet`, `SYMBOLS=ETH,SOL`, `ADAPTIVE_MODE=STATIC`, `EQUITY_FLOOR_USD=80.0`)
 - [ ] **Stage 2 (`\$300` เต็มงบ 10,000฿):** ปลดล็อก `SYMBOLS=BTC,ETH,SOL`, `INITIAL_CAPITAL=300.0`, `MAX_NOTIONAL_USD=750.0`, `EQUITY_FLOOR_USD=240.0` เฉพาะเมื่อ Stage 1 ผ่าน `PF >= 1.25` และ `MaxDD < 10%` (30–50 ไม้)
