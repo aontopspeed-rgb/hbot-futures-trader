@@ -26,6 +26,7 @@
 | **8. Gemini AI (Google AI Ultra)** | Primary: `gemini-3.5-flash-lite` → Fallback: `gemini-3.8-flash` \| `AI_TIMEOUT_SEC=6.0` \| `AI_TIMEOUT_ACTION=SKIP` \| `REGIME_REFRESH_MINUTES=120` | **เชื่อมต่อสดแล้ว (`[OK]`)** |
 | **9. Telegram Bot (2-Way Control)** | Bot: **`@aon_hbot_2027_bot`** \| คำสั่ง: `/status`, `/pause`, `/resume`, `/mode hybrid`, `/mode rule`, `/kill` | **เชื่อมต่อสดแล้ว (`[OK]`)** |
 | **10. กระดานสำรองในโค้ด** | `Hyperliquid` (`adapters/hyperliquid.py` — ยังขาด Live Sync loop ดู `KNOWN-002`) และ `Lighter 0% Fee` (`adapters/lighter.py` — skeleton ดู `KNOWN-001`) | คงโค้ดไว้เลือกสลับได้ |
+| **11. Weekly Macro & Bot Brief** | Cron บน `hbot-sg-01`: `0 1 * * 1` UTC (= **ทุกวันจันทร์ 08:00 น. เวลาไทย**) \| สคริปต์: [weekly_macro_brief.py](bot/scripts/weekly_macro_brief.py) \| Log: `/home/tanapol/hbot_macro_brief.log` \| ส่งเข้า **`@aon_hbot_2027_bot`** *(ไม่ใช้โควตา Antigravity, ปิด Mac ไม่มีผล)* | **เปิดใช้งานแล้ว** |
 
 ---
 
@@ -164,7 +165,7 @@ cd /home/tanapol/hbot-futures-trader/bot && sudo docker compose up -d
 - [x] จัดทำแผนผังระบบ [SYSTEM_FLOW.md](SYSTEM_FLOW.md) และตรวจแก้ลอจิกรอบที่ 1 (`BUG-009`..`BUG-014`) + รอบที่ 2 (`BUG-015` circular import)
 - [x] พัฒนา `BinanceFuturesPublicData` ([binance_data.py](bot/src/hbot/data/binance_data.py)) + `BinanceFuturesAdapter` ([binance.py](bot/src/hbot/adapters/binance.py)) + Live Sync Loop ใน [runner.py](bot/src/hbot/runner.py) (`GTX`, `/fapi/v1/algoOrder` `STOP_MARKET`, `reduceOnly` TP1/TP2, `-2021` safety guard, `userTrades` reconcile, tick/minNotional guards)
 - [x] อัปเดต Testnet endpoint ให้ตรงกับ Unified Demo Trading ใหม่ (`https://demo-fapi.binance.com`)
-- [x] รัน Unit Tests ผ่านครบ **`39/39 passed`** (รวม [test_binance_adapter.py](bot/tests/test_binance_adapter.py))
+- [x] รัน Unit Tests ผ่านครบ **`42/42 passed`** (รวม [test_binance_adapter.py](bot/tests/test_binance_adapter.py) และ [test_weekly_macro_brief.py](bot/tests/test_weekly_macro_brief.py))
 - [x] สร้างคีย์ Binance Demo (`hbot-demo`), ผูกเข้า `bot/.env` บน `hbot-sg-01` อย่างปลอดภัย (ลบไฟล์ชั่วคราวแล้ว), ซิงก์ Supabase `bot_config` (`testnet`, `STATIC`), สตาร์ตบอท **Stage 0 Live Demo 24/7** สำเร็จ (`check_setup.py` **`5/5 [OK]`**, ยอด **`\$5,000.00` USDT**)
 - [x] รัน Live Binance Demo Smoke Test ([smoke_test_binance_demo.py](bot/scripts/smoke_test_binance_demo.py)) ผ่านครบทุกขั้นตอน (`GTX`, `MARKET` + `/fapi/v1/algoOrder` `STOP_MARKET` + `reduceOnly` TP1/TP2, `move_stop_loss` และ `userTrades` PnL/Fee reconcile)
 - [x] เพิ่ม `EQUITY_CAP_USD=100.0` (Virtual Sub-Account) ให้บอทเทรด/คำนวณ `1%` Risk, `-3%` Daily Loss, `-20%` Floor และกราฟ Dashboard ตรงกับพอร์ต `$100` แบบ 1:1 บน Binance Demo `$5,000` (เพราะ `demo.binance.com` ไม่มีปุ่ม `Transfer`)
@@ -172,8 +173,10 @@ cd /home/tanapol/hbot-futures-trader/bot && sudo docker compose up -d
 - [x] รัน Supabase SQL Migration [20270101000200_add_binance_venue.sql](supabase/migrations/20270101000200_add_binance_venue.sql), ซิงก์ `bot_config` / `bot_heartbeat` (`exchange_venue='binance'`, `symbols=['ETH','SOL']`), และล้าง snapshot `$5,000` เก่าออกแล้ว
 - [x] สร้างไฟล์กฎอัตโนมัติ [AGENTS.md](AGENTS.md) (Auto-Load ทุกแชตใหม่) + บันทึกสูตรเลือกโมเดล **Neon vs Carbon** และระบบแจ้งเตือนทำ Audit ก่อนลงเงินจริง
 - [x] ขยายคู่เทรด Stage 0 (Demo) เป็น `SYMBOLS=ETH,SOL,BNB` (ตัวเลือก 1, คง `ADX 22` เดิม) บน `hbot-sg-01` และซิงก์ Supabase `bot_config.symbols` แล้ว (`ENV/DB=['ETH','SOL','BNB']`, รอบแรก `Cycle clean` ครบ 3 เหรียญ)
+- [x] สร้าง [weekly_macro_brief.py](bot/scripts/weekly_macro_brief.py) + ผูก Cron ส่งสรุปข่าวตลาดโลก & พอร์ตรายสัปดาห์เข้า Telegram `@aon_hbot_2027_bot` ทุกวันจันทร์ `08:00 น.` เวลาไทย (`0 1 * * 1` UTC) บน `hbot-sg-01` *(รอตรวจผลยิงทดสอบสดหลัง deploy)*
 
 ### ขั้นตอนถัดไปที่รอทำ
 - [ ] เฝ้าสังเกต **Stage 0 (Binance Demo)** 2–4 สัปดาห์ *(เป้าขั้นต่ำ 5–10 ไม้จริงเพื่อเช็กความนิ่งโค้ด)* — ตรวจไม้แรกที่เข้าออกจริง (`GTX` → `STOP_MARKET` → `TP1` → BE `+0.10%` → Chandelier Trail → `userTrades` PnL/Fee)
+- [ ] *(แผนขั้นที่ 2 ก่อนขึ้น Stage 1 `$100`)* พิจารณาเพิ่มโมดูล Macro Calendar Blackout Filter ใน [runner.py](bot/src/hbot/runner.py) (งดเปิดไม้ใหม่ ±60 นาทีรอบข่าวแดง FOMC / US CPI / NFP) พร้อมรัน Backtest เทียบก่อนใช้จริง และให้ `Gemini Carbon (High)` Audit รวมรอบเดียวกับตอนปลดเพดาน Risk `2.0%`
 - [ ] **Stage 1 (`\$100` เงินจริงบน `binance.bh`):** **สลับเป็น `Gemini Carbon (High)` ทำ Audit ลอจิกและความปลอดภัยก่อนเปิดเงินจริง** *(ถ้าใช้สูตรสายลุย `Risk 2.0%` ให้ปลดเพดาน `0.015` ใน [risk.py](bot/src/hbot/risk.py) + ปรับ `EQUITY_FLOOR_USD=65–70` และ `DAILY_LOSS_LIMIT_PCT=0.06` ก่อนและให้ Carbon Audit ด้วย)* → สร้าง API Key จริง (ติ๊กเฉพาะ `Enable Futures`, **ห้ามเปิด Withdraw**, IP Whitelist `35.198.212.16`) แล้วสลับ `.env` เป็นชุด Stage 1 (`EXCHANGE_MODE=mainnet`, `SYMBOLS=ETH,SOL,BNB`, `ADAPTIVE_MODE=STATIC`, `EQUITY_CAP_USD=0.0`)
 - [ ] **Stage 2 (`\$300` เต็มงบ 10,000฿):** **สลับเป็น `Gemini Carbon (High)` ทำ Audit อีกรอบก่อนเติมทุน** → ปลดล็อก `SYMBOLS=BTC,ETH,SOL`, `INITIAL_CAPITAL=300.0`, `MAX_NOTIONAL_USD=750.0`, `EQUITY_FLOOR_USD=240.0` เฉพาะเมื่อ Stage 1 ผ่าน `PF >= 1.25` และ `MaxDD < 10%` (30–50 ไม้)

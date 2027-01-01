@@ -57,6 +57,10 @@ flowchart TD
 4. ถ้าไฟล์ที่เปลี่ยนตรงเงื่อนไข `bot/(src/|scripts/|pyproject.toml|Dockerfile|docker-compose.yml)` จะรัน `sudo docker compose up -d --build`, เช็ก `scripts/check_setup.py` และยิงแจ้งเตือน Telegram
 5. ถ้าแก้เฉพาะเอกสาร (`.md`), `dashboard/`, `worker/` หรือ `supabase/` จะดึงไฟล์อย่างเดียว **ไม่ rebuild / ไม่รีสตาร์ตบอท**
 
+**Cron สรุปข่าว & พอร์ตรายสัปดาห์ (Read-Only):**
+- รันทุกวันจันทร์ `08:00 น.` เวลาไทย (`0 1 * * 1` UTC) บน `hbot-sg-01`: `bot/scripts/weekly_macro_brief.py` (log `/home/tanapol/hbot_macro_brief.log`)
+- ดึงปฏิทินข่าวแดงสหรัฐฯ (`FOMC`/`CPI`/`NFP`), Crypto Fear & Greed, พาดหัว Cointelegraph + Google News RSS (สรุปภาษาไทยผ่าน Gemini พร้อม Fallback), และสรุปพอร์ตจาก Supabase ส่งตรงเข้า Telegram **`@aon_hbot_2027_bot`** โดยไม่แตะลอจิกเทรดและไม่ใช้โควตา Antigravity
+
 ---
 
 ## 2. โฟลว์ลูปหลักของบอททุก 60 วินาที (`bot/src/hbot/runner.py` → `run_cycle`)
