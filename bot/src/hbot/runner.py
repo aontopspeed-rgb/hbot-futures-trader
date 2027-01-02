@@ -160,7 +160,12 @@ class TradingBotRunner:
         if not self.store.enabled:
             return
 
-        recent_trades = self.store.fetch_recent_trades(limit=500)
+        epoch_iso = self.settings.stats_epoch_utc.strip()
+        recent_trades = (
+            self.store.fetch_recent_trades(limit=500, since_iso=epoch_iso)
+            if epoch_iso
+            else self.store.fetch_recent_trades(limit=500)
+        )
         if isinstance(self.adapter, PaperAdapter):
             hb = self.store.fetch_heartbeat()
             if hb and str(hb.get("exchange_mode", "")) == "paper" and hb.get("current_equity") is not None:
@@ -215,7 +220,11 @@ class TradingBotRunner:
                 hist_peak = max(hist_peak, running)
             self.peak_equity = max(cur_eq, self.day_start_equity, hist_peak)
         else:
-            db_peak = self.store.fetch_peak_equity()
+            db_peak = (
+                self.store.fetch_peak_equity(since_iso=epoch_iso)
+                if epoch_iso
+                else self.store.fetch_peak_equity()
+            )
             self.peak_equity = max(cur_eq, self.day_start_equity, db_peak or 0.0)
 
         row = self.store.fetch_open_position()

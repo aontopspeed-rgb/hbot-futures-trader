@@ -1,8 +1,13 @@
 # Carbon Investment Committee & Pre-Stage-1 Review Package (`AUDIT-002` Brief)
 
-> **วัตถุประสงค์:** แฟ้มสรุปรวมหลักฐานเชิงประจักษ์ทั้งหมดจาก Quant Research Lab (**`EXP-001`–`EXP-022`**, ข้อมูล Binance Futures จริง `5` ปี `2022–2026` + กราฟ `USDC-M` จริง `2.63` ปี + Funding จริง `44,043` รอบ + Black-Swan Crisis Forensic) เพื่อให้ **`Gemini Carbon (High)`** ทำ **Independent Adversarial Review (`AUDIT-002`)** จับผิดหา Selection Bias, Multiple-Testing Bias, Edge Cases และความเสี่ยงฝั่งโค้ด **ก่อนแก้โค้ดแม้แต่บรรทัดเดียวหรือขยับขึ้น Stage 1 (`\$100` เงินจริง)**
+> **วัตถุประสงค์:** แฟ้มสรุปรวมหลักฐานเชิงประจักษ์ทั้งหมดจาก Quant Research Lab (**`EXP-001`–`EXP-022`**, ข้อมูล Binance Futures จริง `5` ปี `2022–2026` + กราฟ `USDC-M` จริง `2.63` ปี + Funding จริง `44,043` รอบ + Black-Swan Crisis Forensic) เพื่อให้ **`Gemini Carbon (High)`** ทำ **Independent Adversarial Review (`AUDIT-002`)** จับผิดหา Selection Bias, Multiple-Testing Bias, Edge Cases และความเสี่ยงฝั่งโค้ด **ก่อนแก้โค้ดแม้แต่บรรทัดเดียวหรือขยับขึ้น Stage 1 (`$100` เงินจริง)**
 >
-> **สถานะระบบสดปัจจุบัน (`hbot-sg-01`):** Stage 0 Binance Demo (`0฿`), `U8_NoADA + Top-2 + 1d Macro Gate + M5a`, `STATIC`, `RULE_ONLY`, `EQUITY_CAP_USD=100.0`, `Risk 1.0%`, `52/52 pytest`, ผ่าน `AUDIT-001` (`CARBON_AUDIT_LOG.md`) — โค้ดใต้ `bot/` **ไม่ถูกแตะเลย** ระหว่างงานวิจัย `EXP-014`–`EXP-022`
+> **สถานะล่าสุด (`AUDIT-002` PASSED & HARDENED — `2027-01-02`):** **`Gemini Carbon (High)`** ตรวจและชี้ขาดครบแล้ว (บันทึกถาวรใน [CARBON_AUDIT_LOG.md](../CARBON_AUDIT_LOG.md)):
+> - **C1 (`U7_USDC R1.5%`, `Floor $70`, `DAILY_LOSS_LIMIT_PCT=0.045`):** **✅ APPROVED** (Stage 1 `$100` & Stage 2 `$300 Floor $210`, NO `BTC`, `1-Slot`)
+> - **C2 (`TP1 Ratio 0%`):** **⏸ DEFERRED** (คง `TP1_CLOSE_RATIO=0.45` ไว้ก่อนจนกว่า Stage 1 จะผ่าน `30–50` ไม้)
+> - **C3 (`M2_BTC_NoDeadChop`):** **❌ REJECTED** (KISS)
+> - **Code Hardening (`BUG-018a..e`):** อุดช่องโหว่ครบ (`ensure_single_asset_mode` + `-4168` fail-closed, `/fapi/v1/income` `FUNDING_FEE` reconcile, `STATS_EPOCH_UTC`, `_FALLBACK_META_USDC`, `90s` restart lookback) + **`56/56 pytest`** + **`EXP-023` Production Engine `4/4 EXACT_MATCH`** + Live Mainnet/Demo `USDC` Smoke Test ผ่านครบ!
+> - **ด่านสุดท้ายก่อนเงินจริง (`AUDIT-003`):** ไม่จูน backtest เพิ่มแล้ว — รอเฉพาะ Stage 0 Demo ครบ **`8–10` ไม้จริง (`EXP-013`)** + 1-min live `USDC` order smoke check ก่อนเปิด `$100 USDC` Mainnet
 
 ---
 
@@ -66,20 +71,11 @@
 - `lab/results/exp020_real_funding_summary.json` — **44,043 Real 5Y 8h Funding Settlements** & Crowded Filter
 - `lab/results/exp021_ranking_btc_hygiene_summary.json` — `6` Ranking Formulas, `BTC` Overlay, Post-SL CD, Session Anatomy
 - `lab/results/exp022_blackswan_rolling_summary.json` — Black-Swan Crisis Forensic (`LUNA/FTX/2023 Chop/YenCrash/Q1-25`), Flash-Gap `25%/50%` SL Shock, Rolling `6M/12M` & `MaxUW`
+- `lab/results/exp023_audit_verification_summary.json` — **`AUDIT-002` Verification**: Production `WalkForwardBacktester` `4/4 EXACT_MATCH` (`U7_USDC R1.5%`, `$100`/`$300`) + Live Mainnet/Demo `U7_USDC` Smoke Test
 
 ---
 
-## 5. คำสั่งพร้อมก๊อปส่งให้ **`Gemini Carbon (High)`** เมื่อพร้อมทำ `AUDIT-002`
+## 5. สถานะการ Audit & ขั้นตอนถัดไป (`AUDIT-003` — Final Cutover)
 
-> สลับโมเดลเป็น **`Gemini Carbon (High)`** แล้วส่งข้อความนี้ได้เลยครับ:
->
-> ```text
-> ช่วยทำ Independent Adversarial Review & Pre-Stage-1 Audit (AUDIT-002) จากแฟ้ม lab/CARBON_REVIEW_PACKAGE.md, EXPERIMENTS.md, CARBON_AUDIT_LOG.md, และไฟล์ JSON ใน lab/results/ (exp014..exp022) พร้อมตรวจโค้ดจริงใน bot/src/hbot/adapters/binance.py, bot/src/hbot/runner.py และ bot/src/hbot/risk.py (แบบ read-only ห้ามแก้โค้ดหรือแตะ .env ก่อนผมอนุมัติ)
->
-> ขอให้ช่วยถล่มจับผิดอย่างตรงไปตรงมา 5 เรื่อง:
-> 1. ประเมิน Multiple-Testing / Selection Bias ของภาพรวม EXP-008..EXP-022 ว่าสูตรไหนแข็งแรงจริง และสูตรไหนเสี่ยง Overfit
-> 2. ชี้ขาดแคนดิเดตทั้ง 3 ข้อ (C1: U7_USDC R1.5% Floor $70, C2: TP1 Ratio 0% BE+100% Trail, C3: M2_BTC_NoDeadChop) — ควร "อนุมัติ / รอก่อน / ตัดทิ้ง" ตัวไหนบ้าง เพราะอะไร
-> 3. ตรวจความพร้อมโค้ด binance.py / runner.py / risk.py สำหรับ Stage 1 ($100 เงินจริง) โดยเฉพาะกรณีใช้ USDC-M (Single-Asset Mode, ISOLATED 5x, balance/fee reconcile, LINKUSDC/AVAXUSDC liquidity risk ตอน Flash-Gap) และกรณีจะทำ TP1 Ratio 0%
-> 4. สรุปพิมพ์เขียว Stage 1 ($100) และ Stage 2 ($300) สุดท้ายที่ปลอดภัยและคมที่สุด พร้อมเกณฑ์ผ่าน Stage 0 Demo (EXP-013)
-> 5. บันทึกคำตัดสินลง CARBON_AUDIT_LOG.md เป็นรหัส AUDIT-002 (หลังผมเห็นชอบ)
-> ```
+- **`AUDIT-002` (`2027-01-02`):** ✅ **เสร็จสมบูรณ์และบันทึกถาวรแล้วใน [CARBON_AUDIT_LOG.md](../CARBON_AUDIT_LOG.md)** (`C1` Approved, `C2` Deferred, `C3` Rejected, `BUG-018a..e` Fixed, `56/56 pytest`, `EXP-023` `4/4 EXACT_MATCH`).
+- **`AUDIT-003` (รอครบ `EXP-013` 8–10 ไม้ Demo):** เมื่อ Stage 0 Demo ครบ `8–10` ไม้จริงและทำ 1-min `USDC` order smoke check แล้ว ให้สลับโมเดลเป็น **`Gemini Carbon (High)`** เพื่อตรวจผล `EXP-013` + อนุมัติ Cutover ขึ้น `$100 USDC` Mainnet (Stage 1) เป็นด่านสุดท้าย!

@@ -91,6 +91,10 @@ def main() -> None:
             prices = {sym: mids.get(sym) for sym in ("BTC", "ETH", "SOL")}
             label = "Testnet" if is_testnet else "Mainnet"
             print(f"[OK]      Binance Futures Public ({label} {s.binance_quote_asset}): {prices}")
+            meta = bpub.fetch_meta()
+            missing_syms = [sym for sym in s.symbols if sym not in meta]
+            if missing_syms:
+                print(f"[ERROR]   Binance Futures Symbols ({s.binance_quote_asset}): unsupported pairs for {missing_syms}")
         except Exception as exc:
             print(f"[ERROR]   Binance Futures Public: {type(exc).__name__}")
 

@@ -79,6 +79,7 @@ class BinanceFuturesAdapter(ExchangeAdapter):
         self._time_offset_ms: int = 0
         self._bnb_price_cache: tuple[float, float] = (0.0, 0.0)
         self._one_way_verified: bool = False
+        self._single_asset_verified: bool = False
         self._sync_time_offset()
 
     def _sync_time_offset(self) -> None:
@@ -219,6 +220,28 @@ class BinanceFuturesAdapter(ExchangeAdapter):
         except BinanceAPIError as exc:
             logger.warning("Could not verify One-Way Mode: %s", exc)
 
+    def ensure_single_asset_mode(self, force: bool = False) -> None:
+        if self._single_asset_verified and not force:
+            return
+        try:
+            mode = self._request("GET", "/fapi/v1/multiAssetsMargin", signed=True)
+        except BinanceAPIError as exc:
+            if exc.status_code == 404 or exc.code in (-1102, -1100):
+                logger.debug("Binance multiAssetsMargin endpoint unavailable (%s); assuming Single-Asset Mode.", exc.code)
+                self._single_asset_verified = True
+                return
+            raise
+
+        if bool(mode.get("multiAssetsMargin", False)):
+            self._request(
+                "POST",
+                "/fapi/v1/multiAssetsMargin",
+                params={"multiAssetsMargin": "false"},
+                signed=True,
+            )
+            logger.info("Switched Binance Futures account to Single-Asset Mode.")
+        self._single_asset_verified = True
+
     def set_isolated_leverage(self, symbol: str, leverage: int) -> None:
         pair = self.public_data.to_pair(symbol)
         try:
@@ -233,9 +256,20 @@ class BinanceFuturesAdapter(ExchangeAdapter):
                 pass  # Already ISOLATED
             elif exc.code == -4168:
                 logger.warning(
-                    "Binance Multi-Assets mode active on %s; ISOLATED margin unavailable, continuing.",
+                    "Binance Multi-Assets mode (-4168) detected on %s; switching to Single-Asset Mode and retrying ISOLATED.",
                     pair,
                 )
+                self.ensure_single_asset_mode(force=True)
+                try:
+                    self._request(
+                        "POST",
+                        "/fapi/v1/marginType",
+                        params={"symbol": pair, "marginType": "ISOLATED"},
+                        signed=True,
+                    )
+                except BinanceAPIError as retry_exc:
+                    if retry_exc.code != -4046:
+                        raise
             else:
                 raise
 
@@ -254,6 +288,7 @@ class BinanceFuturesAdapter(ExchangeAdapter):
         meta = self.get_meta()[signal.symbol]
         pair = self.public_data.to_pair(signal.symbol)
         self.ensure_one_way_mode()
+        self.ensure_single_asset_mode()
         self.set_isolated_leverage(signal.symbol, plan.leverage)
 
         side = "BUY" if signal.side == Side.LONG else "SELL"
@@ -390,6 +425,7 @@ class BinanceFuturesAdapter(ExchangeAdapter):
             fill_px = float(resp.get("avgPrice", 0.0) or 0.0) or float(resp.get("price", 0.0) or signal.entry_price)
         else:
             self.ensure_one_way_mode()
+            self.ensure_single_asset_mode()
             self.set_isolated_leverage(signal.symbol, plan.leverage)
             side = "BUY" if signal.side == Side.LONG else "SELL"
             qty_str = self.format_qty(plan.qty_total, meta)
@@ -639,12 +675,11 @@ class BinanceFuturesAdapter(ExchangeAdapter):
 
     def reconcile_position_fills(self, position: Position, expect_close: bool = False) -> int:
         pair = self.public_data.to_pair(position.symbol)
-        base_ms = (
-            position.order_created_ms
-            if position.order_created_ms > 0
-            else int(position.opened_at.timestamp() * 1000)
-        )
-        start_ms = max(0, base_ms - 5000)
+        opened_ms = int(position.opened_at.timestamp() * 1000)
+        if position.order_created_ms > 0:
+            start_ms = max(0, position.order_created_ms - 5000)
+        else:
+            start_ms = max(0, opened_ms - 90_000)
         max_window_ms = 6 * 86_400 * 1000
 
         def _fetch_trades() -> List[Dict[str, Any]]:
@@ -750,6 +785,79 @@ class BinanceFuturesAdapter(ExchangeAdapter):
             position.exit_qty_sum = exit_q_sum
         elif total_fees_usd > 0:
             position.fees_paid_usd = total_fees_usd
+
+        def _fetch_funding_income() -> List[Dict[str, Any]]:
+            now_ms = int(time.time() * 1000) + self._time_offset_ms + 5000
+            f_start = max(0, opened_ms)
+            if now_ms - f_start <= max_window_ms:
+                resp = self._request(
+                    "GET",
+                    "/fapi/v1/income",
+                    params={
+                        "symbol": pair,
+                        "incomeType": "FUNDING_FEE",
+                        "startTime": f_start,
+                        "limit": 1000,
+                    },
+                    signed=True,
+                )
+                return resp if isinstance(resp, list) else []
+
+            collected: List[Dict[str, Any]] = []
+            seen: set[Any] = set()
+            cursor = f_start
+            while cursor < now_ms:
+                chunk_end = min(cursor + max_window_ms, now_ms)
+                resp = self._request(
+                    "GET",
+                    "/fapi/v1/income",
+                    params={
+                        "symbol": pair,
+                        "incomeType": "FUNDING_FEE",
+                        "startTime": cursor,
+                        "endTime": chunk_end,
+                        "limit": 1000,
+                    },
+                    signed=True,
+                )
+                if isinstance(resp, list):
+                    for item in resp:
+                        tran_id = item.get("tranId")
+                        key = (
+                            ("tranId", tran_id)
+                            if tran_id is not None
+                            else ("f", item.get("time"), item.get("symbol"), item.get("income"))
+                        )
+                        if key in seen:
+                            continue
+                        seen.add(key)
+                        collected.append(item)
+                cursor = chunk_end + 1
+            return collected
+
+        try:
+            income_rows = _fetch_funding_income()
+            matched_funding = 0
+            sum_inc = 0.0
+            for item in income_rows:
+                inc_time = int(item.get("time", 0) or 0)
+                if inc_time < opened_ms:
+                    continue
+                if str(item.get("incomeType", "FUNDING_FEE")).upper() != "FUNDING_FEE":
+                    continue
+                inc_val = float(item.get("income", 0.0) or 0.0)
+                inc_asset = str(item.get("asset", self.quote_asset)).upper()
+                if inc_asset == "BNB":
+                    inc_val *= self._get_bnb_usdt_price()
+                sum_inc += inc_val
+                matched_funding += 1
+            if matched_funding > 0:
+                position.funding_paid_usd = -sum_inc
+        except BinanceAPIError as exc:
+            if exc.status_code == 404 or exc.code in (-1102, -1100):
+                logger.debug("reconcile_position_fills funding income unavailable for %s (%s)", pair, exc.code)
+            else:
+                logger.warning("reconcile_position_fills funding income failed for %s: %s", pair, exc)
 
         return close_count
 

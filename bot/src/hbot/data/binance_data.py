@@ -102,6 +102,28 @@ _FALLBACK_META: Dict[str, AssetMeta] = {
     ),
 }
 
+_FALLBACK_META_USDC: Dict[str, AssetMeta] = {
+    **{k: v for k, v in _FALLBACK_META.items() if k != "DOT"},
+    "AVAX": AssetMeta(
+        symbol="AVAX",
+        sz_decimals=2,
+        max_leverage=20,
+        min_notional=5.0,
+        price_decimals=3,
+        tick_size=0.001,
+        min_qty=0.01,
+    ),
+    "LINK": AssetMeta(
+        symbol="LINK",
+        sz_decimals=2,
+        max_leverage=20,
+        min_notional=5.0,
+        price_decimals=3,
+        tick_size=0.001,
+        min_qty=0.01,
+    ),
+}
+
 
 def decimals_from_step(step_str: str) -> int:
     """Convert Binance filter step strings like '0.001000' or '0.10' into decimal count."""
@@ -197,7 +219,7 @@ class BinanceFuturesPublicData:
                     "Binance fapi returned HTTP 451 (geo-blocked host); using static fallback meta for %s.",
                     self.quote_asset,
                 )
-                return dict(_FALLBACK_META)
+                return dict(_FALLBACK_META_USDC if self.quote_asset == "USDC" else _FALLBACK_META)
             raise
 
         out: Dict[str, AssetMeta] = {}

@@ -32,6 +32,7 @@
 | **`EXP-020`** | 2027-01-02 | **REAL 5Y Historical Funding (`44,043` รอบ `2022–2026`)** แยกฝั่งจ่าย/รับ + Causal Crowded-Trade Filter | **Funding จริงถูกกว่าที่เราตั้งเผื่อ `2x`!** (`U8 R1.0 +$71.4→+$75.2`, **`U7_USDC R1.5 +$216.4→+$232.8 PF 1.26`**, `$300 +$647.9→+$694.6`) \| Crowded Filter `1.5–3bps` แย่ลง, `5bps` ข้ามแค่ `11–12` ไม้ (`n` น้อยเกิน) | ✅ **CONFIRMED SAFETY CUSHION** / ❌ **NO FILTER** |
 | **`EXP-021`** | 2027-01-02 | `Top-2` Ranking Formula (`6` สูตร), `BTC` Macro Weathervane, Post-SL Same-Symbol Cooldown & Session Anatomy (`5Y`) | **สูตร Live `|Spread|×ADX` ชนะสูตรอื่น `~2x`!** \| `SymSL 4–12h` & `BTC DirAlign` แพ้หมด \| ทุก Session (`Asia/EU/US/LateUS`) บวกหมด (`PF 1.07–1.36`) \| `BTC ADX>=15` ช่วยนิดหน่อย (`+$71.4→+$78.9`, `+$216.4→+$244.4`) | ✅ **LOCK LIVE RANK & 24/7** / ⏸ **WATCH `BTC ADX>=15`** |
 | **`EXP-022`** | 2027-01-02 | Black-Swan Crisis Forensic (`LUNA/FTX/2023 Chop/YenCrash/Q1-25`), Flash-Gap `25%/50%` SL Shock & Rolling `6M/12M` Stability (`5Y`) | **ทำเงินช่วงวิกฤตจริง** (`LUNA +21.9%`, `YenCrash +4.6%`, `Q1-25 +20.9%`, `FTX -9.7%` คุมได้) \| **`U7_USDC R1.5%`**: **`Roll12M` บวก `91.8%` (`R45`) / `98.0%` (`R00`)**, **รอด Flash-Gap `50%` ทุกชุด** (ขณะที่ `U8_USDT` ตายชน Floor!) แต่ต้องทน `MaxUW 198–389d` & แพ้ติด `5` เดือนได้ | ✅ **PASS (FINAL PRE-CARBON FORENSIC)** |
+| **`EXP-023`** | 2027-01-02 | Production Engine Exact Parity (`WalkForwardBacktester` + `RiskManager` + `Settings`) & Live Mainnet/Demo `U7_USDC` Read-Only Smoke Suite | **Production Engine ได้ `EXACT_MATCH` (`ΔTrades=0, ΔNet=$0.00`) ครบ `4/4` ชุด** (`5Y fapi` & `2.63Y Real USDC` ที่ `$100` / `$300`) \| Live Mainnet (`39` USDC perps) & Demo (`37` USDC perps) ผ่านครบ + แบ่ง `TP1/TP2` ได้ `7/7` เหรียญที่ `$100 R1.5%` | ✅ **PASS (PRODUCTION PARITY `4/4` — `AUDIT-002` VERIFIED)** |
 
 ---
 
@@ -800,14 +801,36 @@
 
 ---
 
+## `EXP-023` — Production Engine Exact Parity (`U7_USDC R1.5%`) & Live Mainnet/Demo Read-Only Smoke Suite
+- **วันที่:** 2027-01-02 | **คำตัดสิน:** ✅ **PASS (`4/4 EXACT_MATCH` + Live Mainnet & Demo `U7_USDC` Smoke Passed — หลักฐานปิดงาน `AUDIT-002`)**
+- **สมมติฐาน:** หลัง `AUDIT-002` อนุมัติพิมพ์เขียว **`U7_USDC R1.5%`** (`Floor \$70` / `\$210`, `DAILY_LOSS_LIMIT_PCT=0.045`, `TP1 45%`, `Trail 2.3x`) และอุดช่องโหว่ `BUG-018a..e` แล้ว ต้องพิสูจน์ว่าโค้ด **Production จริง** (`WalkForwardBacktester` + `RiskManager` + `Settings` + `BinanceFuturesPublicData(quote_asset="USDC")`) ให้ผลตรงกับแล็บ `EXP-016` / `EXP-017` ทุกทศนิยม และดึงสเปก/กราฟสดของ `U7_USDC` ได้จริงทั้ง Mainnet และ Demo
+- **กติกาเทส:** รันด้วย [lab/exp023_audit_verification_suite.py](lab/exp023_audit_verification_suite.py), ไฟล์ผลถาวร: [lab/results/exp023_audit_verification_summary.json](lab/results/exp023_audit_verification_summary.json)
+
+### ตาราง A: Production `WalkForwardBacktester` vs Research Lab (`EXP-016` / `EXP-017`) — `effective_fee_profile() == (0.0, 0.0004, 1.5)`
+
+| ชุดทดสอบ (`U7_USDC`, `R1.5%`, `DailyLim 4.5%`, `TP1 45%`) | Production Engine (`Trades / Net / PF / MaxDD / MinEq`) | Research Ref | `ΔTrades / ΔNet` | สถานะ Parity |
+|---|---:|---:|---:|:---:|
+| **`5Y fapi` Stage 1 (`\$100`, Floor `\$70`)** | `605t` / **`+$216.36`** / `PF 1.24` / `DD 19.57%` / `Min $94.50` (`5/5` ปีบวก) | `605t` / `+$216.36` (`EXP-016`) | **`0 / $0.00`** | **✅ `EXACT_MATCH`** |
+| **`5Y fapi` Stage 2 (`\$300`, Floor `\$210`)** | `605t` / **`+$647.94`** / `PF 1.24` / `DD 19.59%` / `Min $283.26` (`5/5` ปีบวก) | `605t` / `+$647.94` (`EXP-016_Ref`) | **`0 / $0.00`** | **✅ `EXACT_MATCH`** |
+| **`2.63Y Real USDC` Stage 1 (`\$100`, Floor `\$70`)** | `310t` / **`+$156.66`** / `PF 1.32` / `DD 14.63%` / `Min $95.86` | `310t` / `+$156.66` (`EXP-017`) | **`0 / $0.00`** | **✅ `EXACT_MATCH`** |
+| **`2.63Y Real USDC` Stage 2 (`\$300`, Floor `\$210`)** | `310t` / **`+$470.95`** / `PF 1.32` / `DD 14.59%` / `Min $287.27` | `310t` / `+$470.95` (`EXP-017`) | **`0 / $0.00`** | **✅ `EXACT_MATCH`** |
+
+### ตาราง B: Live Read-Only Public Smoke Test (`BinanceFuturesPublicData(quote_asset="USDC")`)
+- **Mainnet (`https://fapi.binance.com`):** พบ `39` สัญญา `USDC` perpetuals, ครบ `7/7` เหรียญ `U7_USDC`, ไม่มี `DOT`, `AVAX` (`sz_decimals=2, min_qty=0.01`), `LINK` (`min_notional=\$5.0`), Mark Price & Funding ครบทุกตัว (**`passed=True`**)
+- **Unified Demo (`https://demo-fapi.binance.com`):** พบ `37` สัญญา `USDC` perpetuals, ครบ `7/7` เหรียญ `U7_USDC`, สเปก `AVAX`/`LINK` ตรงกับ Mainnet (**`passed=True`**)
+- **Live 1-Cycle Mainnet `USDC` Scanner & Sizing Check (`2027-01-02T05:59:59.999Z`):** Synchronized closed bar ตรงกันครบ 7 เหรียญ, `Top-2` Gate ทำงานปกติ (`['BNB', 'XRP']`), และ `RiskManager` แบ่ง `TP1/TP2` ได้ถูกต้องครบ **`7/7` เหรียญ** บนทุน `\$100 R1.5%` (เช่น `AVAX: 14.06 = 6.32 + 7.74`, `LINK: 10.57 = 4.75 + 5.82`, `ETH: 0.049 = 0.022 + 0.027`)
+
+---
+
 ## คิวทดลองถัดไป (Experiment Backlog)
 
 | ID | สถานะ | โจทย์ที่รอทดสอบ |
 |---|---|---|
-| **`EXP-013`** | ⏳ Queued | **Live Stage 0 Demo vs Backtest Audit** (หลังครบ 5–10 ไม้จริง): เทียบอัตราแมตช์ `GTX` (ระวัง Adverse Selection จาก `EXP-016`), ไส้เทียน Futures จริง, Slippage และ Fee จาก `userTrades` |
-| **`EXP-014`–`022`** | ✅ **Done** | **ปิดเล่มงานวิจัยเต็มระบบ 9 งาน (`EXP-014`..`EXP-022`) ครบทุกมิติแล้ว!** ดูแฟ้มสรุปส่งตรวจ **[lab/CARBON_REVIEW_PACKAGE.md](lab/CARBON_REVIEW_PACKAGE.md)** |
-| **`AUDIT-002`** | ⏳ **Ready Now** | **ส่งแฟ้ม [lab/CARBON_REVIEW_PACKAGE.md](lab/CARBON_REVIEW_PACKAGE.md) ให้ `Gemini Carbon (High)` ตรวจวิจารณ์สรุป (Red-Team Research + Pre-Stage-1 Code Audit)** |
-| **`EXP-023`** | ⏳ Future | **Re-Test `TradFi` (`XAG, CL, NVDA`) เมื่อมีประวัติ `>= 18 เดือน`** (ต่อยอดจาก `EXP-012`) |
+| **`EXP-013`** | ⏳ **Active Gate** | **Live Stage 0 Demo vs Backtest Audit** (เป้า **`8–10` ไม้จริง**, `2–4` สัปดาห์): ตรวจอัตราแมตช์ `GTX >= 70%`, lifecycle ครบ, และยอด `userTrades` + `FUNDING_FEE` ใน Supabase ตรงกับ Binance Demo `100%` |
+| **`EXP-014`–`023`** | ✅ **Done** | **ปิดเล่มงานวิจัยเต็มระบบ + Production `USDC` Exact Parity `4/4` ครบแล้ว!** ดู [lab/CARBON_REVIEW_PACKAGE.md](lab/CARBON_REVIEW_PACKAGE.md) และ [CARBON_AUDIT_LOG.md](CARBON_AUDIT_LOG.md) |
+| **`AUDIT-002`** | ✅ **Passed & Hardened** | **`Gemini Carbon (High)` ชี้ขาดครบ:** อนุมัติ **`C1` (`U7_USDC R1.5%`)**, พัก **`C2` (`TP1 Ratio 0%`)**, ตัดทิ้ง **`C3` (`M2_BTC`)** + ปิด `BUG-018a..e` + `56/56 pytest` + `EXP-023` |
+| **`AUDIT-003`** | ⏳ **Pending `EXP-013`** | **Final Mainnet Cutover Go/No-Go** (`Gemini Carbon (High)`): ตรวจผล `EXP-013` (`8–10` ไม้ Demo) + 1-min live `USDC` order smoke check ก่อนเปิด `\$100 USDC` Mainnet |
+| **`EXP-024`** | ⏳ Future | **Re-Test `TradFi` (`XAG, CL, NVDA`) เมื่อมีประวัติ `>= 18 เดือน`** (ต่อยอดจาก `EXP-012`) และทบทวน `TP1 Ratio 0%` หลัง Stage 1 ผ่าน `30–50` ไม้จริง |
 
 ---
 

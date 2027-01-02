@@ -328,35 +328,27 @@ class SupabaseStore:
             logger.warning("fetch_open_position failed: %s", exc)
             return None
 
-    def fetch_recent_trades(self, limit: int = 50) -> List[Dict[str, Any]]:
+    def fetch_recent_trades(self, limit: int = 50, since_iso: Optional[str] = None) -> List[Dict[str, Any]]:
         if not self.enabled:
             return []
         try:
-            resp = (
-                self.client.table("trades")
-                .select("*")
-                .eq("owner_id", self.owner_id)
-                .order("closed_at", desc=True)
-                .limit(limit)
-                .execute()
-            )
+            q = self.client.table("trades").select("*").eq("owner_id", self.owner_id)
+            if since_iso and since_iso.strip():
+                q = q.gte("closed_at", since_iso.strip())
+            resp = q.order("closed_at", desc=True).limit(limit).execute()
             return list(reversed(resp.data or []))
         except Exception as exc:
             logger.warning("fetch_recent_trades failed: %s", exc)
             return []
 
-    def fetch_peak_equity(self) -> Optional[float]:
+    def fetch_peak_equity(self, since_iso: Optional[str] = None) -> Optional[float]:
         if not self.enabled:
             return None
         try:
-            resp = (
-                self.client.table("equity_snapshots")
-                .select("equity_usd")
-                .eq("owner_id", self.owner_id)
-                .order("equity_usd", desc=True)
-                .limit(1)
-                .execute()
-            )
+            q = self.client.table("equity_snapshots").select("equity_usd").eq("owner_id", self.owner_id)
+            if since_iso and since_iso.strip():
+                q = q.gte("recorded_at", since_iso.strip())
+            resp = q.order("equity_usd", desc=True).limit(1).execute()
             if resp.data:
                 return float(resp.data[0]["equity_usd"])
             return None

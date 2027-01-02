@@ -19,8 +19,9 @@
 - `exp020_real_5y_funding_study.py` — สคริปต์วิจัย `EXP-020` ดึงและจำลอง **Funding Rate จริง 5 ปี (`44,043` รอบ `8h`)** แยกฝั่งจ่าย/รับ (`LONG` vs `SHORT`) + ตัวกรองตลาด Crowded (`1.5–8.0 bps`)
 - `exp021_ranking_btc_regime_hygiene.py` — สคริปต์วิจัย `EXP-021` เทียบ `6` สูตรจัดอันดับ `Top-2`, ตัวช่วยอ่านทิศ `BTC` (`DirAlign / NoDeadChop / PanicHalf`), Post-SL Same-Symbol Cooldown (`4h–12h`) และสถิติราย Session `24/7`
 - `exp022_blackswan_rolling_forensic.py` — สคริปต์วิจัยปิดเล่ม `EXP-022` ผ่าตัด `5` ช่วงวิกฤตประวัติศาสตร์ (`LUNA/FTX/2023 Chop/YenCrash/Q1-25`), Flash-Crash Gap-Through-SL Shock (`25%/50%`), Rolling `6M/12M` Stability และระยะเวลาดำน้ำ (`MaxUW`)
-- `CARBON_REVIEW_PACKAGE.md` — **แฟ้มสรุปรวมงานวิจัย `EXP-001`–`EXP-022` สำหรับส่งให้ `Gemini Carbon (High)` ทำ Adversarial Review & `AUDIT-002`** ก่อนขึ้น Stage 1 (`$100`)
-- `results/` — คลังผลเทสสรุปถาวรและปฏิทินทางการที่นำขึ้น Git (`exp009_summary.json`, `exp010_summary.json`, `exp011_summary.json`, `exp012_tradfi_summary.json`, `exp014_multislot_summary.json`, `exp015_summary.json`, `exp016_summary.json`, `exp017_usdc_real_summary.json`, `exp018_exit_ratio0_summary.json`, `exp019_risk_throttle_summary.json`, `exp020_real_funding_summary.json`, `exp021_ranking_btc_hygiene_summary.json`, `exp022_blackswan_rolling_summary.json`, `us_macro_calendar_2022_2026.json`) เพื่อแชร์ครบข้าม Mac Local ↔ Cloud
+- `exp023_audit_verification_suite.py` — สคริปต์ยืนยันผลปิดงาน `AUDIT-002`: ทดสอบ **Production `WalkForwardBacktester` Exact Parity (`4/4 EXACT_MATCH`)** บนพิมพ์เขียว `U7_USDC R1.5%` (`$100` / `$300`) + Live Read-Only Public Smoke Test บน Mainnet และ Demo `USDC-M`
+- `CARBON_REVIEW_PACKAGE.md` — **แฟ้มสรุปรวมงานวิจัย `EXP-001`–`EXP-023` พร้อมคำตัดสิน `AUDIT-002` จาก `Gemini Carbon (High)`** (`C1` Approved, `C2` Deferred, `C3` Rejected, `BUG-018a..e` Fixed)
+- `results/` — คลังผลเทสสรุปถาวรและปฏิทินทางการที่นำขึ้น Git (`exp009_summary.json`..`exp022_blackswan_rolling_summary.json`, `exp023_audit_verification_summary.json`, `us_macro_calendar_2022_2026.json`) เพื่อแชร์ครบข้าม Mac Local ↔ Cloud
 
 ## วิธีใช้งาน (Mac Local หรือ Cloud)
 
@@ -74,6 +75,9 @@ PYTHONUNBUFFERED=1 bot/.venv/bin/python -m lab.exp021_ranking_btc_regime_hygiene
 
 # รัน EXP-022 ผ่าตัดวิกฤต Black-Swan, Flash-Gap SL Shock & Rolling 6M/12M Stability
 PYTHONUNBUFFERED=1 bot/.venv/bin/python -m lab.exp022_blackswan_rolling_forensic
+
+# รัน EXP-023 ยืนยัน Production Engine Exact Parity (U7_USDC R1.5%) + Live Mainnet/Demo USDC Smoke Test
+PYTHONPATH=bot/src:. PYTHONUNBUFFERED=1 bot/.venv/bin/python lab/exp023_audit_verification_suite.py
 ```
 
 > **หมายเหตุ:** ไฟล์แคชเก็บไว้ใน `bot/data/cache/` และผลลัพธ์ JSON ดิบเก็บใน `lab/output/` (ทั้งคู่ถูก `.gitignore`) ส่วนผลสรุปถาวรและปฏิทินทางการเก็บใน `lab/results/` (ขึ้น Git เพื่อให้ทั้ง Mac Local และ Cloud ใช้งานร่วมกันได้) — หลังจบการทดลองแต่ละรอบให้สรุปผลลง [EXPERIMENTS.md](../EXPERIMENTS.md) เสมอ

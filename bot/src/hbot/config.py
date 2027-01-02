@@ -119,6 +119,10 @@ class Settings(BaseSettings):
     supabase_service_role_key: str = ""
     bot_owner_id: str = ""
     bot_instance: str = "primary"
+    stats_epoch_utc: str = Field(
+        default="",
+        validation_alias=AliasChoices("stats_epoch_utc", "STATS_EPOCH_UTC"),
+    )
 
     # Telegram notifications
     telegram_bot_token: str = ""

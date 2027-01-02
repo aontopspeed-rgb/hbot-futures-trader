@@ -1058,3 +1058,325 @@ def test_binance_adapter_and_public_data_transport_retry(monkeypatch: pytest.Mon
     assert created_pub[0].closed is True
     assert created_pub[1].calls == 1
 
+
+def test_single_asset_mode_enforced_and_4168_blocks_silent_cross_margin() -> None:
+    from hbot.adapters.binance import BinanceAPIError
+
+    # Case A: Multi-Assets mode active -> switched to Single-Asset before placing maker order
+    calls_a: List[Tuple[str, str, Dict[str, str]]] = []
+
+    def handler_a(request: httpx.Request) -> httpx.Response:
+        parsed = urlparse(str(request.url))
+        qs = {k: v[0] for k, v in parse_qs(parsed.query, keep_blank_values=True).items()}
+        calls_a.append((request.method, parsed.path, qs))
+        if parsed.path == "/fapi/v1/positionSide/dual":
+            return httpx.Response(200, json={"dualSidePosition": False})
+        if parsed.path == "/fapi/v1/multiAssetsMargin" and request.method == "GET":
+            return httpx.Response(200, json={"multiAssetsMargin": True})
+        if parsed.path == "/fapi/v1/multiAssetsMargin" and request.method == "POST":
+            assert qs["multiAssetsMargin"] == "false"
+            return httpx.Response(200, json={"code": 200, "msg": "success"})
+        if parsed.path == "/fapi/v1/marginType":
+            return httpx.Response(200, json={"code": 200, "msg": "success"})
+        if parsed.path == "/fapi/v1/leverage":
+            return httpx.Response(200, json={"leverage": 5})
+        if parsed.path == "/fapi/v1/order" and request.method == "POST":
+            return httpx.Response(200, json={"orderId": 12345, "status": "NEW", "executedQty": "0", "price": "2500.00"})
+        return httpx.Response(404, json={"code": -1, "msg": parsed.path})
+
+    pub = BinanceFuturesPublicData(testnet=True, quote_asset="USDC")
+    pub.get_server_time_ms = lambda: 1_700_000_000_000  # type: ignore[method-assign]
+    pub.fetch_meta = _make_meta_map  # type: ignore[method-assign]
+    adapter_a = BinanceFuturesAdapter(
+        _make_settings(binance_quote_asset="USDC"),
+        testnet=True,
+        public_data=pub,
+        client=httpx.Client(transport=httpx.MockTransport(handler_a)),
+    )
+    sig = Signal(
+        symbol="ETH",
+        side=Side.LONG,
+        strategy="h1_pullback_cta",
+        regime=Regime.TRENDING_UP,
+        entry_type=EntryType.MAKER_LIMIT,
+        entry_price=2500.0,
+        stop_loss=2460.0,
+        tp1_price=2572.0,
+        tp2_price=2680.0,
+        score=1.0,
+        reason="single_asset_test",
+        timestamp_ms=0,
+    )
+    plan = PositionSizePlan("ETH", Side.LONG, 0.025, 0.011, 0.014, 62.5, 12.5, 1.0, 0.016, 5)
+    resp = adapter_a.place_maker_entry_order(sig, plan)
+    assert resp["orderId"] == 12345
+    assert adapter_a._single_asset_verified is True
+    assert any(m == "POST" and p == "/fapi/v1/multiAssetsMargin" for m, p, _ in calls_a)
+
+    # Case B: -4168 on marginType -> force switch fails (-4171) -> MUST raise (no silent Cross Margin)
+    def handler_b(request: httpx.Request) -> httpx.Response:
+        parsed = urlparse(str(request.url))
+        if parsed.path == "/fapi/v1/marginType":
+            return httpx.Response(400, json={"code": -4168, "msg": "Multi-Assets mode does not support ISOLATED"})
+        if parsed.path == "/fapi/v1/multiAssetsMargin" and request.method == "GET":
+            return httpx.Response(200, json={"multiAssetsMargin": True})
+        if parsed.path == "/fapi/v1/multiAssetsMargin" and request.method == "POST":
+            return httpx.Response(400, json={"code": -4171, "msg": "Open orders or positions exist"})
+        return httpx.Response(404, json={"code": -1, "msg": parsed.path})
+
+    adapter_b = BinanceFuturesAdapter(
+        _make_settings(binance_quote_asset="USDC"),
+        testnet=True,
+        public_data=pub,
+        client=httpx.Client(transport=httpx.MockTransport(handler_b)),
+    )
+    with pytest.raises(BinanceAPIError) as exc_info:
+        adapter_b.set_isolated_leverage("ETH", 5)
+    assert exc_info.value.code == -4171
+
+    # Case C: -4168 -> force switch succeeds -> retry ISOLATED succeeds -> leverage set
+    state_c = {"margin_calls": 0, "multi_asset": True}
+
+    def handler_c(request: httpx.Request) -> httpx.Response:
+        parsed = urlparse(str(request.url))
+        if parsed.path == "/fapi/v1/marginType":
+            state_c["margin_calls"] += 1
+            if state_c["margin_calls"] == 1:
+                return httpx.Response(400, json={"code": -4168, "msg": "Multi-Assets mode"})
+            assert state_c["multi_asset"] is False
+            return httpx.Response(200, json={"code": 200, "msg": "success"})
+        if parsed.path == "/fapi/v1/multiAssetsMargin" and request.method == "GET":
+            return httpx.Response(200, json={"multiAssetsMargin": state_c["multi_asset"]})
+        if parsed.path == "/fapi/v1/multiAssetsMargin" and request.method == "POST":
+            state_c["multi_asset"] = False
+            return httpx.Response(200, json={"code": 200, "msg": "success"})
+        if parsed.path == "/fapi/v1/leverage":
+            return httpx.Response(200, json={"leverage": 5})
+        return httpx.Response(404, json={"code": -1, "msg": parsed.path})
+
+    adapter_c = BinanceFuturesAdapter(
+        _make_settings(binance_quote_asset="USDC"),
+        testnet=True,
+        public_data=pub,
+        client=httpx.Client(transport=httpx.MockTransport(handler_c)),
+    )
+    adapter_c.set_isolated_leverage("ETH", 5)
+    assert state_c["margin_calls"] == 2
+    assert state_c["multi_asset"] is False
+
+
+def test_reconcile_position_fills_funding_income_and_90s_restart_pad() -> None:
+    ut_calls: List[Dict[str, str]] = []
+    inc_calls: List[Dict[str, str]] = []
+    now = datetime.now(timezone.utc)
+    opened_at = now - timedelta(days=10)
+    opened_ms = int(opened_at.timestamp() * 1000)
+    max_window_ms = 6 * 86_400 * 1000
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        parsed = urlparse(str(request.url))
+        qs = {k: v[0] for k, v in parse_qs(parsed.query, keep_blank_values=True).items()}
+        if parsed.path == "/fapi/v1/userTrades":
+            ut_calls.append(qs)
+            assert int(qs["endTime"]) - int(qs["startTime"]) <= max_window_ms
+            if len(ut_calls) == 1:
+                return httpx.Response(200, json=[
+                    {"id": 201, "side": "BUY", "qty": "0.020", "price": "2500.0", "realizedPnl": "0", "commission": "0.000", "commissionAsset": "USDC"},
+                ])
+            return httpx.Response(200, json=[
+                {"id": 202, "side": "SELL", "qty": "0.020", "price": "2600.0", "realizedPnl": "2.00", "commission": "0.0208", "commissionAsset": "USDC"},
+            ])
+        if parsed.path == "/fapi/v1/income":
+            inc_calls.append(qs)
+            assert qs["incomeType"] == "FUNDING_FEE"
+            assert int(qs["endTime"]) - int(qs["startTime"]) <= max_window_ms
+            if len(inc_calls) == 1:
+                return httpx.Response(200, json=[
+                    # Older than opened_ms -> must be ignored
+                    {"tranId": 10, "symbol": "ETHUSDC", "incomeType": "FUNDING_FEE", "income": "-0.50", "asset": "USDC", "time": opened_ms - 1000},
+                    # Paid 0.08 funding while open
+                    {"tranId": 11, "symbol": "ETHUSDC", "incomeType": "FUNDING_FEE", "income": "-0.08", "asset": "USDC", "time": opened_ms + 28_800_000},
+                ])
+            return httpx.Response(200, json=[
+                # Duplicate tranId=11 on boundary -> must be deduplicated
+                {"tranId": 11, "symbol": "ETHUSDC", "incomeType": "FUNDING_FEE", "income": "-0.08", "asset": "USDC", "time": opened_ms + 28_800_000},
+                # Received +0.03 funding rebate -> net funding paid = 0.05
+                {"tranId": 12, "symbol": "ETHUSDC", "incomeType": "FUNDING_FEE", "income": "0.03", "asset": "USDC", "time": opened_ms + 7 * 86_400_000},
+            ])
+        return httpx.Response(404, json={"code": -1, "msg": parsed.path})
+
+    pub = BinanceFuturesPublicData(testnet=True, quote_asset="USDC")
+    pub.get_server_time_ms = lambda: int(now.timestamp() * 1000)  # type: ignore[method-assign]
+    adapter = BinanceFuturesAdapter(
+        _make_settings(binance_quote_asset="USDC"),
+        testnet=True,
+        public_data=pub,
+        client=httpx.Client(transport=httpx.MockTransport(handler)),
+    )
+    pos = Position(
+        symbol="ETH",
+        side=Side.LONG,
+        strategy="h1_pullback_cta",
+        ai_mode="RULE_ONLY",  # type: ignore[arg-type]
+        regime=Regime.TRENDING_UP,
+        entry_type=EntryType.MAKER_LIMIT,
+        entry_price=2500.0,
+        qty_initial=0.020,
+        qty_remaining=0.020,
+        notional_usd=50.0,
+        margin_usd=10.0,
+        leverage=5,
+        stop_loss=2450.0,
+        tp1_price=2590.0,
+        tp2_price=2800.0,
+        opened_at=opened_at,
+        time_stop_at=now + timedelta(hours=1),
+        order_created_ms=0,
+    )
+    close_cnt = adapter.reconcile_position_fills(pos, expect_close=True)
+    assert close_cnt == 1
+    assert len(ut_calls) == 2
+    assert int(ut_calls[0]["startTime"]) == opened_ms - 90_000
+    assert len(inc_calls) == 2
+    assert int(inc_calls[0]["startTime"]) == opened_ms
+    assert pos.realized_gross_pnl == pytest.approx(2.00)
+    assert pos.fees_paid_usd == pytest.approx(0.0208)
+    assert pos.funding_paid_usd == pytest.approx(0.05)
+
+
+def test_stats_epoch_utc_isolates_stage_cutover_state() -> None:
+    from hbot.adaptive.bandit import StrategyBanditAllocator
+    from hbot.integrations.supabase_store import SupabaseStore
+
+    # Part 1: Verify runner._restore_state_from_store forwards STATS_EPOCH_UTC and isolates peak/streak/daily PnL
+    epoch = "2027-01-02T00:00:00+00:00"
+    seen_since: Dict[str, Any] = {}
+
+    class _EpochStore(_DummyStore):
+        enabled = True
+
+        def fetch_recent_trades(self, limit: int = 500, since_iso: Any = None) -> List[Any]:
+            seen_since["trades"] = since_iso
+            all_rows = [
+                {"strategy": "h1_pullback_cta", "net_pnl": -1.5, "closed_at": "2027-01-01T10:00:00+00:00"},
+                {"strategy": "h1_pullback_cta", "net_pnl": -1.5, "closed_at": "2027-01-01T12:00:00+00:00"},
+                {"strategy": "h1_pullback_cta", "net_pnl": -1.5, "closed_at": "2027-01-01T14:00:00+00:00"},
+                {"strategy": "h1_pullback_cta", "net_pnl": 2.25, "closed_at": "2027-01-02T03:00:00+00:00"},
+            ]
+            if since_iso:
+                return [r for r in all_rows if r["closed_at"] >= since_iso]
+            return all_rows
+
+        def fetch_peak_equity(self, since_iso: Any = None) -> Any:
+            seen_since["peak"] = since_iso
+            return 102.25 if since_iso else 5010.0
+
+        def fetch_open_position(self) -> Any:
+            return None
+
+    class _StubEqAdapter:
+        def get_equity(self) -> float:
+            return 102.25
+
+    settings = _make_settings(
+        exchange_mode="mainnet",
+        binance_quote_asset="USDC",
+        equity_cap_usd=0.0,
+        stats_epoch_utc=epoch,
+    )
+    runner = TradingBotRunner.__new__(TradingBotRunner)
+    runner.settings = settings
+    runner.adapter = _StubEqAdapter()  # type: ignore[assignment]
+    runner.store = _EpochStore()  # type: ignore[assignment]
+    runner.bandit = StrategyBanditAllocator()
+    runner.day_key = "2027-01-02"
+    runner.active_position = None
+    runner.consec_losses = 0
+    runner.cooldown_until = None
+    runner.cumulative_net_pnl = 0.0
+
+    runner._restore_state_from_store()
+    assert seen_since == {"trades": epoch, "peak": epoch}
+    assert runner.peak_equity == pytest.approx(102.25)
+    assert runner.consec_losses == 0
+    assert runner.cooldown_until is None
+    assert runner.daily_pnl == pytest.approx(2.25)
+    assert runner.cumulative_net_pnl == pytest.approx(2.25)
+
+    # Part 2: Verify SupabaseStore query builder applies .gte() only when since_iso is non-empty
+    gte_filters: List[Tuple[str, str, str]] = []
+
+    class _FakeResp:
+        def __init__(self, data: Any) -> None:
+            self.data = data
+
+    class _FakeQuery:
+        def __init__(self, table_name: str) -> None:
+            self.table_name = table_name
+
+        def select(self, *_a: Any) -> "_FakeQuery":
+            return self
+
+        def eq(self, *_a: Any) -> "_FakeQuery":
+            return self
+
+        def gte(self, col: str, val: str) -> "_FakeQuery":
+            gte_filters.append((self.table_name, col, val))
+            return self
+
+        def order(self, *_a: Any, **_kw: Any) -> "_FakeQuery":
+            return self
+
+        def limit(self, *_a: Any) -> "_FakeQuery":
+            return self
+
+        def execute(self) -> _FakeResp:
+            if self.table_name == "equity_snapshots":
+                return _FakeResp([{"equity_usd": 102.25}])
+            return _FakeResp([{"net_pnl": 2.25}])
+
+    class _FakeClient:
+        def table(self, name: str) -> _FakeQuery:
+            return _FakeQuery(name)
+
+    store = SupabaseStore.__new__(SupabaseStore)
+    store.settings = settings
+    store.owner_id = "owner-1"
+    store.client = _FakeClient()
+
+    assert store.fetch_recent_trades(limit=50, since_iso=epoch) == [{"net_pnl": 2.25}]
+    assert store.fetch_peak_equity(since_iso=epoch) == pytest.approx(102.25)
+    assert gte_filters == [
+        ("trades", "closed_at", epoch),
+        ("equity_snapshots", "recorded_at", epoch),
+    ]
+    gte_filters.clear()
+    store.fetch_recent_trades(limit=50)
+    store.fetch_peak_equity()
+    assert gte_filters == []
+
+
+def test_binance_public_data_fallback_meta_usdc_specs(monkeypatch: pytest.MonkeyPatch) -> None:
+    def raise_451(url: str, params: Any = None) -> Any:
+        req = httpx.Request("GET", url)
+        resp = httpx.Response(451, request=req)
+        raise httpx.HTTPStatusError("451 geo-blocked", request=req, response=resp)
+
+    pub_usdc = BinanceFuturesPublicData(testnet=False, quote_asset="USDC")
+    monkeypatch.setattr(pub_usdc, "_get_json", raise_451)
+    meta_usdc = pub_usdc.fetch_meta()
+    assert "DOT" not in meta_usdc
+    for sym in ("ETH", "SOL", "BNB", "AVAX", "LINK", "DOGE", "XRP"):
+        assert sym in meta_usdc
+    assert meta_usdc["AVAX"].sz_decimals == 2
+    assert meta_usdc["AVAX"].min_qty == pytest.approx(0.01)
+    assert meta_usdc["LINK"].min_notional == pytest.approx(5.0)
+
+    pub_usdt = BinanceFuturesPublicData(testnet=False, quote_asset="USDT")
+    monkeypatch.setattr(pub_usdt, "_get_json", raise_451)
+    meta_usdt = pub_usdt.fetch_meta()
+    assert "DOT" in meta_usdt
+    assert meta_usdt["AVAX"].sz_decimals == 0
+    assert meta_usdt["LINK"].min_notional == pytest.approx(20.0)
+
+
