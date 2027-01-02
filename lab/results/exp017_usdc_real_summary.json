@@ -1,0 +1,1998 @@
+{
+  "experiment": "EXP-017",
+  "date": "2027-01-02",
+  "window_start": "2024-05-15",
+  "window_end": "2027-01-01",
+  "live_usdc_slip_100_bps": {
+    "ETH": 1.68,
+    "SOL": 2.37,
+    "BNB": 1.84,
+    "AVAX": 3.38,
+    "LINK": 3.83,
+    "DOGE": 2.65,
+    "XRP": 2.2
+  },
+  "live_usdc_slip_300_bps": {
+    "ETH": 1.93,
+    "SOL": 2.37,
+    "BNB": 2.02,
+    "AVAX": 3.38,
+    "LINK": 4.61,
+    "DOGE": 3.14,
+    "XRP": 2.48
+  },
+  "part_a_microstructure": [
+    {
+      "symbol": "ETH",
+      "usdt": {
+        "pair": "ETHUSDT",
+        "onboard_date": "2019-11-27",
+        "vol_24h_musd": 7426.47,
+        "spread_bps": 0.07,
+        "top_book_min_usd": 121915.0,
+        "depth_5bps_min_usd": 256828.0,
+        "depth_10bps_min_usd": 256828.0,
+        "impact_250_bps": 0.03,
+        "impact_750_bps": 0.03,
+        "step_size": 0.001,
+        "min_notional": 20.0
+      },
+      "usdc": {
+        "pair": "ETHUSDC",
+        "onboard_date": "2024-01-03",
+        "vol_24h_musd": 1760.68,
+        "spread_bps": 0.07,
+        "top_book_min_usd": 52.0,
+        "depth_5bps_min_usd": 8491.0,
+        "depth_10bps_min_usd": 8491.0,
+        "impact_250_bps": 0.18,
+        "impact_750_bps": 0.43,
+        "step_size": 0.001,
+        "min_notional": 20.0
+      },
+      "vol_ratio_usdc_pct": 23.71,
+      "spread_diff_bps": 0.0
+    },
+    {
+      "symbol": "SOL",
+      "usdt": {
+        "pair": "SOLUSDT",
+        "onboard_date": "2020-09-14",
+        "vol_24h_musd": 1061.31,
+        "spread_bps": 1.75,
+        "top_book_min_usd": 101681.0,
+        "depth_5bps_min_usd": 488529.0,
+        "depth_10bps_min_usd": 797654.0,
+        "impact_250_bps": 0.87,
+        "impact_750_bps": 0.87,
+        "step_size": 0.01,
+        "min_notional": 5.0
+      },
+      "usdc": {
+        "pair": "SOLUSDC",
+        "onboard_date": "2024-01-03",
+        "vol_24h_musd": 130.58,
+        "spread_bps": 1.75,
+        "top_book_min_usd": 8051.0,
+        "depth_5bps_min_usd": 29773.0,
+        "depth_10bps_min_usd": 111754.0,
+        "impact_250_bps": 0.87,
+        "impact_750_bps": 0.87,
+        "step_size": 0.01,
+        "min_notional": 5.0
+      },
+      "vol_ratio_usdc_pct": 12.3,
+      "spread_diff_bps": 0.0
+    },
+    {
+      "symbol": "BNB",
+      "usdt": {
+        "pair": "BNBUSDT",
+        "onboard_date": "2020-02-10",
+        "vol_24h_musd": 193.02,
+        "spread_bps": 0.22,
+        "top_book_min_usd": 3213.0,
+        "depth_5bps_min_usd": 88521.0,
+        "depth_10bps_min_usd": 88521.0,
+        "impact_250_bps": 0.11,
+        "impact_750_bps": 0.11,
+        "step_size": 0.01,
+        "min_notional": 5.0
+      },
+      "usdc": {
+        "pair": "BNBUSDC",
+        "onboard_date": "2024-01-03",
+        "vol_24h_musd": 32.87,
+        "spread_bps": 0.22,
+        "top_book_min_usd": 103.0,
+        "depth_5bps_min_usd": 5560.0,
+        "depth_10bps_min_usd": 5560.0,
+        "impact_250_bps": 0.34,
+        "impact_750_bps": 0.52,
+        "step_size": 0.01,
+        "min_notional": 5.0
+      },
+      "vol_ratio_usdc_pct": 17.03,
+      "spread_diff_bps": 0.0
+    },
+    {
+      "symbol": "AVAX",
+      "usdt": {
+        "pair": "AVAXUSDT",
+        "onboard_date": "2020-09-23",
+        "vol_24h_musd": 68.43,
+        "spread_bps": 1.88,
+        "top_book_min_usd": 4527.0,
+        "depth_5bps_min_usd": 31460.0,
+        "depth_10bps_min_usd": 81842.0,
+        "impact_250_bps": 0.94,
+        "impact_750_bps": 0.94,
+        "step_size": 1.0,
+        "min_notional": 5.0
+      },
+      "usdc": {
+        "pair": "AVAXUSDC",
+        "onboard_date": "2024-03-20",
+        "vol_24h_musd": 3.59,
+        "spread_bps": 3.77,
+        "top_book_min_usd": 944.0,
+        "depth_5bps_min_usd": 5456.0,
+        "depth_10bps_min_usd": 20274.0,
+        "impact_250_bps": 1.88,
+        "impact_750_bps": 1.88,
+        "step_size": 0.01,
+        "min_notional": 5.0
+      },
+      "vol_ratio_usdc_pct": 5.25,
+      "spread_diff_bps": 1.89
+    },
+    {
+      "symbol": "LINK",
+      "usdt": {
+        "pair": "LINKUSDT",
+        "onboard_date": "2020-01-17",
+        "vol_24h_musd": 102.15,
+        "spread_bps": 1.41,
+        "top_book_min_usd": 10860.0,
+        "depth_5bps_min_usd": 61966.0,
+        "depth_10bps_min_usd": 140488.0,
+        "impact_250_bps": 0.71,
+        "impact_750_bps": 0.71,
+        "step_size": 0.01,
+        "min_notional": 20.0
+      },
+      "usdc": {
+        "pair": "LINKUSDC",
+        "onboard_date": "2024-02-16",
+        "vol_24h_musd": 5.83,
+        "spread_bps": 2.83,
+        "top_book_min_usd": 5.0,
+        "depth_5bps_min_usd": 729.0,
+        "depth_10bps_min_usd": 11436.0,
+        "impact_250_bps": 2.33,
+        "impact_750_bps": 3.11,
+        "step_size": 0.01,
+        "min_notional": 5.0
+      },
+      "vol_ratio_usdc_pct": 5.71,
+      "spread_diff_bps": 1.42
+    },
+    {
+      "symbol": "DOGE",
+      "usdt": {
+        "pair": "DOGEUSDT",
+        "onboard_date": "2020-07-10",
+        "vol_24h_musd": 221.19,
+        "spread_bps": 2.29,
+        "top_book_min_usd": 12657.0,
+        "depth_5bps_min_usd": 63272.0,
+        "depth_10bps_min_usd": 154528.0,
+        "impact_250_bps": 1.15,
+        "impact_750_bps": 1.15,
+        "step_size": 1.0,
+        "min_notional": 5.0
+      },
+      "usdc": {
+        "pair": "DOGEUSDC",
+        "onboard_date": "2024-01-18",
+        "vol_24h_musd": 12.3,
+        "spread_bps": 2.29,
+        "top_book_min_usd": 430.0,
+        "depth_5bps_min_usd": 4951.0,
+        "depth_10bps_min_usd": 12519.0,
+        "impact_250_bps": 1.15,
+        "impact_750_bps": 1.64,
+        "step_size": 1.0,
+        "min_notional": 5.0
+      },
+      "vol_ratio_usdc_pct": 5.56,
+      "spread_diff_bps": 0.0
+    },
+    {
+      "symbol": "XRP",
+      "usdt": {
+        "pair": "XRPUSDT",
+        "onboard_date": "2020-01-06",
+        "vol_24h_musd": 429.14,
+        "spread_bps": 1.39,
+        "top_book_min_usd": 1967.0,
+        "depth_5bps_min_usd": 246842.0,
+        "depth_10bps_min_usd": 458752.0,
+        "impact_250_bps": 0.7,
+        "impact_750_bps": 0.7,
+        "step_size": 0.1,
+        "min_notional": 5.0
+      },
+      "usdc": {
+        "pair": "XRPUSDC",
+        "onboard_date": "2024-01-03",
+        "vol_24h_musd": 33.22,
+        "spread_bps": 1.4,
+        "top_book_min_usd": 447.0,
+        "depth_5bps_min_usd": 10674.0,
+        "depth_10bps_min_usd": 42720.0,
+        "impact_250_bps": 0.7,
+        "impact_750_bps": 0.98,
+        "step_size": 0.1,
+        "min_notional": 5.0
+      },
+      "vol_ratio_usdc_pct": 7.74,
+      "spread_diff_bps": 0.01
+    }
+  ],
+  "part_b_funding_1000": [
+    {
+      "symbol": "ETH",
+      "n_settlements": 500,
+      "days_span": 166.7,
+      "usdt_mean_bps_8h": 0.384,
+      "usdc_mean_bps_8h": 0.371,
+      "diff_mean_bps_8h": -0.013,
+      "usdt_ann_pct": 4.2,
+      "usdc_ann_pct": 4.06,
+      "diff_ann_pct": -0.14,
+      "usdc_abs_mean_bps_8h": 0.485,
+      "usdt_abs_mean_bps_8h": 0.484,
+      "usdc_p95_abs_bps": 1.0,
+      "usdt_p95_abs_bps": 1.0,
+      "corr": 0.7335
+    },
+    {
+      "symbol": "SOL",
+      "n_settlements": 500,
+      "days_span": 166.7,
+      "usdt_mean_bps_8h": 0.331,
+      "usdc_mean_bps_8h": 0.225,
+      "diff_mean_bps_8h": -0.106,
+      "usdt_ann_pct": 3.62,
+      "usdc_ann_pct": 2.46,
+      "diff_ann_pct": -1.16,
+      "usdc_abs_mean_bps_8h": 0.595,
+      "usdt_abs_mean_bps_8h": 0.589,
+      "usdc_p95_abs_bps": 1.063,
+      "usdt_p95_abs_bps": 1.0,
+      "corr": 0.7267
+    },
+    {
+      "symbol": "BNB",
+      "n_settlements": 500,
+      "days_span": 166.7,
+      "usdt_mean_bps_8h": 0.34,
+      "usdc_mean_bps_8h": 0.413,
+      "diff_mean_bps_8h": 0.072,
+      "usdt_ann_pct": 3.72,
+      "usdc_ann_pct": 4.52,
+      "diff_ann_pct": 0.79,
+      "usdc_abs_mean_bps_8h": 0.413,
+      "usdt_abs_mean_bps_8h": 0.34,
+      "usdc_p95_abs_bps": 1.238,
+      "usdt_p95_abs_bps": 1.243,
+      "corr": 0.5692
+    },
+    {
+      "symbol": "AVAX",
+      "n_settlements": 500,
+      "days_span": 166.7,
+      "usdt_mean_bps_8h": 0.21,
+      "usdc_mean_bps_8h": 0.264,
+      "diff_mean_bps_8h": 0.054,
+      "usdt_ann_pct": 2.29,
+      "usdc_ann_pct": 2.89,
+      "diff_ann_pct": 0.6,
+      "usdc_abs_mean_bps_8h": 0.656,
+      "usdt_abs_mean_bps_8h": 0.624,
+      "usdc_p95_abs_bps": 1.121,
+      "usdt_p95_abs_bps": 1.223,
+      "corr": 0.779
+    },
+    {
+      "symbol": "LINK",
+      "n_settlements": 500,
+      "days_span": 166.7,
+      "usdt_mean_bps_8h": 0.529,
+      "usdc_mean_bps_8h": 0.535,
+      "diff_mean_bps_8h": 0.005,
+      "usdt_ann_pct": 5.8,
+      "usdc_ann_pct": 5.85,
+      "diff_ann_pct": 0.06,
+      "usdc_abs_mean_bps_8h": 0.677,
+      "usdt_abs_mean_bps_8h": 0.6,
+      "usdc_p95_abs_bps": 1.0,
+      "usdt_p95_abs_bps": 1.0,
+      "corr": 0.5801
+    },
+    {
+      "symbol": "DOGE",
+      "n_settlements": 500,
+      "days_span": 166.7,
+      "usdt_mean_bps_8h": 0.502,
+      "usdc_mean_bps_8h": 0.583,
+      "diff_mean_bps_8h": 0.081,
+      "usdt_ann_pct": 5.5,
+      "usdc_ann_pct": 6.39,
+      "diff_ann_pct": 0.88,
+      "usdc_abs_mean_bps_8h": 0.666,
+      "usdt_abs_mean_bps_8h": 0.609,
+      "usdc_p95_abs_bps": 1.0,
+      "usdt_p95_abs_bps": 1.0,
+      "corr": 0.6306
+    },
+    {
+      "symbol": "XRP",
+      "n_settlements": 500,
+      "days_span": 166.7,
+      "usdt_mean_bps_8h": 0.385,
+      "usdc_mean_bps_8h": 0.536,
+      "diff_mean_bps_8h": 0.152,
+      "usdt_ann_pct": 4.21,
+      "usdc_ann_pct": 5.87,
+      "diff_ann_pct": 1.66,
+      "usdc_abs_mean_bps_8h": 0.675,
+      "usdt_abs_mean_bps_8h": 0.599,
+      "usdc_p95_abs_bps": 1.0,
+      "usdt_p95_abs_bps": 1.0,
+      "corr": 0.776
+    }
+  ],
+  "part_c_kline_divergence": [
+    {
+      "symbol": "ETH",
+      "bars": 23079,
+      "close_diff_med_bps": 3.7,
+      "close_diff_p95_bps": 11.3,
+      "close_diff_max_bps": 42.1,
+      "range_diff_mean_bps": -1.04,
+      "wick_excess_p95_bps": 11.4,
+      "wick_excess_p99_bps": 14.73,
+      "wick_excess_gt_30bps_cnt": 24,
+      "wick_excess_gt_50bps_cnt": 10,
+      "wick_excess_max_bps": 242.0
+    },
+    {
+      "symbol": "SOL",
+      "bars": 23079,
+      "close_diff_med_bps": 3.66,
+      "close_diff_p95_bps": 11.86,
+      "close_diff_max_bps": 47.8,
+      "range_diff_mean_bps": -1.25,
+      "wick_excess_p95_bps": 11.8,
+      "wick_excess_p99_bps": 16.99,
+      "wick_excess_gt_30bps_cnt": 36,
+      "wick_excess_gt_50bps_cnt": 15,
+      "wick_excess_max_bps": 316.9
+    },
+    {
+      "symbol": "BNB",
+      "bars": 23079,
+      "close_diff_med_bps": 3.86,
+      "close_diff_p95_bps": 11.59,
+      "close_diff_max_bps": 35.9,
+      "range_diff_mean_bps": -1.04,
+      "wick_excess_p95_bps": 11.59,
+      "wick_excess_p99_bps": 17.82,
+      "wick_excess_gt_30bps_cnt": 37,
+      "wick_excess_gt_50bps_cnt": 15,
+      "wick_excess_max_bps": 161.8
+    },
+    {
+      "symbol": "AVAX",
+      "bars": 23079,
+      "close_diff_med_bps": 4.19,
+      "close_diff_p95_bps": 13.33,
+      "close_diff_max_bps": 80.1,
+      "range_diff_mean_bps": -1.41,
+      "wick_excess_p95_bps": 12.78,
+      "wick_excess_p99_bps": 17.73,
+      "wick_excess_gt_30bps_cnt": 51,
+      "wick_excess_gt_50bps_cnt": 24,
+      "wick_excess_max_bps": 239.7
+    },
+    {
+      "symbol": "LINK",
+      "bars": 23079,
+      "close_diff_med_bps": 4.08,
+      "close_diff_p95_bps": 12.97,
+      "close_diff_max_bps": 83.5,
+      "range_diff_mean_bps": -1.53,
+      "wick_excess_p95_bps": 12.47,
+      "wick_excess_p99_bps": 17.06,
+      "wick_excess_gt_30bps_cnt": 30,
+      "wick_excess_gt_50bps_cnt": 17,
+      "wick_excess_max_bps": 183.2
+    },
+    {
+      "symbol": "DOGE",
+      "bars": 23079,
+      "close_diff_med_bps": 4.14,
+      "close_diff_p95_bps": 12.5,
+      "close_diff_max_bps": 90.1,
+      "range_diff_mean_bps": -1.5,
+      "wick_excess_p95_bps": 12.21,
+      "wick_excess_p99_bps": 16.91,
+      "wick_excess_gt_30bps_cnt": 37,
+      "wick_excess_gt_50bps_cnt": 22,
+      "wick_excess_max_bps": 140.1
+    },
+    {
+      "symbol": "XRP",
+      "bars": 23079,
+      "close_diff_med_bps": 3.77,
+      "close_diff_p95_bps": 11.56,
+      "close_diff_max_bps": 27.2,
+      "range_diff_mean_bps": -1.34,
+      "wick_excess_p95_bps": 11.49,
+      "wick_excess_p99_bps": 15.76,
+      "wick_excess_gt_30bps_cnt": 37,
+      "wick_excess_gt_50bps_cnt": 23,
+      "wick_excess_max_bps": 214.0
+    }
+  ],
+  "part_d_real_usdc_backtests": [
+    {
+      "label": "100_R1.0_U8_USDT_Real",
+      "trades": 332,
+      "win_rate_pct": 41.9,
+      "net_pnl_usd": 56.74,
+      "return_pct": 56.7,
+      "profit_factor": 1.23,
+      "max_dd_pct": 11.45,
+      "losing_streak": 7,
+      "fee_usd": 11.97,
+      "funding_usd": 4.3,
+      "maker_fill_rate_pct": 91.5,
+      "by_year": {
+        "2024": 21.69,
+        "2025": 9.96,
+        "2026": 25.14
+      },
+      "by_symbol": {
+        "DOT": {
+          "trades": 55,
+          "net": -11.67
+        },
+        "AVAX": {
+          "trades": 61,
+          "net": 12.82
+        },
+        "SOL": {
+          "trades": 42,
+          "net": -1.07
+        },
+        "ETH": {
+          "trades": 53,
+          "net": 7.35
+        },
+        "BNB": {
+          "trades": 13,
+          "net": 2.97
+        },
+        "DOGE": {
+          "trades": 68,
+          "net": 39.57
+        },
+        "XRP": {
+          "trades": 20,
+          "net": 6.48
+        },
+        "LINK": {
+          "trades": 20,
+          "net": 0.37
+        }
+      },
+      "floor_hit": false,
+      "floor_net_usd": 56.74
+    },
+    {
+      "label": "100_R1.0_U7_USDT_Real",
+      "trades": 327,
+      "win_rate_pct": 42.2,
+      "net_pnl_usd": 67.58,
+      "return_pct": 67.6,
+      "profit_factor": 1.28,
+      "max_dd_pct": 9.63,
+      "losing_streak": 9,
+      "fee_usd": 12.02,
+      "funding_usd": 4.3,
+      "maker_fill_rate_pct": 92.7,
+      "by_year": {
+        "2024": 22.54,
+        "2025": 10.64,
+        "2026": 32.94,
+        "2027": 1.46
+      },
+      "by_symbol": {
+        "AVAX": {
+          "trades": 68,
+          "net": 9.64
+        },
+        "SOL": {
+          "trades": 48,
+          "net": 1.7
+        },
+        "ETH": {
+          "trades": 63,
+          "net": 9.16
+        },
+        "BNB": {
+          "trades": 12,
+          "net": 4.71
+        },
+        "XRP": {
+          "trades": 26,
+          "net": 5.59
+        },
+        "DOGE": {
+          "trades": 83,
+          "net": 38.74
+        },
+        "LINK": {
+          "trades": 27,
+          "net": -1.96
+        }
+      },
+      "floor_hit": false,
+      "floor_net_usd": 67.58
+    },
+    {
+      "label": "100_R1.0_U7_USDC_ProxyUSDTKlines",
+      "trades": 322,
+      "win_rate_pct": 42.5,
+      "net_pnl_usd": 80.18,
+      "return_pct": 80.2,
+      "profit_factor": 1.31,
+      "max_dd_pct": 10.04,
+      "losing_streak": 9,
+      "fee_usd": 8.23,
+      "funding_usd": 4.61,
+      "maker_fill_rate_pct": 93.0,
+      "by_year": {
+        "2024": 22.71,
+        "2025": 17.96,
+        "2026": 37.88,
+        "2027": 1.64
+      },
+      "by_symbol": {
+        "AVAX": {
+          "trades": 67,
+          "net": 11.65
+        },
+        "SOL": {
+          "trades": 46,
+          "net": 5.47
+        },
+        "ETH": {
+          "trades": 63,
+          "net": 11.18
+        },
+        "BNB": {
+          "trades": 12,
+          "net": 4.85
+        },
+        "XRP": {
+          "trades": 26,
+          "net": 5.83
+        },
+        "DOGE": {
+          "trades": 81,
+          "net": 43.08
+        },
+        "LINK": {
+          "trades": 27,
+          "net": -1.89
+        }
+      },
+      "floor_hit": false,
+      "floor_net_usd": 80.18
+    },
+    {
+      "label": "100_R1.0_U7_USDC_REAL_Klines",
+      "trades": 309,
+      "win_rate_pct": 42.7,
+      "net_pnl_usd": 88.26,
+      "return_pct": 88.3,
+      "profit_factor": 1.33,
+      "max_dd_pct": 9.96,
+      "losing_streak": 7,
+      "fee_usd": 8.5,
+      "funding_usd": 5.23,
+      "maker_fill_rate_pct": 92.4,
+      "by_year": {
+        "2024": 31.74,
+        "2025": 23.67,
+        "2026": 33.62,
+        "2027": -0.82
+      },
+      "by_symbol": {
+        "AVAX": {
+          "trades": 68,
+          "net": 18.43
+        },
+        "SOL": {
+          "trades": 45,
+          "net": 10.17
+        },
+        "ETH": {
+          "trades": 58,
+          "net": 8.41
+        },
+        "XRP": {
+          "trades": 24,
+          "net": 5.91
+        },
+        "DOGE": {
+          "trades": 75,
+          "net": 41.7
+        },
+        "LINK": {
+          "trades": 29,
+          "net": 1.1
+        },
+        "BNB": {
+          "trades": 10,
+          "net": 2.52
+        }
+      },
+      "floor_hit": false,
+      "floor_net_usd": 88.26
+    },
+    {
+      "label": "100_R1.0_U7_USDC_REAL_LiveSlip",
+      "trades": 309,
+      "win_rate_pct": 42.7,
+      "net_pnl_usd": 84.45,
+      "return_pct": 84.4,
+      "profit_factor": 1.32,
+      "max_dd_pct": 10.13,
+      "losing_streak": 7,
+      "fee_usd": 8.4,
+      "funding_usd": 5.15,
+      "maker_fill_rate_pct": 92.4,
+      "by_year": {
+        "2024": 31.17,
+        "2025": 22.17,
+        "2026": 31.9,
+        "2027": -0.8
+      },
+      "by_symbol": {
+        "AVAX": {
+          "trades": 68,
+          "net": 17.58
+        },
+        "SOL": {
+          "trades": 45,
+          "net": 9.39
+        },
+        "ETH": {
+          "trades": 58,
+          "net": 8.16
+        },
+        "XRP": {
+          "trades": 24,
+          "net": 5.81
+        },
+        "DOGE": {
+          "trades": 75,
+          "net": 40.73
+        },
+        "LINK": {
+          "trades": 29,
+          "net": 0.64
+        },
+        "BNB": {
+          "trades": 10,
+          "net": 2.13
+        }
+      },
+      "floor_hit": false,
+      "floor_net_usd": 84.45
+    },
+    {
+      "label": "100_R1.0_U7_USDC_REAL_NoPromoFee",
+      "trades": 309,
+      "win_rate_pct": 42.7,
+      "net_pnl_usd": 78.98,
+      "return_pct": 79.0,
+      "profit_factor": 1.3,
+      "max_dd_pct": 10.22,
+      "losing_streak": 7,
+      "fee_usd": 12.99,
+      "funding_usd": 5.07,
+      "maker_fill_rate_pct": 92.4,
+      "by_year": {
+        "2024": 30.37,
+        "2025": 20.31,
+        "2026": 28.99,
+        "2027": -0.81
+      },
+      "by_symbol": {
+        "AVAX": {
+          "trades": 68,
+          "net": 16.66
+        },
+        "SOL": {
+          "trades": 45,
+          "net": 8.16
+        },
+        "ETH": {
+          "trades": 58,
+          "net": 7.1
+        },
+        "XRP": {
+          "trades": 24,
+          "net": 5.49
+        },
+        "DOGE": {
+          "trades": 75,
+          "net": 39.12
+        },
+        "LINK": {
+          "trades": 29,
+          "net": 0.29
+        },
+        "BNB": {
+          "trades": 10,
+          "net": 2.03
+        }
+      },
+      "floor_hit": false,
+      "floor_net_usd": 78.98
+    },
+    {
+      "label": "100_R1.5_U8_USDT_Real",
+      "trades": 333,
+      "win_rate_pct": 42.6,
+      "net_pnl_usd": 93.25,
+      "return_pct": 93.2,
+      "profit_factor": 1.22,
+      "max_dd_pct": 16.59,
+      "losing_streak": 7,
+      "fee_usd": 20.41,
+      "funding_usd": 7.33,
+      "maker_fill_rate_pct": 91.6,
+      "by_year": {
+        "2024": 32.1,
+        "2025": 17.02,
+        "2026": 44.18
+      },
+      "by_symbol": {
+        "DOT": {
+          "trades": 55,
+          "net": -20.9
+        },
+        "AVAX": {
+          "trades": 64,
+          "net": 14.55
+        },
+        "SOL": {
+          "trades": 41,
+          "net": 1.18
+        },
+        "ETH": {
+          "trades": 53,
+          "net": 11.63
+        },
+        "BNB": {
+          "trades": 12,
+          "net": 6.88
+        },
+        "DOGE": {
+          "trades": 68,
+          "net": 69.43
+        },
+        "XRP": {
+          "trades": 20,
+          "net": 10.55
+        },
+        "LINK": {
+          "trades": 20,
+          "net": -0.01
+        }
+      },
+      "floor_hit": false,
+      "floor_net_usd": 93.25
+    },
+    {
+      "label": "100_R1.5_U7_USDT_Real",
+      "trades": 328,
+      "win_rate_pct": 43.0,
+      "net_pnl_usd": 116.11,
+      "return_pct": 116.1,
+      "profit_factor": 1.27,
+      "max_dd_pct": 14.14,
+      "losing_streak": 9,
+      "fee_usd": 21.04,
+      "funding_usd": 7.52,
+      "maker_fill_rate_pct": 92.7,
+      "by_year": {
+        "2024": 34.63,
+        "2025": 20.46,
+        "2026": 58.06,
+        "2027": 2.89
+      },
+      "by_symbol": {
+        "AVAX": {
+          "trades": 71,
+          "net": 7.35
+        },
+        "SOL": {
+          "trades": 47,
+          "net": 7.07
+        },
+        "ETH": {
+          "trades": 63,
+          "net": 15.01
+        },
+        "BNB": {
+          "trades": 11,
+          "net": 9.87
+        },
+        "DOGE": {
+          "trades": 82,
+          "net": 69.25
+        },
+        "XRP": {
+          "trades": 27,
+          "net": 11.95
+        },
+        "LINK": {
+          "trades": 27,
+          "net": -4.46
+        }
+      },
+      "floor_hit": false,
+      "floor_net_usd": 116.11
+    },
+    {
+      "label": "100_R1.5_U7_USDC_ProxyUSDTKlines",
+      "trades": 323,
+      "win_rate_pct": 42.7,
+      "net_pnl_usd": 136.83,
+      "return_pct": 136.8,
+      "profit_factor": 1.31,
+      "max_dd_pct": 14.69,
+      "losing_streak": 9,
+      "fee_usd": 14.41,
+      "funding_usd": 8.07,
+      "maker_fill_rate_pct": 92.7,
+      "by_year": {
+        "2024": 35.14,
+        "2025": 32.0,
+        "2026": 66.27,
+        "2027": 3.39
+      },
+      "by_symbol": {
+        "AVAX": {
+          "trades": 67,
+          "net": 18.73
+        },
+        "SOL": {
+          "trades": 46,
+          "net": 11.69
+        },
+        "ETH": {
+          "trades": 63,
+          "net": 17.48
+        },
+        "BNB": {
+          "trades": 11,
+          "net": 11.35
+        },
+        "XRP": {
+          "trades": 28,
+          "net": 11.46
+        },
+        "DOGE": {
+          "trades": 81,
+          "net": 70.57
+        },
+        "LINK": {
+          "trades": 27,
+          "net": -4.48
+        }
+      },
+      "floor_hit": false,
+      "floor_net_usd": 136.83
+    },
+    {
+      "label": "100_R1.5_U7_USDC_REAL_Klines",
+      "trades": 310,
+      "win_rate_pct": 42.9,
+      "net_pnl_usd": 156.66,
+      "return_pct": 156.7,
+      "profit_factor": 1.32,
+      "max_dd_pct": 14.63,
+      "losing_streak": 7,
+      "fee_usd": 15.34,
+      "funding_usd": 9.54,
+      "maker_fill_rate_pct": 92.1,
+      "by_year": {
+        "2024": 49.97,
+        "2025": 46.88,
+        "2026": 61.14,
+        "2027": -1.31
+      },
+      "by_symbol": {
+        "AVAX": {
+          "trades": 68,
+          "net": 29.47
+        },
+        "SOL": {
+          "trades": 45,
+          "net": 21.23
+        },
+        "ETH": {
+          "trades": 58,
+          "net": 11.97
+        },
+        "XRP": {
+          "trades": 26,
+          "net": 12.45
+        },
+        "DOGE": {
+          "trades": 75,
+          "net": 71.61
+        },
+        "LINK": {
+          "trades": 29,
+          "net": -0.29
+        },
+        "BNB": {
+          "trades": 9,
+          "net": 10.24
+        }
+      },
+      "floor_hit": false,
+      "floor_net_usd": 156.66
+    },
+    {
+      "label": "100_R1.5_U7_USDC_REAL_LiveSlip",
+      "trades": 310,
+      "win_rate_pct": 42.9,
+      "net_pnl_usd": 152.21,
+      "return_pct": 152.2,
+      "profit_factor": 1.31,
+      "max_dd_pct": 14.69,
+      "losing_streak": 7,
+      "fee_usd": 15.2,
+      "funding_usd": 9.45,
+      "maker_fill_rate_pct": 92.1,
+      "by_year": {
+        "2024": 49.35,
+        "2025": 45.06,
+        "2026": 59.1,
+        "2027": -1.31
+      },
+      "by_symbol": {
+        "AVAX": {
+          "trades": 68,
+          "net": 28.16
+        },
+        "SOL": {
+          "trades": 45,
+          "net": 20.29
+        },
+        "ETH": {
+          "trades": 58,
+          "net": 11.96
+        },
+        "XRP": {
+          "trades": 26,
+          "net": 12.21
+        },
+        "DOGE": {
+          "trades": 75,
+          "net": 70.09
+        },
+        "LINK": {
+          "trades": 29,
+          "net": -0.94
+        },
+        "BNB": {
+          "trades": 9,
+          "net": 10.42
+        }
+      },
+      "floor_hit": false,
+      "floor_net_usd": 152.21
+    },
+    {
+      "label": "100_R1.5_U7_USDC_REAL_NoPromoFee",
+      "trades": 310,
+      "win_rate_pct": 42.9,
+      "net_pnl_usd": 140.38,
+      "return_pct": 140.4,
+      "profit_factor": 1.29,
+      "max_dd_pct": 14.84,
+      "losing_streak": 7,
+      "fee_usd": 23.21,
+      "funding_usd": 9.2,
+      "maker_fill_rate_pct": 92.1,
+      "by_year": {
+        "2024": 47.47,
+        "2025": 40.42,
+        "2026": 53.8,
+        "2027": -1.37
+      },
+      "by_symbol": {
+        "AVAX": {
+          "trades": 68,
+          "net": 26.26
+        },
+        "SOL": {
+          "trades": 45,
+          "net": 17.76
+        },
+        "ETH": {
+          "trades": 58,
+          "net": 10.08
+        },
+        "XRP": {
+          "trades": 26,
+          "net": 11.35
+        },
+        "DOGE": {
+          "trades": 75,
+          "net": 66.77
+        },
+        "LINK": {
+          "trades": 29,
+          "net": -0.92
+        },
+        "BNB": {
+          "trades": 9,
+          "net": 9.01
+        }
+      },
+      "floor_hit": false,
+      "floor_net_usd": 140.38
+    },
+    {
+      "label": "100_R2.0_U8_USDT_Real",
+      "trades": 334,
+      "win_rate_pct": 42.5,
+      "net_pnl_usd": 140.11,
+      "return_pct": 140.1,
+      "profit_factor": 1.22,
+      "max_dd_pct": 19.15,
+      "losing_streak": 7,
+      "fee_usd": 30.66,
+      "funding_usd": 11.0,
+      "maker_fill_rate_pct": 91.3,
+      "by_year": {
+        "2024": 49.15,
+        "2025": 26.66,
+        "2026": 64.31
+      },
+      "by_symbol": {
+        "DOT": {
+          "trades": 55,
+          "net": -31.94
+        },
+        "AVAX": {
+          "trades": 65,
+          "net": 26.61
+        },
+        "SOL": {
+          "trades": 41,
+          "net": 1.92
+        },
+        "ETH": {
+          "trades": 53,
+          "net": 15.17
+        },
+        "BNB": {
+          "trades": 12,
+          "net": 12.65
+        },
+        "DOGE": {
+          "trades": 68,
+          "net": 98.46
+        },
+        "XRP": {
+          "trades": 20,
+          "net": 18.34
+        },
+        "LINK": {
+          "trades": 20,
+          "net": -1.07
+        }
+      },
+      "floor_hit": false,
+      "floor_net_usd": 140.11
+    },
+    {
+      "label": "100_R2.0_U7_USDT_Real",
+      "trades": 328,
+      "win_rate_pct": 42.7,
+      "net_pnl_usd": 160.24,
+      "return_pct": 160.2,
+      "profit_factor": 1.26,
+      "max_dd_pct": 20.21,
+      "losing_streak": 9,
+      "fee_usd": 30.13,
+      "funding_usd": 10.79,
+      "maker_fill_rate_pct": 92.7,
+      "by_year": {
+        "2024": 49.92,
+        "2025": 21.96,
+        "2026": 84.46,
+        "2027": 3.8
+      },
+      "by_symbol": {
+        "AVAX": {
+          "trades": 71,
+          "net": 13.6
+        },
+        "SOL": {
+          "trades": 47,
+          "net": 10.79
+        },
+        "ETH": {
+          "trades": 63,
+          "net": 20.99
+        },
+        "BNB": {
+          "trades": 11,
+          "net": 15.74
+        },
+        "XRP": {
+          "trades": 28,
+          "net": 17.85
+        },
+        "DOGE": {
+          "trades": 81,
+          "net": 89.1
+        },
+        "LINK": {
+          "trades": 27,
+          "net": -7.92
+        }
+      },
+      "floor_hit": false,
+      "floor_net_usd": 160.24
+    },
+    {
+      "label": "100_R2.0_U7_USDC_ProxyUSDTKlines",
+      "trades": 323,
+      "win_rate_pct": 42.7,
+      "net_pnl_usd": 194.14,
+      "return_pct": 194.1,
+      "profit_factor": 1.3,
+      "max_dd_pct": 19.14,
+      "losing_streak": 9,
+      "fee_usd": 20.51,
+      "funding_usd": 11.48,
+      "maker_fill_rate_pct": 92.7,
+      "by_year": {
+        "2024": 47.7,
+        "2025": 46.47,
+        "2026": 95.97,
+        "2027": 3.93
+      },
+      "by_symbol": {
+        "AVAX": {
+          "trades": 67,
+          "net": 28.22
+        },
+        "SOL": {
+          "trades": 46,
+          "net": 17.82
+        },
+        "ETH": {
+          "trades": 63,
+          "net": 23.73
+        },
+        "BNB": {
+          "trades": 11,
+          "net": 18.31
+        },
+        "XRP": {
+          "trades": 28,
+          "net": 19.66
+        },
+        "DOGE": {
+          "trades": 81,
+          "net": 95.53
+        },
+        "LINK": {
+          "trades": 27,
+          "net": -9.2
+        }
+      },
+      "floor_hit": false,
+      "floor_net_usd": 194.14
+    },
+    {
+      "label": "100_R2.0_U7_USDC_REAL_Klines",
+      "trades": 310,
+      "win_rate_pct": 42.9,
+      "net_pnl_usd": 205.44,
+      "return_pct": 205.4,
+      "profit_factor": 1.29,
+      "max_dd_pct": 19.09,
+      "losing_streak": 7,
+      "fee_usd": 21.46,
+      "funding_usd": 13.25,
+      "maker_fill_rate_pct": 92.1,
+      "by_year": {
+        "2024": 70.0,
+        "2025": 64.77,
+        "2026": 72.02,
+        "2027": -1.31
+      },
+      "by_symbol": {
+        "AVAX": {
+          "trades": 68,
+          "net": 41.97
+        },
+        "SOL": {
+          "trades": 45,
+          "net": 30.04
+        },
+        "ETH": {
+          "trades": 58,
+          "net": 10.52
+        },
+        "XRP": {
+          "trades": 26,
+          "net": 22.01
+        },
+        "DOGE": {
+          "trades": 75,
+          "net": 94.67
+        },
+        "LINK": {
+          "trades": 29,
+          "net": -11.11
+        },
+        "BNB": {
+          "trades": 9,
+          "net": 17.36
+        }
+      },
+      "floor_hit": false,
+      "floor_net_usd": 205.44
+    },
+    {
+      "label": "100_R2.0_U7_USDC_REAL_LiveSlip",
+      "trades": 310,
+      "win_rate_pct": 42.9,
+      "net_pnl_usd": 199.48,
+      "return_pct": 199.5,
+      "profit_factor": 1.28,
+      "max_dd_pct": 19.15,
+      "losing_streak": 7,
+      "fee_usd": 21.31,
+      "funding_usd": 13.16,
+      "maker_fill_rate_pct": 92.1,
+      "by_year": {
+        "2024": 68.89,
+        "2025": 62.8,
+        "2026": 69.16,
+        "2027": -1.31
+      },
+      "by_symbol": {
+        "AVAX": {
+          "trades": 68,
+          "net": 40.06
+        },
+        "SOL": {
+          "trades": 45,
+          "net": 28.44
+        },
+        "ETH": {
+          "trades": 58,
+          "net": 11.14
+        },
+        "XRP": {
+          "trades": 26,
+          "net": 21.68
+        },
+        "DOGE": {
+          "trades": 75,
+          "net": 92.92
+        },
+        "LINK": {
+          "trades": 29,
+          "net": -12.02
+        },
+        "BNB": {
+          "trades": 9,
+          "net": 17.31
+        }
+      },
+      "floor_hit": false,
+      "floor_net_usd": 199.48
+    },
+    {
+      "label": "100_R2.0_U7_USDC_REAL_NoPromoFee",
+      "trades": 310,
+      "win_rate_pct": 42.9,
+      "net_pnl_usd": 184.81,
+      "return_pct": 184.8,
+      "profit_factor": 1.27,
+      "max_dd_pct": 19.4,
+      "losing_streak": 7,
+      "fee_usd": 32.39,
+      "funding_usd": 12.92,
+      "maker_fill_rate_pct": 92.1,
+      "by_year": {
+        "2024": 66.08,
+        "2025": 56.47,
+        "2026": 63.59,
+        "2027": -1.37
+      },
+      "by_symbol": {
+        "AVAX": {
+          "trades": 68,
+          "net": 37.12
+        },
+        "SOL": {
+          "trades": 45,
+          "net": 25.2
+        },
+        "ETH": {
+          "trades": 58,
+          "net": 9.09
+        },
+        "XRP": {
+          "trades": 26,
+          "net": 20.42
+        },
+        "DOGE": {
+          "trades": 75,
+          "net": 88.98
+        },
+        "LINK": {
+          "trades": 29,
+          "net": -12.06
+        },
+        "BNB": {
+          "trades": 9,
+          "net": 16.02
+        }
+      },
+      "floor_hit": false,
+      "floor_net_usd": 184.81
+    },
+    {
+      "label": "300_R1.0_U8_USDT_Real",
+      "trades": 330,
+      "win_rate_pct": 42.7,
+      "net_pnl_usd": 213.47,
+      "return_pct": 71.2,
+      "profit_factor": 1.27,
+      "max_dd_pct": 11.49,
+      "losing_streak": 7,
+      "fee_usd": 38.91,
+      "funding_usd": 13.98,
+      "maker_fill_rate_pct": 91.4,
+      "by_year": {
+        "2024": 64.36,
+        "2025": 63.86,
+        "2026": 85.28
+      },
+      "by_symbol": {
+        "DOT": {
+          "trades": 56,
+          "net": -41.53
+        },
+        "AVAX": {
+          "trades": 61,
+          "net": 57.15
+        },
+        "SOL": {
+          "trades": 40,
+          "net": 6.57
+        },
+        "ETH": {
+          "trades": 53,
+          "net": 23.51
+        },
+        "BNB": {
+          "trades": 12,
+          "net": 14.03
+        },
+        "DOGE": {
+          "trades": 68,
+          "net": 133.54
+        },
+        "XRP": {
+          "trades": 20,
+          "net": 19.25
+        },
+        "LINK": {
+          "trades": 20,
+          "net": 0.98
+        }
+      },
+      "floor_hit": false,
+      "floor_net_usd": 213.47
+    },
+    {
+      "label": "300_R1.0_U7_USDT_Real",
+      "trades": 323,
+      "win_rate_pct": 42.7,
+      "net_pnl_usd": 232.8,
+      "return_pct": 77.6,
+      "profit_factor": 1.31,
+      "max_dd_pct": 9.89,
+      "losing_streak": 9,
+      "fee_usd": 38.19,
+      "funding_usd": 13.7,
+      "maker_fill_rate_pct": 92.7,
+      "by_year": {
+        "2024": 65.42,
+        "2025": 55.2,
+        "2026": 107.6,
+        "2027": 4.65
+      },
+      "by_symbol": {
+        "AVAX": {
+          "trades": 67,
+          "net": 33.39
+        },
+        "SOL": {
+          "trades": 46,
+          "net": 15.2
+        },
+        "ETH": {
+          "trades": 63,
+          "net": 28.08
+        },
+        "BNB": {
+          "trades": 11,
+          "net": 19.47
+        },
+        "XRP": {
+          "trades": 28,
+          "net": 18.21
+        },
+        "DOGE": {
+          "trades": 81,
+          "net": 124.97
+        },
+        "LINK": {
+          "trades": 27,
+          "net": -6.45
+        }
+      },
+      "floor_hit": false,
+      "floor_net_usd": 232.8
+    },
+    {
+      "label": "300_R1.0_U7_USDC_ProxyUSDTKlines",
+      "trades": 323,
+      "win_rate_pct": 42.7,
+      "net_pnl_usd": 250.72,
+      "return_pct": 83.6,
+      "profit_factor": 1.32,
+      "max_dd_pct": 9.94,
+      "losing_streak": 9,
+      "fee_usd": 25.09,
+      "funding_usd": 14.07,
+      "maker_fill_rate_pct": 92.7,
+      "by_year": {
+        "2024": 68.22,
+        "2025": 60.87,
+        "2026": 116.62,
+        "2027": 5.01
+      },
+      "by_symbol": {
+        "AVAX": {
+          "trades": 67,
+          "net": 35.2
+        },
+        "SOL": {
+          "trades": 46,
+          "net": 18.11
+        },
+        "ETH": {
+          "trades": 63,
+          "net": 32.66
+        },
+        "BNB": {
+          "trades": 11,
+          "net": 20.4
+        },
+        "XRP": {
+          "trades": 28,
+          "net": 19.38
+        },
+        "DOGE": {
+          "trades": 81,
+          "net": 130.83
+        },
+        "LINK": {
+          "trades": 27,
+          "net": -5.86
+        }
+      },
+      "floor_hit": false,
+      "floor_net_usd": 250.72
+    },
+    {
+      "label": "300_R1.0_U7_USDC_REAL_Klines",
+      "trades": 310,
+      "win_rate_pct": 42.9,
+      "net_pnl_usd": 276.81,
+      "return_pct": 92.3,
+      "profit_factor": 1.34,
+      "max_dd_pct": 9.95,
+      "losing_streak": 7,
+      "fee_usd": 25.9,
+      "funding_usd": 15.93,
+      "maker_fill_rate_pct": 92.1,
+      "by_year": {
+        "2024": 94.95,
+        "2025": 81.08,
+        "2026": 103.27,
+        "2027": -2.5
+      },
+      "by_symbol": {
+        "AVAX": {
+          "trades": 68,
+          "net": 55.57
+        },
+        "SOL": {
+          "trades": 45,
+          "net": 31.64
+        },
+        "ETH": {
+          "trades": 58,
+          "net": 25.4
+        },
+        "XRP": {
+          "trades": 26,
+          "net": 19.73
+        },
+        "DOGE": {
+          "trades": 75,
+          "net": 126.31
+        },
+        "LINK": {
+          "trades": 29,
+          "net": 3.12
+        },
+        "BNB": {
+          "trades": 9,
+          "net": 15.03
+        }
+      },
+      "floor_hit": false,
+      "floor_net_usd": 276.81
+    },
+    {
+      "label": "300_R1.0_U7_USDC_REAL_LiveSlip",
+      "trades": 310,
+      "win_rate_pct": 42.9,
+      "net_pnl_usd": 265.75,
+      "return_pct": 88.6,
+      "profit_factor": 1.33,
+      "max_dd_pct": 10.04,
+      "losing_streak": 7,
+      "fee_usd": 25.63,
+      "funding_usd": 15.75,
+      "maker_fill_rate_pct": 92.1,
+      "by_year": {
+        "2024": 93.38,
+        "2025": 77.11,
+        "2026": 97.64,
+        "2027": -2.45
+      },
+      "by_symbol": {
+        "AVAX": {
+          "trades": 68,
+          "net": 53.32
+        },
+        "SOL": {
+          "trades": 45,
+          "net": 29.59
+        },
+        "ETH": {
+          "trades": 58,
+          "net": 24.57
+        },
+        "XRP": {
+          "trades": 26,
+          "net": 19.28
+        },
+        "DOGE": {
+          "trades": 75,
+          "net": 122.96
+        },
+        "LINK": {
+          "trades": 29,
+          "net": 1.19
+        },
+        "BNB": {
+          "trades": 9,
+          "net": 14.8
+        }
+      },
+      "floor_hit": false,
+      "floor_net_usd": 265.75
+    },
+    {
+      "label": "300_R1.0_U7_USDC_REAL_NoPromoFee",
+      "trades": 310,
+      "win_rate_pct": 42.9,
+      "net_pnl_usd": 248.66,
+      "return_pct": 82.9,
+      "profit_factor": 1.31,
+      "max_dd_pct": 10.15,
+      "losing_streak": 7,
+      "fee_usd": 39.69,
+      "funding_usd": 15.48,
+      "maker_fill_rate_pct": 92.1,
+      "by_year": {
+        "2024": 90.4,
+        "2025": 71.81,
+        "2026": 88.93,
+        "2027": -2.48
+      },
+      "by_symbol": {
+        "AVAX": {
+          "trades": 68,
+          "net": 50.46
+        },
+        "SOL": {
+          "trades": 45,
+          "net": 26.15
+        },
+        "ETH": {
+          "trades": 58,
+          "net": 21.22
+        },
+        "XRP": {
+          "trades": 26,
+          "net": 18.32
+        },
+        "DOGE": {
+          "trades": 75,
+          "net": 117.86
+        },
+        "LINK": {
+          "trades": 29,
+          "net": 0.07
+        },
+        "BNB": {
+          "trades": 9,
+          "net": 14.55
+        }
+      },
+      "floor_hit": false,
+      "floor_net_usd": 248.66
+    },
+    {
+      "label": "300_R1.5_U8_USDT_Real",
+      "trades": 330,
+      "win_rate_pct": 42.7,
+      "net_pnl_usd": 345.49,
+      "return_pct": 115.2,
+      "profit_factor": 1.25,
+      "max_dd_pct": 16.42,
+      "losing_streak": 7,
+      "fee_usd": 67.08,
+      "funding_usd": 24.1,
+      "maker_fill_rate_pct": 91.4,
+      "by_year": {
+        "2024": 97.78,
+        "2025": 103.7,
+        "2026": 144.03
+      },
+      "by_symbol": {
+        "DOT": {
+          "trades": 56,
+          "net": -75.44
+        },
+        "AVAX": {
+          "trades": 61,
+          "net": 91.33
+        },
+        "SOL": {
+          "trades": 40,
+          "net": 13.28
+        },
+        "ETH": {
+          "trades": 53,
+          "net": 35.87
+        },
+        "BNB": {
+          "trades": 12,
+          "net": 26.29
+        },
+        "DOGE": {
+          "trades": 68,
+          "net": 222.12
+        },
+        "XRP": {
+          "trades": 20,
+          "net": 32.36
+        },
+        "LINK": {
+          "trades": 20,
+          "net": -0.29
+        }
+      },
+      "floor_hit": false,
+      "floor_net_usd": 345.49
+    },
+    {
+      "label": "300_R1.5_U7_USDT_Real",
+      "trades": 323,
+      "win_rate_pct": 42.7,
+      "net_pnl_usd": 373.2,
+      "return_pct": 124.4,
+      "profit_factor": 1.29,
+      "max_dd_pct": 14.62,
+      "losing_streak": 9,
+      "fee_usd": 65.1,
+      "funding_usd": 23.41,
+      "maker_fill_rate_pct": 92.7,
+      "by_year": {
+        "2024": 99.52,
+        "2025": 82.98,
+        "2026": 181.57,
+        "2027": 9.12
+      },
+      "by_symbol": {
+        "AVAX": {
+          "trades": 67,
+          "net": 47.48
+        },
+        "SOL": {
+          "trades": 46,
+          "net": 29.88
+        },
+        "ETH": {
+          "trades": 63,
+          "net": 44.58
+        },
+        "BNB": {
+          "trades": 11,
+          "net": 33.77
+        },
+        "XRP": {
+          "trades": 28,
+          "net": 31.16
+        },
+        "DOGE": {
+          "trades": 81,
+          "net": 200.53
+        },
+        "LINK": {
+          "trades": 27,
+          "net": -14.21
+        }
+      },
+      "floor_hit": false,
+      "floor_net_usd": 373.2
+    },
+    {
+      "label": "300_R1.5_U7_USDC_ProxyUSDTKlines",
+      "trades": 323,
+      "win_rate_pct": 42.7,
+      "net_pnl_usd": 416.19,
+      "return_pct": 138.7,
+      "profit_factor": 1.31,
+      "max_dd_pct": 14.62,
+      "losing_streak": 9,
+      "fee_usd": 43.49,
+      "funding_usd": 24.42,
+      "maker_fill_rate_pct": 92.7,
+      "by_year": {
+        "2024": 104.91,
+        "2025": 100.75,
+        "2026": 200.29,
+        "2027": 10.27
+      },
+      "by_symbol": {
+        "AVAX": {
+          "trades": 67,
+          "net": 56.61
+        },
+        "SOL": {
+          "trades": 46,
+          "net": 36.02
+        },
+        "ETH": {
+          "trades": 63,
+          "net": 51.28
+        },
+        "BNB": {
+          "trades": 11,
+          "net": 38.99
+        },
+        "XRP": {
+          "trades": 28,
+          "net": 34.46
+        },
+        "DOGE": {
+          "trades": 81,
+          "net": 212.54
+        },
+        "LINK": {
+          "trades": 27,
+          "net": -13.68
+        }
+      },
+      "floor_hit": false,
+      "floor_net_usd": 416.19
+    },
+    {
+      "label": "300_R1.5_U7_USDC_REAL_Klines",
+      "trades": 310,
+      "win_rate_pct": 42.9,
+      "net_pnl_usd": 470.95,
+      "return_pct": 157.0,
+      "profit_factor": 1.32,
+      "max_dd_pct": 14.59,
+      "losing_streak": 7,
+      "fee_usd": 46.08,
+      "funding_usd": 28.69,
+      "maker_fill_rate_pct": 92.1,
+      "by_year": {
+        "2024": 149.58,
+        "2025": 141.01,
+        "2026": 184.29,
+        "2027": -3.94
+      },
+      "by_symbol": {
+        "AVAX": {
+          "trades": 68,
+          "net": 88.45
+        },
+        "SOL": {
+          "trades": 45,
+          "net": 63.93
+        },
+        "ETH": {
+          "trades": 58,
+          "net": 35.81
+        },
+        "XRP": {
+          "trades": 26,
+          "net": 37.35
+        },
+        "DOGE": {
+          "trades": 75,
+          "net": 214.87
+        },
+        "LINK": {
+          "trades": 29,
+          "net": -1.01
+        },
+        "BNB": {
+          "trades": 9,
+          "net": 31.53
+        }
+      },
+      "floor_hit": false,
+      "floor_net_usd": 470.95
+    },
+    {
+      "label": "300_R1.5_U7_USDC_REAL_LiveSlip",
+      "trades": 310,
+      "win_rate_pct": 42.9,
+      "net_pnl_usd": 451.63,
+      "return_pct": 150.5,
+      "profit_factor": 1.31,
+      "max_dd_pct": 14.69,
+      "losing_streak": 7,
+      "fee_usd": 45.52,
+      "funding_usd": 28.31,
+      "maker_fill_rate_pct": 92.1,
+      "by_year": {
+        "2024": 146.75,
+        "2025": 134.25,
+        "2026": 174.58,
+        "2027": -3.94
+      },
+      "by_symbol": {
+        "AVAX": {
+          "trades": 68,
+          "net": 84.38
+        },
+        "SOL": {
+          "trades": 45,
+          "net": 60.23
+        },
+        "ETH": {
+          "trades": 58,
+          "net": 34.49
+        },
+        "XRP": {
+          "trades": 26,
+          "net": 36.22
+        },
+        "DOGE": {
+          "trades": 75,
+          "net": 208.74
+        },
+        "LINK": {
+          "trades": 29,
+          "net": -3.36
+        },
+        "BNB": {
+          "trades": 9,
+          "net": 30.96
+        }
+      },
+      "floor_hit": false,
+      "floor_net_usd": 451.63
+    },
+    {
+      "label": "300_R1.5_U7_USDC_REAL_NoPromoFee",
+      "trades": 310,
+      "win_rate_pct": 42.9,
+      "net_pnl_usd": 419.97,
+      "return_pct": 140.0,
+      "profit_factor": 1.29,
+      "max_dd_pct": 14.84,
+      "losing_streak": 7,
+      "fee_usd": 69.77,
+      "funding_usd": 27.63,
+      "maker_fill_rate_pct": 92.1,
+      "by_year": {
+        "2024": 141.75,
+        "2025": 122.13,
+        "2026": 160.17,
+        "2027": -4.11
+      },
+      "by_symbol": {
+        "AVAX": {
+          "trades": 68,
+          "net": 79.03
+        },
+        "SOL": {
+          "trades": 45,
+          "net": 53.48
+        },
+        "ETH": {
+          "trades": 58,
+          "net": 29.12
+        },
+        "XRP": {
+          "trades": 26,
+          "net": 33.88
+        },
+        "DOGE": {
+          "trades": 75,
+          "net": 198.94
+        },
+        "LINK": {
+          "trades": 29,
+          "net": -3.61
+        },
+        "BNB": {
+          "trades": 9,
+          "net": 29.11
+        }
+      },
+      "floor_hit": false,
+      "floor_net_usd": 419.97
+    }
+  ],
+  "runtime_sec": 24.14
+}

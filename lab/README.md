@@ -13,7 +13,9 @@
 - `exp014_multislot_study.py` — สคริปต์วิจัย `EXP-014` (`MultiSlotFastBacktester` ตรวจ `EXACT_MATCH` กับ `WalkForwardBacktester` 100%) ทดสอบ `1-Slot` vs `2-Slot` (`FREE`, `RUNNER_UNLOCK`, `OPPOSITE_OR_BE`) และ Stage 2 `$300` (`U8_NoADA` vs `+BTC`) บน `5Y fapi`
 - `exp015_anatomy_and_exit_plateau.py` — สคริปต์วิจัย `EXP-015` ผ่าตัดไส้ใน `Combined` vs `PullbackOnly`/`DonchianOnly`, `LONG` vs `SHORT`, Exit Reason, กวาด Plateau จุดออก (`TP1 R:R`, `TP1 Ratio`, `Trail ATR`, `Time Stop`) และเคส Integer-Lot `2→1+1` บน `5Y fapi`
 - `exp016_r20_live_stress_and_usdc.py` — สคริปต์วิจัย `EXP-016` รัน 5,000-run Monte Carlo Bootstrap (`R1.0%–2.5%`, `$100/$300`), Execution Friction Shocks (NoBNB, Slip `3–8 bps`, `GTX` Penetration & Random Miss), และเทียบสเปกสด `USDC-M` vs `USDT-M` (`U7_USDC` vs `U8_USDT`)
-- `results/` — คลังผลเทสสรุปถาวรและปฏิทินทางการที่นำขึ้น Git (`exp009_summary.json`, `exp010_summary.json`, `exp011_summary.json`, `exp012_tradfi_summary.json`, `exp014_multislot_summary.json`, `exp015_summary.json`, `exp016_summary.json`, `us_macro_calendar_2022_2026.json`) เพื่อแชร์ครบข้าม Mac Local ↔ Cloud
+- `exp017_usdc_live_microstructure_and_real_klines.py` — สคริปต์วิจัย `EXP-017` ดึง Orderbook Depth สด, Funding จริง `500` รอบ และกราฟ **`USDC-M` จริง `2.63` ปี (`2024-05 → 2027-01`)** เทียบกับ `USDT` ทั้งแบบ LiveSlip และ NoPromoFee
+- `exp018_exit_ratio0_stress_study.py` — สคริปต์วิจัย `EXP-018` ผ่าตัดทดสอบ **`TP1 Ratio 0%` (`BE + 100% Trail`)** vs **`45%`** ข้าม `15` ชุด (`U8/U7_USDC/U6/U12/REAL_USDC`), Jackknife `Ex-Top-5`, Round-Trip Pain, BE-Trigger Plateau, Friction Shocks และ Monte Carlo 5,000 รอบ
+- `results/` — คลังผลเทสสรุปถาวรและปฏิทินทางการที่นำขึ้น Git (`exp009_summary.json`, `exp010_summary.json`, `exp011_summary.json`, `exp012_tradfi_summary.json`, `exp014_multislot_summary.json`, `exp015_summary.json`, `exp016_summary.json`, `exp017_usdc_real_summary.json`, `exp018_exit_ratio0_summary.json`, `us_macro_calendar_2022_2026.json`) เพื่อแชร์ครบข้าม Mac Local ↔ Cloud
 
 ## วิธีใช้งาน (Mac Local หรือ Cloud)
 
@@ -49,6 +51,12 @@ PYTHONUNBUFFERED=1 bot/.venv/bin/python -m lab.exp015_anatomy_and_exit_plateau
 
 # รัน EXP-016 ทดสอบ Monte Carlo 5,000 รอบ + Friction Shocks + Live USDC-M Specs
 PYTHONUNBUFFERED=1 bot/.venv/bin/python -m lab.exp016_r20_live_stress_and_usdc
+
+# รัน EXP-017 ตรวจ Orderbook/Funding สด + Backtest กราฟ USDC-M จริง 2.63 ปี
+PYTHONUNBUFFERED=1 bot/.venv/bin/python -m lab.exp017_usdc_live_microstructure_and_real_klines
+
+# รัน EXP-018 ผ่าตัดทดสอบ TP1 Ratio 0% (BE+100% Trail) vs Live 45%
+PYTHONUNBUFFERED=1 bot/.venv/bin/python -m lab.exp018_exit_ratio0_stress_study
 ```
 
 > **หมายเหตุ:** ไฟล์แคชเก็บไว้ใน `bot/data/cache/` และผลลัพธ์ JSON ดิบเก็บใน `lab/output/` (ทั้งคู่ถูก `.gitignore`) ส่วนผลสรุปถาวรและปฏิทินทางการเก็บใน `lab/results/` (ขึ้น Git เพื่อให้ทั้ง Mac Local และ Cloud ใช้งานร่วมกันได้) — หลังจบการทดลองแต่ละรอบให้สรุปผลลง [EXPERIMENTS.md](../EXPERIMENTS.md) เสมอ

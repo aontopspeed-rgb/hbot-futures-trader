@@ -32,7 +32,7 @@
 
 ## 2. ผลจำลองจริง 365 วันบน Binance USDⓈ-M Futures (2026-01-01 → 2027-01-01)
 
-> **สมุดแล็บฉบับเต็มทุกรอบ (`EXP-001`–`EXP-016` + Backlog):** ดู **[EXPERIMENTS.md](EXPERIMENTS.md)**
+> **สมุดแล็บฉบับเต็มทุกรอบ (`EXP-001`–`EXP-018` + Backlog):** ดู **[EXPERIMENTS.md](EXPERIMENTS.md)**
 
 จำลองด้วย `round3_combined` (`h1_pullback_cta` + `h1_donchian_48`), สเปกเหรียญจริงจาก `fapi.binance.com` (`BTC: stepSize 0.001 / minNotional \$50`, `ETH: 0.001 / \$20`, `SOL: 0.01 / \$5`), และค่า Fee `USDT-M` (หักส่วนลด BNB `10%`: **`0.018%` Maker / `0.045%` Taker**):
 
@@ -74,7 +74,7 @@
 | `10.0%` (`20x`) | `$1,654.46` (`DD 63.5%`) | `$287.07` | `89.8%` | **`100.0%`** | **`$18.92`** | ห้ามใช้ — ล้างพอร์ตจาก Volatility Drag! |
 
 - **แผนจริตพี่ (กล้าได้กล้าเสียคุมกรอบ — อัปเดตจาก `EXP-016` ฐาน 5 ปีจริง):** Stage 0 Demo คง `1.0%` จนผ่าน 5–10 ไม้จริงเพื่อเช็กความนิ่งโค้ดก่อน → พอขึ้น Stage 1 (`$100`) เลือกได้ 2 เส้นทางหลัก:
-  1. **ทางเลือกสมดุลเด่น (`EXP-016`):** สลับ **`U7_USDC`** (`ETH,SOL,BNB,AVAX,LINK,DOGE,XRP`, ไม่มี `DOTUSDC`) ที่ **`Risk 1.5%`** (`+$216.36, PF 1.24, DD 19.6%`, Floor `$70`) — กำไรเกือบเท่า `USDT R2.0%` แต่ **DD ต่ำกว่าเกือบ `10%`** และ **ไม่ต้องแก้ `risk.py`** *(ต้องตรวจสเปรด/สภาพคล่องสด + Carbon Audit ก่อน)*
+  1. **ทางเลือกสมดุลเด่น (`EXP-016` & `EXP-017` ยืนยันบนกราฟจริง!):** สลับ **`U7_USDC`** (`ETH,SOL,BNB,AVAX,LINK,DOGE,XRP`, ไม่มี `DOTUSDC`) ที่ **`Risk 1.5%`** (`5Y: +$216.36, PF 1.24, DD 19.6%` | `2.63Y กราฟ USDC จริง + LiveSlip: +$152.21, PF 1.31, DD 14.7%`, Floor `$70`) — Orderbook สดลึกเกินพอร์ต `3x–300x`, กำไรสูงกว่า `USDT R2.0%` แต่ **DD ต่ำกว่ามาก** และ **ไม่ต้องแก้ `risk.py`** *(ต้องคง Single-Asset Mode + โอน `$100` เป็น `USDC` + ทำ `AUDIT-002` ก่อน)*
   2. **ทางเลือก `USDT` สายลุย:** คง `U8_NoADA` ที่ `1.0%–1.5%` หรือขยับสูงสุด **`2.0%`** *(ตัด `2.5%` ทิ้งตาม `EXP-016` เพราะ `P95 DD 45.4%–54.5%` ไม่คุ้ม! ห้ามแตะ `5%–10%` เด็ดขาด)*
 - **หมายเหตุโค้ดก่อนขยับเกิน `1.5%`:** ปัจจุบัน [risk.py](bot/src/hbot/risk.py) (line 96) ล็อกเพดานแข็งไว้ที่ `1.5%` (`0.015`) และ `EQUITY_FLOOR_USD=80.0` (`-20%`) — ถ้าจะปรับใช้ **`2.0%`** ใน Stage 1 ต้องปลดเพดานใน `risk.py` + **ลด `EQUITY_FLOOR_USD` เป็น `$60–$65`** (ห้ามใช้ `$80` เพราะ Monte Carlo 5 ปีชี้โอกาสชน `20.2%`/ปี!) + ทำ **`Gemini Carbon (High)` Audit** ก่อนเปิดเงินจริง
 - **กฎแยกกระเป๋า:** หากอยากเทรดมือซิ่ง `20x`–`50x` ให้แยกบัญชีต่างหาก ห้ามกดแทรกในบัญชีที่บอทรันอยู่
@@ -90,10 +90,10 @@
 | **`5Y`** (`2022–2026`) | `511` | `$79.32` | `-$20.68` | `0.93` | `29.21%` | `10` | **ชน** | `-$20.11` |
 
 > [!WARNING]
-> **ข้อค้นพบสำคัญจากงานวิจัย `EXP-008`–`EXP-016` (เก็บผลถาวรครบใน [lab/results/](lab/README.md)):**
+> **ข้อค้นพบสำคัญจากงานวิจัย `EXP-008`–`EXP-018` (เก็บผลถาวรครบใน [lab/results/](lab/README.md)):**
 > - **คริปโต 5 ปี (`2022–2026`, `fapi`):** ผลสวยของ `ETH,SOL,BNB` มาจากปี `2026` ปีเดียว (`4Y/5Y` ชน Floor ทุกความเสี่ยง!) แต่ **`U8_NoADA_K2 + M5a` (`Donchian ADX>=22` + `PortCD 24h`)** ทำกำไร **`5/5` ปีบวก** ทั้งที่ `Risk 1.0%` (`+$71.40, DD 13.7%`), `1.5%` (`+$106.12, DD 25.2%`), และ `2.0%` (`+$229.67, DD 29.0%`)
 > - **ตัดทิ้งได้ (ไม่คุ้ม — `EXP-010/011/014`):** `PAXGUSDT` ทองคำ (`-$22.92`), **Per-Symbol Cooldown**, **Macro Calendar Blackout (`FOMC/CPI/NFP`)**, **`2-Slot FREE`** (`same-bar double SL` `27–49` ครั้ง, แพ้ `1-Slot` ขาด), และ **การใส่ `BTC` ใน Stage 2 `$300`** (`$300 U8_NoADA 1-Slot`: **`+$275.46, +91.8%, PF 1.19, DD 14.6%, 5/5 yrs`** ชนะ `+BTC` ที่ **`+$132.27` & ชน Floor** ขาดกว่า `2x`!)
-> - **ยืนยันค่า Live & แรงเสียดทาน (`EXP-015/016`):** `Combined` (`Pullback+Donchian`) ชนะรันเดี่ยว `2x–4x`, ค่า Live (`1.8R / 45% / 2.3x ATR / TS=0h`) อยู่บนที่ราบเสถียรและรอดทุก Friction Shock (แม้ Slip `8 bps` หรือ `NoBNB+3bps+Pen0.05%`), และพบ **`U7_USDC R1.5%`** (`+$216.36, PF 1.24, DD 19.6%`) เป็นทางเลือกเด่นสำหรับ Stage 1!
+> - **ยืนยันค่า Live, `USDC-M` จริง & โครงสร้างจุดออก (`EXP-015`–`EXP-018`):** `Combined` ชนะรันเดี่ยว `2x–4x`, ค่า Live (`1.8R / 45% / 2.3x ATR / TS=0h`) รอดทุก Friction Shock; **`EXP-017` ยืนยันบน Orderbook สด + กราฟ `USDC` จริง `2.63 ปี`** ว่า **`U7_USDC R1.5%`** ชนะ `USDT` ขาดทุกขั้น (แม้ใส่ LiveSlip และตัดโปร `0%` Maker); และ **`EXP-018`** พบ **`TP1 Ratio 0%` (`BE + 100% Trail`)** ชนะ `45%` ครบ `15/15` ชุด + รอดตัดไม้ฟลุก `Ex-Top-5` *(จดเป็นตัวเลือกอัปเกรด Stage 1+ หลังแก้ `binance.py` + `AUDIT-002`)*
 > - **`TradFi` (`EXP-012`, `2026` `7–12 เดือน`):** `G1_NoSatSun` ชนะชัดเจน, สหสัมพันธ์รายเดือนกับคริปโตต่ำมาก (**`corr = +0.145`**), ตัวเด่นคือ **`XAG (+$15.62)` / `NVDA (+$18.41)` / `CL (+$14.46 G2)`** — *ยังเป็น Watchlist รอประวัติ `>= 18 เดือน`*
 > - **อัปเกรดขึ้น Stage 0 Demo เรียบร้อยแล้ว (`2027-01-02`):** ผ่าน `Gemini Carbon (High)` Post-Deploy Audit (`AUDIT-001`, `BUG-016` + `BUG-017a..f`) + Unit Tests `52/52` + บังคับ `AI_MODE=RULE_ONLY` + Parity 100% กับ `EXP-011` (`608t`, `+$71.40`, `PF 1.16`, `MaxDD 13.72%`) — เริ่มเก็บ `5–10` ไม้จริงจาก **`U8_NoADA + Top-2 + M5a`** (`Risk 1.0%`) บน Demo เพื่อตรวจ `userTrades` (`EXP-013`) ก่อนขึ้น Stage 1!
 
@@ -204,5 +204,5 @@ cd /home/tanapol/hbot-futures-trader/bot && sudo docker compose up -d
 ### ขั้นตอนถัดไปที่รอทำ
 - [ ] เฝ้าสังเกต **Stage 0 (Binance Demo — `U8_NoADA + Top-2 + M5a`)** 2–4 สัปดาห์ *(เป้าขั้นต่ำ 5–10 ไม้จริงเพื่อเช็กความนิ่งโค้ด)* — ตรวจไม้แรกที่เข้าออกจริง (`GTX` → `STOP_MARKET` → `TP1` → BE `+0.10%` → Chandelier Trail → `userTrades` PnL/Fee) (`EXP-013`)
 - [x] ทดสอบ **Macro Calendar Blackout Filter (`FOMC/CPI/NFP` 2022–2026) + Per-Symbol Cooldown + `Top-K + M5a`** ใน `EXP-011` ([exp011_summary.json](lab/results/exp011_summary.json)): **ตัด Macro Blackout & Per-Symbol Cooldown ทิ้ง** (ไม่คุ้ม/แพ้ `PortCD 24h`)
-- [ ] **Stage 1 (`\$100` เงินจริงบน `binance.bh`):** **สลับเป็น `Gemini Carbon (High)` ทำ Audit (`AUDIT-002`) ก่อนเปิดเงินจริง** *(ทางเลือกเด่นจาก `EXP-016`: ใช้ `U7_USDC R1.5%` + `Floor $70` โดยตรวจสภาพคล่องสดก่อน ไม่ต้องแก้ `risk.py`; หรือใช้ `U8_NoADA USDT` ที่ `1.0%–1.5%` / สูงสุด `2.0%` ซึ่งต้องปลดเพดาน `0.015` ใน [risk.py](bot/src/hbot/risk.py) + ลด `EQUITY_FLOOR_USD=60–65` + `DAILY_LOSS_LIMIT_PCT=0.06`)* → สร้าง API Key จริง (ติ๊กเฉพาะ `Enable Futures`, **ห้ามเปิด Withdraw**, IP Whitelist `35.198.212.16`) แล้วสลับ `.env` เป็นชุด Stage 1 (`EXCHANGE_MODE=mainnet`, `ADAPTIVE_MODE=STATIC`, `EQUITY_CAP_USD=0.0`)
+- [ ] **Stage 1 (`\$100` เงินจริงบน `binance.bh`):** **สลับเป็น `Gemini Carbon (High)` ทำ Audit (`AUDIT-002`) ก่อนเปิดเงินจริง** *(ทางเลือกอันดับ 1 จาก `EXP-016/017`: ใช้ **`U7_USDC R1.5%`** + `Floor $70` โดยคง **Single-Asset Mode** และถือทุนเป็น `USDC` ใน Futures wallet ไม่ต้องแก้ `risk.py`; ตัวเลือกเสริมจาก `EXP-018`: พิจารณาเปิด **`TP1 Ratio 0%`** หลังแก้ `binance.py` + `AUDIT-002`; หรือใช้ `U8_NoADA USDT` ที่ `1.0%–1.5%` / สูงสุด `2.0%` ซึ่งต้องปลดเพดาน `0.015` ใน [risk.py](bot/src/hbot/risk.py) + ลด `EQUITY_FLOOR_USD=60–65` + `DAILY_LOSS_LIMIT_PCT=0.06`)* → สร้าง API Key จริง (ติ๊กเฉพาะ `Enable Futures`, **ห้ามเปิด Withdraw**, IP Whitelist `35.198.212.16`) แล้วสลับ `.env` เป็นชุด Stage 1 (`EXCHANGE_MODE=mainnet`, `ADAPTIVE_MODE=STATIC`, `EQUITY_CAP_USD=0.0`)
 - [ ] **Stage 2 (`\$300` เต็มงบ 10,000฿):** **สลับเป็น `Gemini Carbon (High)` ทำ Audit อีกรอบก่อนเติมทุน** → **คง `U8_NoADA` (หรือ `U7_USDC`) + `MAX_OPEN_POSITIONS=1` (ห้ามใส่ `BTC` ตาม `EXP-014`!)**, `INITIAL_CAPITAL=300.0`, `MAX_NOTIONAL_USD=750.0`, `RISK_PER_TRADE_PCT=0.01–0.015` (`EQUITY_FLOOR_USD=240.0` / `210.0`) เฉพาะเมื่อ Stage 1 ผ่าน `PF >= 1.25` และ `MaxDD < 10%` (30–50 ไม้)

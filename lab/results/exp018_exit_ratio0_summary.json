@@ -1,0 +1,2986 @@
+{
+  "experiment": "EXP-018",
+  "date": "2027-01-02",
+  "part_a_matrix": [
+    {
+      "tag": "U8_USDT_100_R1.0",
+      "r45": {
+        "label": "U8_USDT_100_R1.0_R45",
+        "tp1_ratio": 0.45,
+        "trades": 608,
+        "win_rate_pct": 40.1,
+        "net_pnl_usd": 71.4,
+        "return_pct": 71.4,
+        "profit_factor": 1.16,
+        "max_dd_pct": 13.72,
+        "losing_streak": 8,
+        "fee_usd": 21.25,
+        "is_pf": 1.11,
+        "oos_pf": 1.24,
+        "winning_years": "5/5",
+        "by_year": {
+          "2022": 4.51,
+          "2023": 4.45,
+          "2024": 26.41,
+          "2025": 6.73,
+          "2026": 29.36
+        },
+        "tp1_hit_cnt": 244,
+        "roundtrip_lt_025r": 0,
+        "roundtrip_lt_050r": 0,
+        "roundtrip_neg": 0,
+        "avg_win_r": 1.82,
+        "max_win_r": 5.24,
+        "ex_top1": {
+          "net": 64.87,
+          "pf": 1.15
+        },
+        "ex_top3": {
+          "net": 52.59,
+          "pf": 1.12
+        },
+        "ex_top5": {
+          "net": 42.13,
+          "pf": 1.09
+        },
+        "floor_hit": false,
+        "floor_net_usd": 71.4
+      },
+      "r00": {
+        "label": "U8_USDT_100_R1.0_R00",
+        "tp1_ratio": 0.0,
+        "trades": 602,
+        "win_rate_pct": 40.7,
+        "net_pnl_usd": 96.87,
+        "return_pct": 96.9,
+        "profit_factor": 1.2,
+        "max_dd_pct": 14.5,
+        "losing_streak": 8,
+        "fee_usd": 25.0,
+        "is_pf": 1.15,
+        "oos_pf": 1.28,
+        "winning_years": "5/5",
+        "by_year": {
+          "2022": 6.3,
+          "2023": 10.35,
+          "2024": 29.8,
+          "2025": 18.29,
+          "2026": 31.99
+        },
+        "tp1_hit_cnt": 245,
+        "roundtrip_lt_025r": 1,
+        "roundtrip_lt_050r": 9,
+        "roundtrip_neg": 0,
+        "avg_win_r": 1.86,
+        "max_win_r": 7.98,
+        "ex_top1": {
+          "net": 86.49,
+          "pf": 1.18
+        },
+        "ex_top3": {
+          "net": 67.9,
+          "pf": 1.14
+        },
+        "ex_top5": {
+          "net": 51.44,
+          "pf": 1.11
+        },
+        "floor_hit": false,
+        "floor_net_usd": 96.87
+      },
+      "delta_net_usd": 25.47,
+      "delta_dd_pct": 0.78,
+      "r00_beats_r45_years": "5/5"
+    },
+    {
+      "tag": "U8_USDT_100_R1.5",
+      "r45": {
+        "label": "U8_USDT_100_R1.5_R45",
+        "tp1_ratio": 0.45,
+        "trades": 616,
+        "win_rate_pct": 40.3,
+        "net_pnl_usd": 106.12,
+        "return_pct": 106.1,
+        "profit_factor": 1.15,
+        "max_dd_pct": 25.16,
+        "losing_streak": 8,
+        "fee_usd": 33.49,
+        "is_pf": 1.09,
+        "oos_pf": 1.24,
+        "winning_years": "4/5",
+        "by_year": {
+          "2022": -0.25,
+          "2023": 7.2,
+          "2024": 35.13,
+          "2025": 17.71,
+          "2026": 46.42
+        },
+        "tp1_hit_cnt": 248,
+        "roundtrip_lt_025r": 0,
+        "roundtrip_lt_050r": 0,
+        "roundtrip_neg": 0,
+        "avg_win_r": 1.81,
+        "max_win_r": 5.21,
+        "ex_top1": {
+          "net": 96.16,
+          "pf": 1.14
+        },
+        "ex_top3": {
+          "net": 77.38,
+          "pf": 1.11
+        },
+        "ex_top5": {
+          "net": 59.96,
+          "pf": 1.09
+        },
+        "floor_hit": false,
+        "floor_net_usd": 106.12
+      },
+      "r00": {
+        "label": "U8_USDT_100_R1.5_R00",
+        "tp1_ratio": 0.0,
+        "trades": 611,
+        "win_rate_pct": 40.4,
+        "net_pnl_usd": 136.53,
+        "return_pct": 136.5,
+        "profit_factor": 1.18,
+        "max_dd_pct": 21.35,
+        "losing_streak": 8,
+        "fee_usd": 39.63,
+        "is_pf": 1.11,
+        "oos_pf": 1.27,
+        "winning_years": "5/5",
+        "by_year": {
+          "2022": 2.84,
+          "2023": 11.65,
+          "2024": 43.74,
+          "2025": 26.8,
+          "2026": 51.42
+        },
+        "tp1_hit_cnt": 247,
+        "roundtrip_lt_025r": 1,
+        "roundtrip_lt_050r": 9,
+        "roundtrip_neg": 0,
+        "avg_win_r": 1.85,
+        "max_win_r": 7.98,
+        "ex_top1": {
+          "net": 120.59,
+          "pf": 1.16
+        },
+        "ex_top3": {
+          "net": 91.65,
+          "pf": 1.12
+        },
+        "ex_top5": {
+          "net": 64.34,
+          "pf": 1.08
+        },
+        "floor_hit": false,
+        "floor_net_usd": 136.53
+      },
+      "delta_net_usd": 30.41,
+      "delta_dd_pct": -3.81,
+      "r00_beats_r45_years": "5/5"
+    },
+    {
+      "tag": "U8_USDT_100_R2.0",
+      "r45": {
+        "label": "U8_USDT_100_R2.0_R45",
+        "tp1_ratio": 0.45,
+        "trades": 619,
+        "win_rate_pct": 41.0,
+        "net_pnl_usd": 229.67,
+        "return_pct": 229.7,
+        "profit_factor": 1.19,
+        "max_dd_pct": 29.03,
+        "losing_streak": 8,
+        "fee_usd": 55.19,
+        "is_pf": 1.13,
+        "oos_pf": 1.28,
+        "winning_years": "5/5",
+        "by_year": {
+          "2022": 16.38,
+          "2023": 13.01,
+          "2024": 57.78,
+          "2025": 57.42,
+          "2026": 85.14
+        },
+        "tp1_hit_cnt": 254,
+        "roundtrip_lt_025r": 0,
+        "roundtrip_lt_050r": 0,
+        "roundtrip_neg": 0,
+        "avg_win_r": 1.82,
+        "max_win_r": 5.91,
+        "ex_top1": {
+          "net": 209.98,
+          "pf": 1.18
+        },
+        "ex_top3": {
+          "net": 173.64,
+          "pf": 1.15
+        },
+        "ex_top5": {
+          "net": 141.44,
+          "pf": 1.12
+        },
+        "floor_hit": false,
+        "floor_net_usd": 229.67
+      },
+      "r00": {
+        "label": "U8_USDT_100_R2.0_R00",
+        "tp1_ratio": 0.0,
+        "trades": 614,
+        "win_rate_pct": 41.0,
+        "net_pnl_usd": 251.82,
+        "return_pct": 251.8,
+        "profit_factor": 1.2,
+        "max_dd_pct": 27.6,
+        "losing_streak": 8,
+        "fee_usd": 61.75,
+        "is_pf": 1.14,
+        "oos_pf": 1.3,
+        "winning_years": "5/5",
+        "by_year": {
+          "2022": 19.15,
+          "2023": 17.07,
+          "2024": 71.94,
+          "2025": 51.53,
+          "2026": 91.98
+        },
+        "tp1_hit_cnt": 252,
+        "roundtrip_lt_025r": 1,
+        "roundtrip_lt_050r": 9,
+        "roundtrip_neg": 0,
+        "avg_win_r": 1.85,
+        "max_win_r": 7.98,
+        "ex_top1": {
+          "net": 223.53,
+          "pf": 1.18
+        },
+        "ex_top3": {
+          "net": 170.75,
+          "pf": 1.14
+        },
+        "ex_top5": {
+          "net": 122.55,
+          "pf": 1.1
+        },
+        "floor_hit": false,
+        "floor_net_usd": 251.82
+      },
+      "delta_net_usd": 22.15,
+      "delta_dd_pct": -1.43,
+      "r00_beats_r45_years": "4/5"
+    },
+    {
+      "tag": "U7_USDC_100_R1.0",
+      "r45": {
+        "label": "U7_USDC_100_R1.0_R45",
+        "tp1_ratio": 0.45,
+        "trades": 603,
+        "win_rate_pct": 41.0,
+        "net_pnl_usd": 123.04,
+        "return_pct": 123.0,
+        "profit_factor": 1.24,
+        "max_dd_pct": 13.45,
+        "losing_streak": 9,
+        "fee_usd": 16.02,
+        "is_pf": 1.16,
+        "oos_pf": 1.38,
+        "winning_years": "6/6",
+        "by_year": {
+          "2022": 17.1,
+          "2023": 6.55,
+          "2024": 29.13,
+          "2025": 21.26,
+          "2026": 46.99,
+          "2027": 2.03
+        },
+        "tp1_hit_cnt": 247,
+        "roundtrip_lt_025r": 0,
+        "roundtrip_lt_050r": 0,
+        "roundtrip_neg": 0,
+        "avg_win_r": 1.85,
+        "max_win_r": 5.24,
+        "ex_top1": {
+          "net": 115.61,
+          "pf": 1.22
+        },
+        "ex_top3": {
+          "net": 101.02,
+          "pf": 1.2
+        },
+        "ex_top5": {
+          "net": 88.41,
+          "pf": 1.17
+        },
+        "floor_hit": false,
+        "floor_net_usd": 123.04
+      },
+      "r00": {
+        "label": "U7_USDC_100_R1.0_R00",
+        "tp1_ratio": 0.0,
+        "trades": 604,
+        "win_rate_pct": 41.1,
+        "net_pnl_usd": 156.84,
+        "return_pct": 156.8,
+        "profit_factor": 1.28,
+        "max_dd_pct": 14.6,
+        "losing_streak": 9,
+        "fee_usd": 20.75,
+        "is_pf": 1.2,
+        "oos_pf": 1.4,
+        "winning_years": "6/6",
+        "by_year": {
+          "2022": 17.01,
+          "2023": 13.57,
+          "2024": 38.33,
+          "2025": 35.09,
+          "2026": 51.57,
+          "2027": 1.25
+        },
+        "tp1_hit_cnt": 248,
+        "roundtrip_lt_025r": 1,
+        "roundtrip_lt_050r": 6,
+        "roundtrip_neg": 0,
+        "avg_win_r": 1.9,
+        "max_win_r": 8.0,
+        "ex_top1": {
+          "net": 144.42,
+          "pf": 1.26
+        },
+        "ex_top3": {
+          "net": 121.11,
+          "pf": 1.22
+        },
+        "ex_top5": {
+          "net": 100.91,
+          "pf": 1.18
+        },
+        "floor_hit": false,
+        "floor_net_usd": 156.84
+      },
+      "delta_net_usd": 33.8,
+      "delta_dd_pct": 1.15,
+      "r00_beats_r45_years": "4/6"
+    },
+    {
+      "tag": "U7_USDC_100_R1.5",
+      "r45": {
+        "label": "U7_USDC_100_R1.5_R45",
+        "tp1_ratio": 0.45,
+        "trades": 605,
+        "win_rate_pct": 41.0,
+        "net_pnl_usd": 216.36,
+        "return_pct": 216.4,
+        "profit_factor": 1.24,
+        "max_dd_pct": 19.57,
+        "losing_streak": 9,
+        "fee_usd": 27.8,
+        "is_pf": 1.15,
+        "oos_pf": 1.38,
+        "winning_years": "6/6",
+        "by_year": {
+          "2022": 23.71,
+          "2023": 9.13,
+          "2024": 47.8,
+          "2025": 45.42,
+          "2026": 86.38,
+          "2027": 3.93
+        },
+        "tp1_hit_cnt": 248,
+        "roundtrip_lt_025r": 0,
+        "roundtrip_lt_050r": 0,
+        "roundtrip_neg": 0,
+        "avg_win_r": 1.85,
+        "max_win_r": 5.22,
+        "ex_top1": {
+          "net": 203.46,
+          "pf": 1.23
+        },
+        "ex_top3": {
+          "net": 178.02,
+          "pf": 1.2
+        },
+        "ex_top5": {
+          "net": 153.22,
+          "pf": 1.17
+        },
+        "floor_hit": false,
+        "floor_net_usd": 216.36
+      },
+      "r00": {
+        "label": "U7_USDC_100_R1.5_R00",
+        "tp1_ratio": 0.0,
+        "trades": 605,
+        "win_rate_pct": 41.0,
+        "net_pnl_usd": 265.74,
+        "return_pct": 265.7,
+        "profit_factor": 1.27,
+        "max_dd_pct": 21.17,
+        "losing_streak": 9,
+        "fee_usd": 35.85,
+        "is_pf": 1.18,
+        "oos_pf": 1.39,
+        "winning_years": "6/6",
+        "by_year": {
+          "2022": 23.37,
+          "2023": 19.94,
+          "2024": 64.42,
+          "2025": 64.22,
+          "2026": 91.6,
+          "2027": 2.23
+        },
+        "tp1_hit_cnt": 248,
+        "roundtrip_lt_025r": 1,
+        "roundtrip_lt_050r": 6,
+        "roundtrip_neg": 0,
+        "avg_win_r": 1.9,
+        "max_win_r": 8.0,
+        "ex_top1": {
+          "net": 243.62,
+          "pf": 1.25
+        },
+        "ex_top3": {
+          "net": 200.59,
+          "pf": 1.2
+        },
+        "ex_top5": {
+          "net": 162.07,
+          "pf": 1.16
+        },
+        "floor_hit": false,
+        "floor_net_usd": 265.74
+      },
+      "delta_net_usd": 49.38,
+      "delta_dd_pct": 1.6,
+      "r00_beats_r45_years": "4/6"
+    },
+    {
+      "tag": "U7_USDC_100_R2.0",
+      "r45": {
+        "label": "U7_USDC_100_R2.0_R45",
+        "tp1_ratio": 0.45,
+        "trades": 605,
+        "win_rate_pct": 41.0,
+        "net_pnl_usd": 287.83,
+        "return_pct": 287.8,
+        "profit_factor": 1.23,
+        "max_dd_pct": 25.13,
+        "losing_streak": 9,
+        "fee_usd": 37.77,
+        "is_pf": 1.13,
+        "oos_pf": 1.39,
+        "winning_years": "6/6",
+        "by_year": {
+          "2022": 31.29,
+          "2023": 11.9,
+          "2024": 67.11,
+          "2025": 56.26,
+          "2026": 117.29,
+          "2027": 3.93
+        },
+        "tp1_hit_cnt": 248,
+        "roundtrip_lt_025r": 0,
+        "roundtrip_lt_050r": 0,
+        "roundtrip_neg": 0,
+        "avg_win_r": 1.85,
+        "max_win_r": 5.22,
+        "ex_top1": {
+          "net": 267.38,
+          "pf": 1.21
+        },
+        "ex_top3": {
+          "net": 229.36,
+          "pf": 1.18
+        },
+        "ex_top5": {
+          "net": 194.04,
+          "pf": 1.15
+        },
+        "floor_hit": false,
+        "floor_net_usd": 287.83
+      },
+      "r00": {
+        "label": "U7_USDC_100_R2.0_R00",
+        "tp1_ratio": 0.0,
+        "trades": 605,
+        "win_rate_pct": 41.0,
+        "net_pnl_usd": 362.05,
+        "return_pct": 362.0,
+        "profit_factor": 1.27,
+        "max_dd_pct": 26.14,
+        "losing_streak": 9,
+        "fee_usd": 47.57,
+        "is_pf": 1.17,
+        "oos_pf": 1.42,
+        "winning_years": "6/6",
+        "by_year": {
+          "2022": 30.55,
+          "2023": 27.27,
+          "2024": 93.95,
+          "2025": 82.74,
+          "2026": 125.34,
+          "2027": 2.23
+        },
+        "tp1_hit_cnt": 248,
+        "roundtrip_lt_025r": 1,
+        "roundtrip_lt_050r": 6,
+        "roundtrip_neg": 0,
+        "avg_win_r": 1.9,
+        "max_win_r": 8.0,
+        "ex_top1": {
+          "net": 325.25,
+          "pf": 1.24
+        },
+        "ex_top3": {
+          "net": 258.67,
+          "pf": 1.19
+        },
+        "ex_top5": {
+          "net": 199.24,
+          "pf": 1.15
+        },
+        "floor_hit": false,
+        "floor_net_usd": 362.05
+      },
+      "delta_net_usd": 74.22,
+      "delta_dd_pct": 1.01,
+      "r00_beats_r45_years": "4/6"
+    },
+    {
+      "tag": "U8_USDT_300_R1.0",
+      "r45": {
+        "label": "U8_USDT_300_R1.0_R45",
+        "tp1_ratio": 0.45,
+        "trades": 619,
+        "win_rate_pct": 41.0,
+        "net_pnl_usd": 275.46,
+        "return_pct": 91.8,
+        "profit_factor": 1.19,
+        "max_dd_pct": 14.63,
+        "losing_streak": 8,
+        "fee_usd": 69.32,
+        "is_pf": 1.13,
+        "oos_pf": 1.29,
+        "winning_years": "5/5",
+        "by_year": {
+          "2022": 21.69,
+          "2023": 15.58,
+          "2024": 73.78,
+          "2025": 68.28,
+          "2026": 96.17
+        },
+        "tp1_hit_cnt": 254,
+        "roundtrip_lt_025r": 0,
+        "roundtrip_lt_050r": 0,
+        "roundtrip_neg": 0,
+        "avg_win_r": 1.81,
+        "max_win_r": 5.91,
+        "ex_top1": {
+          "net": 255.62,
+          "pf": 1.18
+        },
+        "ex_top3": {
+          "net": 216.93,
+          "pf": 1.15
+        },
+        "ex_top5": {
+          "net": 181.6,
+          "pf": 1.13
+        },
+        "floor_hit": false,
+        "floor_net_usd": 275.46
+      },
+      "r00": {
+        "label": "U8_USDT_300_R1.0_R00",
+        "tp1_ratio": 0.0,
+        "trades": 614,
+        "win_rate_pct": 41.0,
+        "net_pnl_usd": 322.24,
+        "return_pct": 107.4,
+        "profit_factor": 1.21,
+        "max_dd_pct": 14.78,
+        "losing_streak": 8,
+        "fee_usd": 79.41,
+        "is_pf": 1.16,
+        "oos_pf": 1.29,
+        "winning_years": "5/5",
+        "by_year": {
+          "2022": 27.57,
+          "2023": 28.19,
+          "2024": 95.78,
+          "2025": 66.17,
+          "2026": 104.56
+        },
+        "tp1_hit_cnt": 252,
+        "roundtrip_lt_025r": 1,
+        "roundtrip_lt_050r": 9,
+        "roundtrip_neg": 0,
+        "avg_win_r": 1.86,
+        "max_win_r": 7.98,
+        "ex_top1": {
+          "net": 290.2,
+          "pf": 1.19
+        },
+        "ex_top3": {
+          "net": 233.23,
+          "pf": 1.15
+        },
+        "ex_top5": {
+          "net": 181.63,
+          "pf": 1.12
+        },
+        "floor_hit": false,
+        "floor_net_usd": 322.24
+      },
+      "delta_net_usd": 46.78,
+      "delta_dd_pct": 0.15,
+      "r00_beats_r45_years": "4/5"
+    },
+    {
+      "tag": "U8_USDT_300_R1.5",
+      "r45": {
+        "label": "U8_USDT_300_R1.5_R45",
+        "tp1_ratio": 0.45,
+        "trades": 617,
+        "win_rate_pct": 41.0,
+        "net_pnl_usd": 469.2,
+        "return_pct": 156.4,
+        "profit_factor": 1.19,
+        "max_dd_pct": 21.82,
+        "losing_streak": 8,
+        "fee_usd": 119.32,
+        "is_pf": 1.13,
+        "oos_pf": 1.26,
+        "winning_years": "5/5",
+        "by_year": {
+          "2022": 44.96,
+          "2023": 10.53,
+          "2024": 120.67,
+          "2025": 125.61,
+          "2026": 167.42
+        },
+        "tp1_hit_cnt": 253,
+        "roundtrip_lt_025r": 0,
+        "roundtrip_lt_050r": 0,
+        "roundtrip_neg": 0,
+        "avg_win_r": 1.81,
+        "max_win_r": 5.91,
+        "ex_top1": {
+          "net": 430.34,
+          "pf": 1.17
+        },
+        "ex_top3": {
+          "net": 361.75,
+          "pf": 1.14
+        },
+        "ex_top5": {
+          "net": 296.42,
+          "pf": 1.12
+        },
+        "floor_hit": false,
+        "floor_net_usd": 469.2
+      },
+      "r00": {
+        "label": "U8_USDT_300_R1.5_R00",
+        "tp1_ratio": 0.0,
+        "trades": 614,
+        "win_rate_pct": 41.0,
+        "net_pnl_usd": 553.41,
+        "return_pct": 184.5,
+        "profit_factor": 1.2,
+        "max_dd_pct": 21.43,
+        "losing_streak": 8,
+        "fee_usd": 139.47,
+        "is_pf": 1.16,
+        "oos_pf": 1.27,
+        "winning_years": "5/5",
+        "by_year": {
+          "2022": 51.5,
+          "2023": 38.92,
+          "2024": 152.89,
+          "2025": 125.88,
+          "2026": 184.21
+        },
+        "tp1_hit_cnt": 252,
+        "roundtrip_lt_025r": 1,
+        "roundtrip_lt_050r": 9,
+        "roundtrip_neg": 0,
+        "avg_win_r": 1.86,
+        "max_win_r": 7.98,
+        "ex_top1": {
+          "net": 498.61,
+          "pf": 1.18
+        },
+        "ex_top3": {
+          "net": 391.41,
+          "pf": 1.14
+        },
+        "ex_top5": {
+          "net": 289.52,
+          "pf": 1.11
+        },
+        "floor_hit": false,
+        "floor_net_usd": 553.41
+      },
+      "delta_net_usd": 84.21,
+      "delta_dd_pct": -0.39,
+      "r00_beats_r45_years": "5/5"
+    },
+    {
+      "tag": "U7_USDC_300_R1.0",
+      "r45": {
+        "label": "U7_USDC_300_R1.0_R45",
+        "tp1_ratio": 0.45,
+        "trades": 605,
+        "win_rate_pct": 41.0,
+        "net_pnl_usd": 380.27,
+        "return_pct": 126.8,
+        "profit_factor": 1.24,
+        "max_dd_pct": 13.46,
+        "losing_streak": 9,
+        "fee_usd": 48.3,
+        "is_pf": 1.15,
+        "oos_pf": 1.4,
+        "winning_years": "6/6",
+        "by_year": {
+          "2022": 47.54,
+          "2023": 19.57,
+          "2024": 86.87,
+          "2025": 76.05,
+          "2026": 144.12,
+          "2027": 6.19
+        },
+        "tp1_hit_cnt": 248,
+        "roundtrip_lt_025r": 0,
+        "roundtrip_lt_050r": 0,
+        "roundtrip_neg": 0,
+        "avg_win_r": 1.85,
+        "max_win_r": 5.21,
+        "ex_top1": {
+          "net": 358.26,
+          "pf": 1.23
+        },
+        "ex_top3": {
+          "net": 315.02,
+          "pf": 1.2
+        },
+        "ex_top5": {
+          "net": 276.62,
+          "pf": 1.18
+        },
+        "floor_hit": false,
+        "floor_net_usd": 380.27
+      },
+      "r00": {
+        "label": "U7_USDC_300_R1.0_R00",
+        "tp1_ratio": 0.0,
+        "trades": 605,
+        "win_rate_pct": 41.0,
+        "net_pnl_usd": 461.75,
+        "return_pct": 153.9,
+        "profit_factor": 1.27,
+        "max_dd_pct": 14.61,
+        "losing_streak": 9,
+        "fee_usd": 61.81,
+        "is_pf": 1.19,
+        "oos_pf": 1.4,
+        "winning_years": "6/6",
+        "by_year": {
+          "2022": 46.43,
+          "2023": 40.67,
+          "2024": 113.99,
+          "2025": 103.31,
+          "2026": 153.57,
+          "2027": 3.69
+        },
+        "tp1_hit_cnt": 248,
+        "roundtrip_lt_025r": 1,
+        "roundtrip_lt_050r": 6,
+        "roundtrip_neg": 0,
+        "avg_win_r": 1.9,
+        "max_win_r": 8.0,
+        "ex_top1": {
+          "net": 424.76,
+          "pf": 1.25
+        },
+        "ex_top3": {
+          "net": 355.36,
+          "pf": 1.21
+        },
+        "ex_top5": {
+          "net": 295.48,
+          "pf": 1.18
+        },
+        "floor_hit": false,
+        "floor_net_usd": 461.75
+      },
+      "delta_net_usd": 81.48,
+      "delta_dd_pct": 1.15,
+      "r00_beats_r45_years": "4/6"
+    },
+    {
+      "tag": "U7_USDC_300_R1.5",
+      "r45": {
+        "label": "U7_USDC_300_R1.5_R45",
+        "tp1_ratio": 0.45,
+        "trades": 605,
+        "win_rate_pct": 41.0,
+        "net_pnl_usd": 647.94,
+        "return_pct": 216.0,
+        "profit_factor": 1.24,
+        "max_dd_pct": 19.59,
+        "losing_streak": 9,
+        "fee_usd": 83.41,
+        "is_pf": 1.14,
+        "oos_pf": 1.38,
+        "winning_years": "6/6",
+        "by_year": {
+          "2022": 70.91,
+          "2023": 27.22,
+          "2024": 142.83,
+          "2025": 135.88,
+          "2026": 259.37,
+          "2027": 11.8
+        },
+        "tp1_hit_cnt": 248,
+        "roundtrip_lt_025r": 0,
+        "roundtrip_lt_050r": 0,
+        "roundtrip_neg": 0,
+        "avg_win_r": 1.85,
+        "max_win_r": 5.21,
+        "ex_top1": {
+          "net": 609.28,
+          "pf": 1.23
+        },
+        "ex_top3": {
+          "net": 533.17,
+          "pf": 1.2
+        },
+        "ex_top5": {
+          "net": 458.94,
+          "pf": 1.17
+        },
+        "floor_hit": false,
+        "floor_net_usd": 647.94
+      },
+      "r00": {
+        "label": "U7_USDC_300_R1.5_R00",
+        "tp1_ratio": 0.0,
+        "trades": 605,
+        "win_rate_pct": 41.0,
+        "net_pnl_usd": 796.35,
+        "return_pct": 265.4,
+        "profit_factor": 1.27,
+        "max_dd_pct": 21.19,
+        "losing_streak": 9,
+        "fee_usd": 107.69,
+        "is_pf": 1.18,
+        "oos_pf": 1.39,
+        "winning_years": "6/6",
+        "by_year": {
+          "2022": 69.04,
+          "2023": 60.19,
+          "2024": 193.03,
+          "2025": 192.71,
+          "2026": 274.74,
+          "2027": 6.69
+        },
+        "tp1_hit_cnt": 248,
+        "roundtrip_lt_025r": 1,
+        "roundtrip_lt_050r": 6,
+        "roundtrip_neg": 0,
+        "avg_win_r": 1.9,
+        "max_win_r": 8.0,
+        "ex_top1": {
+          "net": 730.14,
+          "pf": 1.25
+        },
+        "ex_top3": {
+          "net": 601.24,
+          "pf": 1.2
+        },
+        "ex_top5": {
+          "net": 485.7,
+          "pf": 1.16
+        },
+        "floor_hit": false,
+        "floor_net_usd": 796.35
+      },
+      "delta_net_usd": 148.41,
+      "delta_dd_pct": 1.6,
+      "r00_beats_r45_years": "4/6"
+    },
+    {
+      "tag": "U6_USDT_100_R1.0",
+      "r45": {
+        "label": "U6_USDT_100_R1.0_R45",
+        "tp1_ratio": 0.45,
+        "trades": 569,
+        "win_rate_pct": 39.2,
+        "net_pnl_usd": 56.69,
+        "return_pct": 56.7,
+        "profit_factor": 1.14,
+        "max_dd_pct": 26.1,
+        "losing_streak": 9,
+        "fee_usd": 18.58,
+        "is_pf": 1.1,
+        "oos_pf": 1.22,
+        "winning_years": "4/5",
+        "by_year": {
+          "2022": 6.44,
+          "2023": -10.97,
+          "2024": 26.08,
+          "2025": 11.06,
+          "2026": 24.08
+        },
+        "tp1_hit_cnt": 223,
+        "roundtrip_lt_025r": 0,
+        "roundtrip_lt_050r": 0,
+        "roundtrip_neg": 0,
+        "avg_win_r": 1.84,
+        "max_win_r": 5.33,
+        "ex_top1": {
+          "net": 50.14,
+          "pf": 1.13
+        },
+        "ex_top3": {
+          "net": 38.41,
+          "pf": 1.1
+        },
+        "ex_top5": {
+          "net": 28.62,
+          "pf": 1.07
+        },
+        "floor_hit": true,
+        "floor_net_usd": -20.35
+      },
+      "r00": {
+        "label": "U6_USDT_100_R1.0_R00",
+        "tp1_ratio": 0.0,
+        "trades": 565,
+        "win_rate_pct": 39.5,
+        "net_pnl_usd": 83.04,
+        "return_pct": 83.0,
+        "profit_factor": 1.19,
+        "max_dd_pct": 26.85,
+        "losing_streak": 9,
+        "fee_usd": 21.7,
+        "is_pf": 1.14,
+        "oos_pf": 1.29,
+        "winning_years": "4/5",
+        "by_year": {
+          "2022": 9.44,
+          "2023": -9.56,
+          "2024": 28.18,
+          "2025": 24.0,
+          "2026": 30.96
+        },
+        "tp1_hit_cnt": 223,
+        "roundtrip_lt_025r": 1,
+        "roundtrip_lt_050r": 6,
+        "roundtrip_neg": 0,
+        "avg_win_r": 1.92,
+        "max_win_r": 7.98,
+        "ex_top1": {
+          "net": 72.29,
+          "pf": 1.17
+        },
+        "ex_top3": {
+          "net": 53.71,
+          "pf": 1.13
+        },
+        "ex_top5": {
+          "net": 36.95,
+          "pf": 1.09
+        },
+        "floor_hit": false,
+        "floor_net_usd": 83.04
+      },
+      "delta_net_usd": 26.35,
+      "delta_dd_pct": 0.75,
+      "r00_beats_r45_years": "5/5"
+    },
+    {
+      "tag": "U12_USDT_100_R1.0",
+      "r45": {
+        "label": "U12_USDT_100_R1.0_R45",
+        "tp1_ratio": 0.45,
+        "trades": 598,
+        "win_rate_pct": 36.5,
+        "net_pnl_usd": 21.88,
+        "return_pct": 21.9,
+        "profit_factor": 1.06,
+        "max_dd_pct": 34.23,
+        "losing_streak": 9,
+        "fee_usd": 14.98,
+        "is_pf": 0.98,
+        "oos_pf": 1.22,
+        "winning_years": "2/5",
+        "by_year": {
+          "2022": -12.33,
+          "2023": -10.35,
+          "2024": 22.79,
+          "2025": -1.88,
+          "2026": 23.62
+        },
+        "tp1_hit_cnt": 218,
+        "roundtrip_lt_025r": 0,
+        "roundtrip_lt_050r": 0,
+        "roundtrip_neg": 0,
+        "avg_win_r": 1.92,
+        "max_win_r": 5.9,
+        "ex_top1": {
+          "net": 16.51,
+          "pf": 1.05
+        },
+        "ex_top3": {
+          "net": 6.31,
+          "pf": 1.02
+        },
+        "ex_top5": {
+          "net": -3.11,
+          "pf": 0.99
+        },
+        "floor_hit": true,
+        "floor_net_usd": -20.14
+      },
+      "r00": {
+        "label": "U12_USDT_100_R1.0_R00",
+        "tp1_ratio": 0.0,
+        "trades": 600,
+        "win_rate_pct": 36.8,
+        "net_pnl_usd": 45.9,
+        "return_pct": 45.9,
+        "profit_factor": 1.12,
+        "max_dd_pct": 30.97,
+        "losing_streak": 9,
+        "fee_usd": 17.43,
+        "is_pf": 1.03,
+        "oos_pf": 1.29,
+        "winning_years": "2/5",
+        "by_year": {
+          "2022": -10.1,
+          "2023": -11.74,
+          "2024": 33.74,
+          "2025": -0.77,
+          "2026": 34.8
+        },
+        "tp1_hit_cnt": 221,
+        "roundtrip_lt_025r": 0,
+        "roundtrip_lt_050r": 7,
+        "roundtrip_neg": 0,
+        "avg_win_r": 1.99,
+        "max_win_r": 7.98,
+        "ex_top1": {
+          "net": 36.32,
+          "pf": 1.1
+        },
+        "ex_top3": {
+          "net": 19.41,
+          "pf": 1.05
+        },
+        "ex_top5": {
+          "net": 4.26,
+          "pf": 1.01
+        },
+        "floor_hit": true,
+        "floor_net_usd": -20.21
+      },
+      "delta_net_usd": 24.02,
+      "delta_dd_pct": -3.26,
+      "r00_beats_r45_years": "4/5"
+    },
+    {
+      "tag": "REAL_USDC_2.6Y_100_R1.0",
+      "r45": {
+        "label": "REAL_USDC_2.6Y_100_R1.0_R45",
+        "tp1_ratio": 0.45,
+        "trades": 309,
+        "win_rate_pct": 42.7,
+        "net_pnl_usd": 88.26,
+        "return_pct": 88.3,
+        "profit_factor": 1.33,
+        "max_dd_pct": 9.96,
+        "losing_streak": 7,
+        "fee_usd": 8.5,
+        "is_pf": 1.4,
+        "oos_pf": 1.19,
+        "winning_years": "3/4",
+        "by_year": {
+          "2024": 31.74,
+          "2025": 23.67,
+          "2026": 33.62,
+          "2027": -0.82
+        },
+        "tp1_hit_cnt": 132,
+        "roundtrip_lt_025r": 0,
+        "roundtrip_lt_050r": 0,
+        "roundtrip_neg": 0,
+        "avg_win_r": 1.9,
+        "max_win_r": 5.24,
+        "ex_top1": {
+          "net": 79.36,
+          "pf": 1.3
+        },
+        "ex_top3": {
+          "net": 66.6,
+          "pf": 1.25
+        },
+        "ex_top5": {
+          "net": 54.64,
+          "pf": 1.2
+        },
+        "floor_hit": false,
+        "floor_net_usd": 88.26
+      },
+      "r00": {
+        "label": "REAL_USDC_2.6Y_100_R1.0_R00",
+        "tp1_ratio": 0.0,
+        "trades": 310,
+        "win_rate_pct": 42.9,
+        "net_pnl_usd": 114.01,
+        "return_pct": 114.0,
+        "profit_factor": 1.4,
+        "max_dd_pct": 10.81,
+        "losing_streak": 7,
+        "fee_usd": 10.89,
+        "is_pf": 1.51,
+        "oos_pf": 1.2,
+        "winning_years": "3/4",
+        "by_year": {
+          "2024": 38.16,
+          "2025": 32.22,
+          "2026": 44.43,
+          "2027": -0.93
+        },
+        "tp1_hit_cnt": 133,
+        "roundtrip_lt_025r": 1,
+        "roundtrip_lt_050r": 3,
+        "roundtrip_neg": 0,
+        "avg_win_r": 2.0,
+        "max_win_r": 7.99,
+        "ex_top1": {
+          "net": 99.17,
+          "pf": 1.34
+        },
+        "ex_top3": {
+          "net": 79.19,
+          "pf": 1.27
+        },
+        "ex_top5": {
+          "net": 60.83,
+          "pf": 1.21
+        },
+        "floor_hit": false,
+        "floor_net_usd": 114.01
+      },
+      "delta_net_usd": 25.75,
+      "delta_dd_pct": 0.85,
+      "r00_beats_r45_years": "3/4"
+    },
+    {
+      "tag": "REAL_USDC_2.6Y_100_R1.5",
+      "r45": {
+        "label": "REAL_USDC_2.6Y_100_R1.5_R45",
+        "tp1_ratio": 0.45,
+        "trades": 310,
+        "win_rate_pct": 42.9,
+        "net_pnl_usd": 156.66,
+        "return_pct": 156.7,
+        "profit_factor": 1.32,
+        "max_dd_pct": 14.63,
+        "losing_streak": 7,
+        "fee_usd": 15.34,
+        "is_pf": 1.41,
+        "oos_pf": 1.17,
+        "winning_years": "3/4",
+        "by_year": {
+          "2024": 49.97,
+          "2025": 46.88,
+          "2026": 61.14,
+          "2027": -1.31
+        },
+        "tp1_hit_cnt": 133,
+        "roundtrip_lt_025r": 0,
+        "roundtrip_lt_050r": 0,
+        "roundtrip_neg": 0,
+        "avg_win_r": 1.9,
+        "max_win_r": 5.21,
+        "ex_top1": {
+          "net": 140.01,
+          "pf": 1.29
+        },
+        "ex_top3": {
+          "net": 117.25,
+          "pf": 1.24
+        },
+        "ex_top5": {
+          "net": 96.23,
+          "pf": 1.2
+        },
+        "floor_hit": false,
+        "floor_net_usd": 156.66
+      },
+      "r00": {
+        "label": "REAL_USDC_2.6Y_100_R1.5_R00",
+        "tp1_ratio": 0.0,
+        "trades": 310,
+        "win_rate_pct": 42.9,
+        "net_pnl_usd": 199.02,
+        "return_pct": 199.0,
+        "profit_factor": 1.38,
+        "max_dd_pct": 15.89,
+        "losing_streak": 7,
+        "fee_usd": 19.67,
+        "is_pf": 1.51,
+        "oos_pf": 1.17,
+        "winning_years": "3/4",
+        "by_year": {
+          "2024": 60.88,
+          "2025": 59.6,
+          "2026": 79.93,
+          "2027": -1.31
+        },
+        "tp1_hit_cnt": 133,
+        "roundtrip_lt_025r": 1,
+        "roundtrip_lt_050r": 3,
+        "roundtrip_neg": 0,
+        "avg_win_r": 2.0,
+        "max_win_r": 7.99,
+        "ex_top1": {
+          "net": 173.45,
+          "pf": 1.33
+        },
+        "ex_top3": {
+          "net": 137.6,
+          "pf": 1.26
+        },
+        "ex_top5": {
+          "net": 104.43,
+          "pf": 1.2
+        },
+        "floor_hit": false,
+        "floor_net_usd": 199.02
+      },
+      "delta_net_usd": 42.36,
+      "delta_dd_pct": 1.26,
+      "r00_beats_r45_years": "3/4"
+    },
+    {
+      "tag": "REAL_USDC_2.6Y_300_R1.5",
+      "r45": {
+        "label": "REAL_USDC_2.6Y_300_R1.5_R45",
+        "tp1_ratio": 0.45,
+        "trades": 310,
+        "win_rate_pct": 42.9,
+        "net_pnl_usd": 470.95,
+        "return_pct": 157.0,
+        "profit_factor": 1.32,
+        "max_dd_pct": 14.59,
+        "losing_streak": 7,
+        "fee_usd": 46.08,
+        "is_pf": 1.41,
+        "oos_pf": 1.17,
+        "winning_years": "3/4",
+        "by_year": {
+          "2024": 149.58,
+          "2025": 141.01,
+          "2026": 184.29,
+          "2027": -3.94
+        },
+        "tp1_hit_cnt": 133,
+        "roundtrip_lt_025r": 0,
+        "roundtrip_lt_050r": 0,
+        "roundtrip_neg": 0,
+        "avg_win_r": 1.9,
+        "max_win_r": 5.2,
+        "ex_top1": {
+          "net": 421.01,
+          "pf": 1.29
+        },
+        "ex_top3": {
+          "net": 352.72,
+          "pf": 1.24
+        },
+        "ex_top5": {
+          "net": 289.69,
+          "pf": 1.2
+        },
+        "floor_hit": false,
+        "floor_net_usd": 470.95
+      },
+      "r00": {
+        "label": "REAL_USDC_2.6Y_300_R1.5_R00",
+        "tp1_ratio": 0.0,
+        "trades": 310,
+        "win_rate_pct": 42.9,
+        "net_pnl_usd": 596.95,
+        "return_pct": 199.0,
+        "profit_factor": 1.38,
+        "max_dd_pct": 15.91,
+        "losing_streak": 7,
+        "fee_usd": 59.14,
+        "is_pf": 1.5,
+        "oos_pf": 1.17,
+        "winning_years": "3/4",
+        "by_year": {
+          "2024": 181.98,
+          "2025": 179.64,
+          "2026": 239.37,
+          "2027": -3.94
+        },
+        "tp1_hit_cnt": 133,
+        "roundtrip_lt_025r": 1,
+        "roundtrip_lt_050r": 3,
+        "roundtrip_neg": 0,
+        "avg_win_r": 2.0,
+        "max_win_r": 7.99,
+        "ex_top1": {
+          "net": 520.26,
+          "pf": 1.33
+        },
+        "ex_top3": {
+          "net": 412.66,
+          "pf": 1.26
+        },
+        "ex_top5": {
+          "net": 313.23,
+          "pf": 1.2
+        },
+        "floor_hit": false,
+        "floor_net_usd": 596.95
+      },
+      "delta_net_usd": 126.0,
+      "delta_dd_pct": 1.32,
+      "r00_beats_r45_years": "3/4"
+    }
+  ],
+  "part_c_monte_carlo_5000": [
+    {
+      "tag": "U8_USDT_100_R1.0",
+      "R45": {
+        "1y": {
+          "pool_pf": 1.16,
+          "horizon_trades": 124,
+          "n_sims": 5000,
+          "median_end_usd": 111.35,
+          "p10_end_usd": 91.63,
+          "p05_end_usd": 86.74,
+          "p90_end_usd": 138.12,
+          "prob_profit_pct": 75.5,
+          "median_dd_pct": 12.0,
+          "p95_dd_pct": 22.6,
+          "prob_dd_ge_30_pct": 0.5,
+          "prob_dd_ge_50_pct": 0.0,
+          "floor_hit_probs": {
+            "$80": 3.6,
+            "$70": 0.3,
+            "$65": 0.0
+          }
+        },
+        "2y": {
+          "pool_pf": 1.16,
+          "horizon_trades": 248,
+          "n_sims": 5000,
+          "median_end_usd": 124.63,
+          "p10_end_usd": 93.33,
+          "p05_end_usd": 86.55,
+          "p90_end_usd": 167.96,
+          "prob_profit_pct": 83.4,
+          "median_dd_pct": 15.9,
+          "p95_dd_pct": 28.6,
+          "prob_dd_ge_30_pct": 3.7,
+          "prob_dd_ge_50_pct": 0.0,
+          "floor_hit_probs": {
+            "$80": 8.1,
+            "$70": 1.3,
+            "$65": 0.4
+          }
+        },
+        "1y_hc10": {
+          "pool_pf": 1.05,
+          "horizon_trades": 124,
+          "n_sims": 5000,
+          "median_end_usd": 102.34,
+          "p10_end_usd": 84.99,
+          "p05_end_usd": 80.83,
+          "p90_end_usd": 124.25,
+          "prob_profit_pct": 56.1,
+          "median_dd_pct": 13.6,
+          "p95_dd_pct": 25.2,
+          "prob_dd_ge_30_pct": 1.3,
+          "prob_dd_ge_50_pct": 0.0,
+          "floor_hit_probs": {
+            "$80": 8.5,
+            "$70": 0.7,
+            "$65": 0.1
+          }
+        },
+        "1y_flat": {
+          "pool_pf": 1.0,
+          "horizon_trades": 124,
+          "n_sims": 5000,
+          "median_end_usd": 98.41,
+          "p10_end_usd": 82.04,
+          "p05_end_usd": 77.89,
+          "p90_end_usd": 119.06,
+          "prob_profit_pct": 45.6,
+          "median_dd_pct": 14.8,
+          "p95_dd_pct": 27.0,
+          "prob_dd_ge_30_pct": 2.1,
+          "prob_dd_ge_50_pct": 0.0,
+          "floor_hit_probs": {
+            "$80": 12.5,
+            "$70": 1.2,
+            "$65": 0.2
+          }
+        }
+      },
+      "R00": {
+        "1y": {
+          "pool_pf": 1.21,
+          "horizon_trades": 124,
+          "n_sims": 5000,
+          "median_end_usd": 114.44,
+          "p10_end_usd": 92.48,
+          "p05_end_usd": 87.06,
+          "p90_end_usd": 144.78,
+          "prob_profit_pct": 78.8,
+          "median_dd_pct": 12.5,
+          "p95_dd_pct": 23.6,
+          "prob_dd_ge_30_pct": 0.6,
+          "prob_dd_ge_50_pct": 0.0,
+          "floor_hit_probs": {
+            "$80": 4.2,
+            "$70": 0.3,
+            "$65": 0.1
+          }
+        },
+        "2y": {
+          "pool_pf": 1.21,
+          "horizon_trades": 248,
+          "n_sims": 5000,
+          "median_end_usd": 131.24,
+          "p10_end_usd": 95.64,
+          "p05_end_usd": 87.93,
+          "p90_end_usd": 180.75,
+          "prob_profit_pct": 86.4,
+          "median_dd_pct": 16.7,
+          "p95_dd_pct": 29.3,
+          "prob_dd_ge_30_pct": 4.5,
+          "prob_dd_ge_50_pct": 0.0,
+          "floor_hit_probs": {
+            "$80": 8.5,
+            "$70": 1.5,
+            "$65": 0.4
+          }
+        },
+        "1y_hc10": {
+          "pool_pf": 1.09,
+          "horizon_trades": 124,
+          "n_sims": 5000,
+          "median_end_usd": 104.91,
+          "p10_end_usd": 85.66,
+          "p05_end_usd": 81.05,
+          "p90_end_usd": 131.77,
+          "prob_profit_pct": 61.4,
+          "median_dd_pct": 14.1,
+          "p95_dd_pct": 25.9,
+          "prob_dd_ge_30_pct": 1.7,
+          "prob_dd_ge_50_pct": 0.0,
+          "floor_hit_probs": {
+            "$80": 9.2,
+            "$70": 0.9,
+            "$65": 0.1
+          }
+        },
+        "1y_flat": {
+          "pool_pf": 1.0,
+          "horizon_trades": 124,
+          "n_sims": 5000,
+          "median_end_usd": 98.22,
+          "p10_end_usd": 81.42,
+          "p05_end_usd": 77.22,
+          "p90_end_usd": 120.55,
+          "prob_profit_pct": 45.3,
+          "median_dd_pct": 15.8,
+          "p95_dd_pct": 27.9,
+          "prob_dd_ge_30_pct": 2.5,
+          "prob_dd_ge_50_pct": 0.0,
+          "floor_hit_probs": {
+            "$80": 15.8,
+            "$70": 1.5,
+            "$65": 0.2
+          }
+        }
+      }
+    },
+    {
+      "tag": "U8_USDT_100_R2.0",
+      "R45": {
+        "1y": {
+          "pool_pf": 1.2,
+          "horizon_trades": 124,
+          "n_sims": 5000,
+          "median_end_usd": 126.08,
+          "p10_end_usd": 85.98,
+          "p05_end_usd": 76.8,
+          "p90_end_usd": 191.07,
+          "prob_profit_pct": 78.0,
+          "median_dd_pct": 21.9,
+          "p95_dd_pct": 38.6,
+          "prob_dd_ge_30_pct": 19.2,
+          "prob_dd_ge_50_pct": 0.4,
+          "floor_hit_probs": {
+            "$80": 20.7,
+            "$70": 7.2,
+            "$65": 3.7,
+            "$60": 1.5
+          }
+        },
+        "2y": {
+          "pool_pf": 1.2,
+          "horizon_trades": 248,
+          "n_sims": 5000,
+          "median_end_usd": 162.31,
+          "p10_end_usd": 93.47,
+          "p05_end_usd": 80.24,
+          "p90_end_usd": 286.64,
+          "prob_profit_pct": 86.7,
+          "median_dd_pct": 27.8,
+          "p95_dd_pct": 47.1,
+          "prob_dd_ge_30_pct": 41.0,
+          "prob_dd_ge_50_pct": 3.3,
+          "floor_hit_probs": {
+            "$80": 25.6,
+            "$70": 10.9,
+            "$65": 6.6,
+            "$60": 3.6
+          }
+        },
+        "1y_hc10": {
+          "pool_pf": 1.08,
+          "horizon_trades": 124,
+          "n_sims": 5000,
+          "median_end_usd": 106.08,
+          "p10_end_usd": 73.73,
+          "p05_end_usd": 65.93,
+          "p90_end_usd": 154.53,
+          "prob_profit_pct": 58.3,
+          "median_dd_pct": 24.5,
+          "p95_dd_pct": 43.5,
+          "prob_dd_ge_30_pct": 29.9,
+          "prob_dd_ge_50_pct": 1.3,
+          "floor_hit_probs": {
+            "$80": 34.2,
+            "$70": 14.5,
+            "$65": 8.2,
+            "$60": 4.4
+          }
+        },
+        "1y_flat": {
+          "pool_pf": 1.0,
+          "horizon_trades": 124,
+          "n_sims": 5000,
+          "median_end_usd": 96.73,
+          "p10_end_usd": 67.61,
+          "p05_end_usd": 61.48,
+          "p90_end_usd": 137.88,
+          "prob_profit_pct": 45.5,
+          "median_dd_pct": 26.5,
+          "p95_dd_pct": 45.6,
+          "prob_dd_ge_30_pct": 38.0,
+          "prob_dd_ge_50_pct": 2.1,
+          "floor_hit_probs": {
+            "$80": 44.8,
+            "$70": 21.7,
+            "$65": 13.2,
+            "$60": 6.7
+          }
+        }
+      },
+      "R00": {
+        "1y": {
+          "pool_pf": 1.22,
+          "horizon_trades": 124,
+          "n_sims": 5000,
+          "median_end_usd": 127.62,
+          "p10_end_usd": 83.22,
+          "p05_end_usd": 74.75,
+          "p90_end_usd": 198.09,
+          "prob_profit_pct": 75.6,
+          "median_dd_pct": 23.3,
+          "p95_dd_pct": 41.0,
+          "prob_dd_ge_30_pct": 24.2,
+          "prob_dd_ge_50_pct": 0.8,
+          "floor_hit_probs": {
+            "$80": 24.6,
+            "$70": 8.9,
+            "$65": 5.1,
+            "$60": 2.8
+          }
+        },
+        "2y": {
+          "pool_pf": 1.22,
+          "horizon_trades": 248,
+          "n_sims": 5000,
+          "median_end_usd": 164.54,
+          "p10_end_usd": 88.97,
+          "p05_end_usd": 74.44,
+          "p90_end_usd": 313.65,
+          "prob_profit_pct": 85.0,
+          "median_dd_pct": 29.7,
+          "p95_dd_pct": 49.8,
+          "prob_dd_ge_30_pct": 48.6,
+          "prob_dd_ge_50_pct": 4.8,
+          "floor_hit_probs": {
+            "$80": 30.4,
+            "$70": 14.1,
+            "$65": 9.1,
+            "$60": 6.0
+          }
+        },
+        "1y_hc10": {
+          "pool_pf": 1.1,
+          "horizon_trades": 124,
+          "n_sims": 5000,
+          "median_end_usd": 108.19,
+          "p10_end_usd": 72.4,
+          "p05_end_usd": 64.95,
+          "p90_end_usd": 162.85,
+          "prob_profit_pct": 60.3,
+          "median_dd_pct": 25.6,
+          "p95_dd_pct": 44.4,
+          "prob_dd_ge_30_pct": 33.4,
+          "prob_dd_ge_50_pct": 1.6,
+          "floor_hit_probs": {
+            "$80": 36.0,
+            "$70": 16.6,
+            "$65": 9.4,
+            "$60": 5.3
+          }
+        },
+        "1y_flat": {
+          "pool_pf": 1.0,
+          "horizon_trades": 124,
+          "n_sims": 5000,
+          "median_end_usd": 94.98,
+          "p10_end_usd": 65.3,
+          "p05_end_usd": 58.2,
+          "p90_end_usd": 140.78,
+          "prob_profit_pct": 43.4,
+          "median_dd_pct": 28.2,
+          "p95_dd_pct": 48.2,
+          "prob_dd_ge_30_pct": 43.5,
+          "prob_dd_ge_50_pct": 3.7,
+          "floor_hit_probs": {
+            "$80": 49.3,
+            "$70": 25.3,
+            "$65": 16.2,
+            "$60": 9.8
+          }
+        }
+      }
+    },
+    {
+      "tag": "U7_USDC_100_R1.5",
+      "R45": {
+        "1y": {
+          "pool_pf": 1.24,
+          "horizon_trades": 124,
+          "n_sims": 5000,
+          "median_end_usd": 126.58,
+          "p10_end_usd": 92.78,
+          "p05_end_usd": 85.8,
+          "p90_end_usd": 174.2,
+          "prob_profit_pct": 82.8,
+          "median_dd_pct": 16.7,
+          "p95_dd_pct": 30.3,
+          "prob_dd_ge_30_pct": 5.4,
+          "prob_dd_ge_50_pct": 0.0,
+          "floor_hit_probs": {
+            "$80": 9.5,
+            "$70": 1.7,
+            "$65": 0.6
+          }
+        },
+        "2y": {
+          "pool_pf": 1.24,
+          "horizon_trades": 248,
+          "n_sims": 5000,
+          "median_end_usd": 158.7,
+          "p10_end_usd": 102.84,
+          "p05_end_usd": 91.78,
+          "p90_end_usd": 246.53,
+          "prob_profit_pct": 91.7,
+          "median_dd_pct": 21.4,
+          "p95_dd_pct": 35.9,
+          "prob_dd_ge_30_pct": 14.9,
+          "prob_dd_ge_50_pct": 0.2,
+          "floor_hit_probs": {
+            "$80": 13.0,
+            "$70": 3.3,
+            "$65": 1.7
+          }
+        },
+        "1y_hc10": {
+          "pool_pf": 1.11,
+          "horizon_trades": 124,
+          "n_sims": 5000,
+          "median_end_usd": 110.38,
+          "p10_end_usd": 82.67,
+          "p05_end_usd": 76.14,
+          "p90_end_usd": 147.79,
+          "prob_profit_pct": 67.0,
+          "median_dd_pct": 18.7,
+          "p95_dd_pct": 33.6,
+          "prob_dd_ge_30_pct": 9.6,
+          "prob_dd_ge_50_pct": 0.0,
+          "floor_hit_probs": {
+            "$80": 18.6,
+            "$70": 4.4,
+            "$65": 1.7
+          }
+        },
+        "1y_flat": {
+          "pool_pf": 1.0,
+          "horizon_trades": 124,
+          "n_sims": 5000,
+          "median_end_usd": 97.99,
+          "p10_end_usd": 75.19,
+          "p05_end_usd": 68.6,
+          "p90_end_usd": 128.92,
+          "prob_profit_pct": 46.3,
+          "median_dd_pct": 21.0,
+          "p95_dd_pct": 37.4,
+          "prob_dd_ge_30_pct": 17.1,
+          "prob_dd_ge_50_pct": 0.3,
+          "floor_hit_probs": {
+            "$80": 30.9,
+            "$70": 9.9,
+            "$65": 4.5
+          }
+        }
+      },
+      "R00": {
+        "1y": {
+          "pool_pf": 1.27,
+          "horizon_trades": 124,
+          "n_sims": 5000,
+          "median_end_usd": 129.97,
+          "p10_end_usd": 92.49,
+          "p05_end_usd": 84.32,
+          "p90_end_usd": 187.53,
+          "prob_profit_pct": 82.7,
+          "median_dd_pct": 17.5,
+          "p95_dd_pct": 31.7,
+          "prob_dd_ge_30_pct": 6.8,
+          "prob_dd_ge_50_pct": 0.1,
+          "floor_hit_probs": {
+            "$80": 11.3,
+            "$70": 2.4,
+            "$65": 0.9
+          }
+        },
+        "2y": {
+          "pool_pf": 1.27,
+          "horizon_trades": 248,
+          "n_sims": 5000,
+          "median_end_usd": 168.06,
+          "p10_end_usd": 104.57,
+          "p05_end_usd": 90.84,
+          "p90_end_usd": 278.35,
+          "prob_profit_pct": 91.7,
+          "median_dd_pct": 22.5,
+          "p95_dd_pct": 37.9,
+          "prob_dd_ge_30_pct": 18.5,
+          "prob_dd_ge_50_pct": 0.4,
+          "floor_hit_probs": {
+            "$80": 14.7,
+            "$70": 4.1,
+            "$65": 2.1
+          }
+        },
+        "1y_hc10": {
+          "pool_pf": 1.15,
+          "horizon_trades": 124,
+          "n_sims": 5000,
+          "median_end_usd": 113.15,
+          "p10_end_usd": 82.91,
+          "p05_end_usd": 76.06,
+          "p90_end_usd": 157.53,
+          "prob_profit_pct": 68.7,
+          "median_dd_pct": 19.5,
+          "p95_dd_pct": 35.1,
+          "prob_dd_ge_30_pct": 11.9,
+          "prob_dd_ge_50_pct": 0.1,
+          "floor_hit_probs": {
+            "$80": 19.8,
+            "$70": 5.3,
+            "$65": 2.1
+          }
+        },
+        "1y_flat": {
+          "pool_pf": 1.0,
+          "horizon_trades": 124,
+          "n_sims": 5000,
+          "median_end_usd": 97.09,
+          "p10_end_usd": 73.06,
+          "p05_end_usd": 66.6,
+          "p90_end_usd": 132.27,
+          "prob_profit_pct": 45.4,
+          "median_dd_pct": 22.5,
+          "p95_dd_pct": 39.3,
+          "prob_dd_ge_30_pct": 21.2,
+          "prob_dd_ge_50_pct": 0.4,
+          "floor_hit_probs": {
+            "$80": 35.5,
+            "$70": 12.5,
+            "$65": 6.5
+          }
+        }
+      }
+    },
+    {
+      "tag": "U8_USDT_300_R1.5",
+      "R45": {
+        "1y": {
+          "pool_pf": 1.19,
+          "horizon_trades": 124,
+          "n_sims": 5000,
+          "median_end_usd": 363.26,
+          "p10_end_usd": 265.78,
+          "p05_end_usd": 243.94,
+          "p90_end_usd": 497.3,
+          "prob_profit_pct": 78.6,
+          "median_dd_pct": 17.3,
+          "p95_dd_pct": 31.6,
+          "prob_dd_ge_30_pct": 6.8,
+          "prob_dd_ge_50_pct": 0.1,
+          "floor_hit_probs": {
+            "$240": 12.5,
+            "$210": 2.5,
+            "$195": 1.1
+          }
+        },
+        "2y": {
+          "pool_pf": 1.19,
+          "horizon_trades": 248,
+          "n_sims": 5000,
+          "median_end_usd": 439.88,
+          "p10_end_usd": 285.43,
+          "p05_end_usd": 251.96,
+          "p90_end_usd": 680.82,
+          "prob_profit_pct": 86.8,
+          "median_dd_pct": 22.6,
+          "p95_dd_pct": 39.1,
+          "prob_dd_ge_30_pct": 19.9,
+          "prob_dd_ge_50_pct": 0.3,
+          "floor_hit_probs": {
+            "$240": 17.8,
+            "$210": 5.6,
+            "$195": 3.0
+          }
+        },
+        "1y_hc10": {
+          "pool_pf": 1.07,
+          "horizon_trades": 124,
+          "n_sims": 5000,
+          "median_end_usd": 315.38,
+          "p10_end_usd": 237.48,
+          "p05_end_usd": 219.71,
+          "p90_end_usd": 430.68,
+          "prob_profit_pct": 59.0,
+          "median_dd_pct": 19.6,
+          "p95_dd_pct": 35.2,
+          "prob_dd_ge_30_pct": 12.7,
+          "prob_dd_ge_50_pct": 0.1,
+          "floor_hit_probs": {
+            "$240": 22.5,
+            "$210": 6.4,
+            "$195": 2.8
+          }
+        },
+        "1y_flat": {
+          "pool_pf": 1.0,
+          "horizon_trades": 124,
+          "n_sims": 5000,
+          "median_end_usd": 292.38,
+          "p10_end_usd": 221.7,
+          "p05_end_usd": 206.51,
+          "p90_end_usd": 388.35,
+          "prob_profit_pct": 45.0,
+          "median_dd_pct": 21.4,
+          "p95_dd_pct": 37.5,
+          "prob_dd_ge_30_pct": 18.9,
+          "prob_dd_ge_50_pct": 0.1,
+          "floor_hit_probs": {
+            "$240": 32.0,
+            "$210": 10.3,
+            "$195": 4.6
+          }
+        }
+      },
+      "R00": {
+        "1y": {
+          "pool_pf": 1.22,
+          "horizon_trades": 124,
+          "n_sims": 5000,
+          "median_end_usd": 366.95,
+          "p10_end_usd": 262.05,
+          "p05_end_usd": 240.78,
+          "p90_end_usd": 521.21,
+          "prob_profit_pct": 77.6,
+          "median_dd_pct": 18.6,
+          "p95_dd_pct": 33.5,
+          "prob_dd_ge_30_pct": 9.3,
+          "prob_dd_ge_50_pct": 0.1,
+          "floor_hit_probs": {
+            "$240": 14.8,
+            "$210": 4.1,
+            "$195": 1.8
+          }
+        },
+        "2y": {
+          "pool_pf": 1.22,
+          "horizon_trades": 248,
+          "n_sims": 5000,
+          "median_end_usd": 455.57,
+          "p10_end_usd": 280.89,
+          "p05_end_usd": 243.95,
+          "p90_end_usd": 751.43,
+          "prob_profit_pct": 86.5,
+          "median_dd_pct": 23.8,
+          "p95_dd_pct": 41.0,
+          "prob_dd_ge_30_pct": 25.0,
+          "prob_dd_ge_50_pct": 0.9,
+          "floor_hit_probs": {
+            "$240": 20.8,
+            "$210": 7.3,
+            "$195": 4.4
+          }
+        },
+        "1y_hc10": {
+          "pool_pf": 1.1,
+          "horizon_trades": 124,
+          "n_sims": 5000,
+          "median_end_usd": 322.02,
+          "p10_end_usd": 234.64,
+          "p05_end_usd": 215.16,
+          "p90_end_usd": 443.42,
+          "prob_profit_pct": 61.2,
+          "median_dd_pct": 20.5,
+          "p95_dd_pct": 36.5,
+          "prob_dd_ge_30_pct": 16.2,
+          "prob_dd_ge_50_pct": 0.1,
+          "floor_hit_probs": {
+            "$240": 24.7,
+            "$210": 7.7,
+            "$195": 3.2
+          }
+        },
+        "1y_flat": {
+          "pool_pf": 1.0,
+          "horizon_trades": 124,
+          "n_sims": 5000,
+          "median_end_usd": 290.73,
+          "p10_end_usd": 216.52,
+          "p05_end_usd": 197.8,
+          "p90_end_usd": 396.0,
+          "prob_profit_pct": 44.6,
+          "median_dd_pct": 22.8,
+          "p95_dd_pct": 40.2,
+          "prob_dd_ge_30_pct": 23.6,
+          "prob_dd_ge_50_pct": 0.5,
+          "floor_hit_probs": {
+            "$240": 36.5,
+            "$210": 13.9,
+            "$195": 7.0
+          }
+        }
+      }
+    }
+  ],
+  "part_d_be_plateau": [
+    {
+      "label": "U8_100_R1.0_R00_BE_1.2R",
+      "tp1_ratio": 0.0,
+      "trades": 680,
+      "win_rate_pct": 47.9,
+      "net_pnl_usd": 63.54,
+      "return_pct": 63.5,
+      "profit_factor": 1.14,
+      "max_dd_pct": 20.58,
+      "losing_streak": 8,
+      "fee_usd": 26.87,
+      "is_pf": 1.16,
+      "oos_pf": 1.11,
+      "winning_years": "4/5",
+      "by_year": {
+        "2022": -3.54,
+        "2023": 18.39,
+        "2024": 29.32,
+        "2025": 4.98,
+        "2026": 14.48
+      },
+      "tp1_hit_cnt": 332,
+      "roundtrip_lt_025r": 66,
+      "roundtrip_lt_050r": 112,
+      "roundtrip_neg": 6,
+      "avg_win_r": 1.31,
+      "max_win_r": 7.98,
+      "ex_top1": {
+        "net": 52.81,
+        "pf": 1.12
+      },
+      "ex_top3": {
+        "net": 33.87,
+        "pf": 1.08
+      },
+      "ex_top5": {
+        "net": 18.85,
+        "pf": 1.04
+      },
+      "floor_hit": false,
+      "floor_net_usd": 63.54
+    },
+    {
+      "label": "U7_USDC_100_R1.5_R00_BE_1.2R",
+      "tp1_ratio": 0.0,
+      "trades": 680,
+      "win_rate_pct": 47.9,
+      "net_pnl_usd": 122.12,
+      "return_pct": 122.1,
+      "profit_factor": 1.16,
+      "max_dd_pct": 31.73,
+      "losing_streak": 9,
+      "fee_usd": 32.37,
+      "is_pf": 1.14,
+      "oos_pf": 1.19,
+      "winning_years": "5/6",
+      "by_year": {
+        "2022": -4.08,
+        "2023": 22.85,
+        "2024": 42.01,
+        "2025": 25.1,
+        "2026": 34.56,
+        "2027": 1.71
+      },
+      "tp1_hit_cnt": 329,
+      "roundtrip_lt_025r": 62,
+      "roundtrip_lt_050r": 107,
+      "roundtrip_neg": 3,
+      "avg_win_r": 1.31,
+      "max_win_r": 7.99,
+      "ex_top1": {
+        "net": 104.45,
+        "pf": 1.13
+      },
+      "ex_top3": {
+        "net": 70.85,
+        "pf": 1.09
+      },
+      "ex_top5": {
+        "net": 43.58,
+        "pf": 1.06
+      },
+      "floor_hit": false,
+      "floor_net_usd": 122.12
+    },
+    {
+      "label": "U6_100_R1.0_R00_BE_1.2R",
+      "tp1_ratio": 0.0,
+      "trades": 644,
+      "win_rate_pct": 48.3,
+      "net_pnl_usd": 79.53,
+      "return_pct": 79.5,
+      "profit_factor": 1.19,
+      "max_dd_pct": 21.28,
+      "losing_streak": 9,
+      "fee_usd": 25.45,
+      "is_pf": 1.16,
+      "oos_pf": 1.22,
+      "winning_years": "5/5",
+      "by_year": {
+        "2022": 7.33,
+        "2023": 1.55,
+        "2024": 30.72,
+        "2025": 14.53,
+        "2026": 25.48
+      },
+      "tp1_hit_cnt": 314,
+      "roundtrip_lt_025r": 58,
+      "roundtrip_lt_050r": 103,
+      "roundtrip_neg": 3,
+      "avg_win_r": 1.33,
+      "max_win_r": 7.98,
+      "ex_top1": {
+        "net": 69.32,
+        "pf": 1.16
+      },
+      "ex_top3": {
+        "net": 50.81,
+        "pf": 1.12
+      },
+      "ex_top5": {
+        "net": 34.39,
+        "pf": 1.08
+      },
+      "floor_hit": false,
+      "floor_net_usd": 79.53
+    },
+    {
+      "label": "U8_100_R1.0_R00_BE_1.5R",
+      "tp1_ratio": 0.0,
+      "trades": 642,
+      "win_rate_pct": 44.4,
+      "net_pnl_usd": 98.02,
+      "return_pct": 98.0,
+      "profit_factor": 1.19,
+      "max_dd_pct": 14.33,
+      "losing_streak": 8,
+      "fee_usd": 28.16,
+      "is_pf": 1.17,
+      "oos_pf": 1.23,
+      "winning_years": "5/5",
+      "by_year": {
+        "2022": 10.17,
+        "2023": 12.9,
+        "2024": 28.43,
+        "2025": 16.24,
+        "2026": 30.2
+      },
+      "tp1_hit_cnt": 285,
+      "roundtrip_lt_025r": 14,
+      "roundtrip_lt_050r": 48,
+      "roundtrip_neg": 0,
+      "avg_win_r": 1.59,
+      "max_win_r": 7.98,
+      "ex_top1": {
+        "net": 86.73,
+        "pf": 1.17
+      },
+      "ex_top3": {
+        "net": 67.21,
+        "pf": 1.13
+      },
+      "ex_top5": {
+        "net": 49.71,
+        "pf": 1.1
+      },
+      "floor_hit": false,
+      "floor_net_usd": 98.02
+    },
+    {
+      "label": "U7_USDC_100_R1.5_R00_BE_1.5R",
+      "tp1_ratio": 0.0,
+      "trades": 639,
+      "win_rate_pct": 44.6,
+      "net_pnl_usd": 214.61,
+      "return_pct": 214.6,
+      "profit_factor": 1.22,
+      "max_dd_pct": 21.14,
+      "losing_streak": 9,
+      "fee_usd": 37.94,
+      "is_pf": 1.17,
+      "oos_pf": 1.28,
+      "winning_years": "6/6",
+      "by_year": {
+        "2022": 29.8,
+        "2023": 12.56,
+        "2024": 50.84,
+        "2025": 58.52,
+        "2026": 60.63,
+        "2027": 2.23
+      },
+      "tp1_hit_cnt": 285,
+      "roundtrip_lt_025r": 15,
+      "roundtrip_lt_050r": 48,
+      "roundtrip_neg": 0,
+      "avg_win_r": 1.61,
+      "max_win_r": 8.0,
+      "ex_top1": {
+        "net": 193.1,
+        "pf": 1.2
+      },
+      "ex_top3": {
+        "net": 152.19,
+        "pf": 1.15
+      },
+      "ex_top5": {
+        "net": 116.0,
+        "pf": 1.12
+      },
+      "floor_hit": false,
+      "floor_net_usd": 214.61
+    },
+    {
+      "label": "U6_100_R1.0_R00_BE_1.5R",
+      "tp1_ratio": 0.0,
+      "trades": 605,
+      "win_rate_pct": 44.1,
+      "net_pnl_usd": 98.82,
+      "return_pct": 98.8,
+      "profit_factor": 1.22,
+      "max_dd_pct": 23.97,
+      "losing_streak": 9,
+      "fee_usd": 24.79,
+      "is_pf": 1.15,
+      "oos_pf": 1.34,
+      "winning_years": "4/5",
+      "by_year": {
+        "2022": 14.48,
+        "2023": -8.99,
+        "2024": 29.13,
+        "2025": 37.76,
+        "2026": 26.44
+      },
+      "tp1_hit_cnt": 267,
+      "roundtrip_lt_025r": 13,
+      "roundtrip_lt_050r": 45,
+      "roundtrip_neg": 0,
+      "avg_win_r": 1.61,
+      "max_win_r": 7.98,
+      "ex_top1": {
+        "net": 87.67,
+        "pf": 1.19
+      },
+      "ex_top3": {
+        "net": 67.78,
+        "pf": 1.15
+      },
+      "ex_top5": {
+        "net": 50.06,
+        "pf": 1.11
+      },
+      "floor_hit": false,
+      "floor_net_usd": 98.82
+    },
+    {
+      "label": "U8_100_R1.0_R00_BE_1.8R",
+      "tp1_ratio": 0.0,
+      "trades": 602,
+      "win_rate_pct": 40.7,
+      "net_pnl_usd": 96.87,
+      "return_pct": 96.9,
+      "profit_factor": 1.2,
+      "max_dd_pct": 14.5,
+      "losing_streak": 8,
+      "fee_usd": 25.0,
+      "is_pf": 1.15,
+      "oos_pf": 1.28,
+      "winning_years": "5/5",
+      "by_year": {
+        "2022": 6.3,
+        "2023": 10.35,
+        "2024": 29.8,
+        "2025": 18.29,
+        "2026": 31.99
+      },
+      "tp1_hit_cnt": 245,
+      "roundtrip_lt_025r": 1,
+      "roundtrip_lt_050r": 9,
+      "roundtrip_neg": 0,
+      "avg_win_r": 1.86,
+      "max_win_r": 7.98,
+      "ex_top1": {
+        "net": 86.49,
+        "pf": 1.18
+      },
+      "ex_top3": {
+        "net": 67.9,
+        "pf": 1.14
+      },
+      "ex_top5": {
+        "net": 51.44,
+        "pf": 1.11
+      },
+      "floor_hit": false,
+      "floor_net_usd": 96.87
+    },
+    {
+      "label": "U7_USDC_100_R1.5_R00_BE_1.8R",
+      "tp1_ratio": 0.0,
+      "trades": 605,
+      "win_rate_pct": 41.0,
+      "net_pnl_usd": 265.74,
+      "return_pct": 265.7,
+      "profit_factor": 1.27,
+      "max_dd_pct": 21.17,
+      "losing_streak": 9,
+      "fee_usd": 35.85,
+      "is_pf": 1.18,
+      "oos_pf": 1.39,
+      "winning_years": "6/6",
+      "by_year": {
+        "2022": 23.37,
+        "2023": 19.94,
+        "2024": 64.42,
+        "2025": 64.22,
+        "2026": 91.6,
+        "2027": 2.23
+      },
+      "tp1_hit_cnt": 248,
+      "roundtrip_lt_025r": 1,
+      "roundtrip_lt_050r": 6,
+      "roundtrip_neg": 0,
+      "avg_win_r": 1.9,
+      "max_win_r": 8.0,
+      "ex_top1": {
+        "net": 243.62,
+        "pf": 1.25
+      },
+      "ex_top3": {
+        "net": 200.59,
+        "pf": 1.2
+      },
+      "ex_top5": {
+        "net": 162.07,
+        "pf": 1.16
+      },
+      "floor_hit": false,
+      "floor_net_usd": 265.74
+    },
+    {
+      "label": "U6_100_R1.0_R00_BE_1.8R",
+      "tp1_ratio": 0.0,
+      "trades": 565,
+      "win_rate_pct": 39.5,
+      "net_pnl_usd": 83.04,
+      "return_pct": 83.0,
+      "profit_factor": 1.19,
+      "max_dd_pct": 26.85,
+      "losing_streak": 9,
+      "fee_usd": 21.7,
+      "is_pf": 1.14,
+      "oos_pf": 1.29,
+      "winning_years": "4/5",
+      "by_year": {
+        "2022": 9.44,
+        "2023": -9.56,
+        "2024": 28.18,
+        "2025": 24.0,
+        "2026": 30.96
+      },
+      "tp1_hit_cnt": 223,
+      "roundtrip_lt_025r": 1,
+      "roundtrip_lt_050r": 6,
+      "roundtrip_neg": 0,
+      "avg_win_r": 1.92,
+      "max_win_r": 7.98,
+      "ex_top1": {
+        "net": 72.29,
+        "pf": 1.17
+      },
+      "ex_top3": {
+        "net": 53.71,
+        "pf": 1.13
+      },
+      "ex_top5": {
+        "net": 36.95,
+        "pf": 1.09
+      },
+      "floor_hit": false,
+      "floor_net_usd": 83.04
+    },
+    {
+      "label": "U8_100_R1.0_R00_BE_2.0R",
+      "tp1_ratio": 0.0,
+      "trades": 579,
+      "win_rate_pct": 38.7,
+      "net_pnl_usd": 128.7,
+      "return_pct": 128.7,
+      "profit_factor": 1.26,
+      "max_dd_pct": 13.67,
+      "losing_streak": 8,
+      "fee_usd": 25.29,
+      "is_pf": 1.19,
+      "oos_pf": 1.35,
+      "winning_years": "5/5",
+      "by_year": {
+        "2022": 5.05,
+        "2023": 14.59,
+        "2024": 34.65,
+        "2025": 25.88,
+        "2026": 48.51
+      },
+      "tp1_hit_cnt": 224,
+      "roundtrip_lt_025r": 0,
+      "roundtrip_lt_050r": 2,
+      "roundtrip_neg": 0,
+      "avg_win_r": 2.1,
+      "max_win_r": 7.98,
+      "ex_top1": {
+        "net": 117.76,
+        "pf": 1.24
+      },
+      "ex_top3": {
+        "net": 97.74,
+        "pf": 1.2
+      },
+      "ex_top5": {
+        "net": 79.77,
+        "pf": 1.16
+      },
+      "floor_hit": false,
+      "floor_net_usd": 128.7
+    },
+    {
+      "label": "U7_USDC_100_R1.5_R00_BE_2.0R",
+      "tp1_ratio": 0.0,
+      "trades": 586,
+      "win_rate_pct": 39.2,
+      "net_pnl_usd": 283.16,
+      "return_pct": 283.2,
+      "profit_factor": 1.28,
+      "max_dd_pct": 20.12,
+      "losing_streak": 10,
+      "fee_usd": 35.05,
+      "is_pf": 1.18,
+      "oos_pf": 1.44,
+      "winning_years": "6/6",
+      "by_year": {
+        "2022": 26.18,
+        "2023": 29.98,
+        "2024": 58.98,
+        "2025": 57.65,
+        "2026": 108.19,
+        "2027": 2.23
+      },
+      "tp1_hit_cnt": 230,
+      "roundtrip_lt_025r": 0,
+      "roundtrip_lt_050r": 1,
+      "roundtrip_neg": 0,
+      "avg_win_r": 2.07,
+      "max_win_r": 8.0,
+      "ex_top1": {
+        "net": 260.51,
+        "pf": 1.26
+      },
+      "ex_top3": {
+        "net": 216.67,
+        "pf": 1.22
+      },
+      "ex_top5": {
+        "net": 177.45,
+        "pf": 1.18
+      },
+      "floor_hit": false,
+      "floor_net_usd": 283.16
+    },
+    {
+      "label": "U6_100_R1.0_R00_BE_2.0R",
+      "tp1_ratio": 0.0,
+      "trades": 542,
+      "win_rate_pct": 36.7,
+      "net_pnl_usd": 70.5,
+      "return_pct": 70.5,
+      "profit_factor": 1.17,
+      "max_dd_pct": 27.45,
+      "losing_streak": 9,
+      "fee_usd": 20.42,
+      "is_pf": 1.12,
+      "oos_pf": 1.25,
+      "winning_years": "4/5",
+      "by_year": {
+        "2022": 9.51,
+        "2023": -5.38,
+        "2024": 26.55,
+        "2025": 20.11,
+        "2026": 19.68
+      },
+      "tp1_hit_cnt": 199,
+      "roundtrip_lt_025r": 0,
+      "roundtrip_lt_050r": 2,
+      "roundtrip_neg": 0,
+      "avg_win_r": 2.11,
+      "max_win_r": 7.98,
+      "ex_top1": {
+        "net": 60.14,
+        "pf": 1.14
+      },
+      "ex_top3": {
+        "net": 41.98,
+        "pf": 1.1
+      },
+      "ex_top5": {
+        "net": 25.54,
+        "pf": 1.06
+      },
+      "floor_hit": false,
+      "floor_net_usd": 70.5
+    },
+    {
+      "label": "U8_100_R1.0_R00_BE_2.2R",
+      "tp1_ratio": 0.0,
+      "trades": 564,
+      "win_rate_pct": 37.4,
+      "net_pnl_usd": 162.97,
+      "return_pct": 163.0,
+      "profit_factor": 1.29,
+      "max_dd_pct": 12.72,
+      "losing_streak": 9,
+      "fee_usd": 27.53,
+      "is_pf": 1.23,
+      "oos_pf": 1.38,
+      "winning_years": "5/5",
+      "by_year": {
+        "2022": 7.39,
+        "2023": 29.2,
+        "2024": 37.81,
+        "2025": 31.95,
+        "2026": 56.59
+      },
+      "tp1_hit_cnt": 211,
+      "roundtrip_lt_025r": 0,
+      "roundtrip_lt_050r": 0,
+      "roundtrip_neg": 0,
+      "avg_win_r": 2.28,
+      "max_win_r": 7.98,
+      "ex_top1": {
+        "net": 148.93,
+        "pf": 1.27
+      },
+      "ex_top3": {
+        "net": 124.83,
+        "pf": 1.22
+      },
+      "ex_top5": {
+        "net": 103.41,
+        "pf": 1.19
+      },
+      "floor_hit": false,
+      "floor_net_usd": 162.97
+    },
+    {
+      "label": "U7_USDC_100_R1.5_R00_BE_2.2R",
+      "tp1_ratio": 0.0,
+      "trades": 568,
+      "win_rate_pct": 37.7,
+      "net_pnl_usd": 331.69,
+      "return_pct": 331.7,
+      "profit_factor": 1.3,
+      "max_dd_pct": 18.73,
+      "losing_streak": 10,
+      "fee_usd": 37.18,
+      "is_pf": 1.2,
+      "oos_pf": 1.46,
+      "winning_years": "6/6",
+      "by_year": {
+        "2022": 31.96,
+        "2023": 56.64,
+        "2024": 49.85,
+        "2025": 71.24,
+        "2026": 119.86,
+        "2027": 2.23
+      },
+      "tp1_hit_cnt": 214,
+      "roundtrip_lt_025r": 0,
+      "roundtrip_lt_050r": 0,
+      "roundtrip_neg": 0,
+      "avg_win_r": 2.27,
+      "max_win_r": 8.0,
+      "ex_top1": {
+        "net": 300.3,
+        "pf": 1.27
+      },
+      "ex_top3": {
+        "net": 249.96,
+        "pf": 1.23
+      },
+      "ex_top5": {
+        "net": 203.64,
+        "pf": 1.18
+      },
+      "floor_hit": false,
+      "floor_net_usd": 331.69
+    },
+    {
+      "label": "U6_100_R1.0_R00_BE_2.2R",
+      "tp1_ratio": 0.0,
+      "trades": 528,
+      "win_rate_pct": 35.8,
+      "net_pnl_usd": 85.0,
+      "return_pct": 85.0,
+      "profit_factor": 1.2,
+      "max_dd_pct": 26.02,
+      "losing_streak": 10,
+      "fee_usd": 20.87,
+      "is_pf": 1.15,
+      "oos_pf": 1.28,
+      "winning_years": "4/5",
+      "by_year": {
+        "2022": 10.5,
+        "2023": -4.58,
+        "2024": 32.51,
+        "2025": 25.56,
+        "2026": 20.99
+      },
+      "tp1_hit_cnt": 189,
+      "roundtrip_lt_025r": 0,
+      "roundtrip_lt_050r": 0,
+      "roundtrip_neg": 0,
+      "avg_win_r": 2.25,
+      "max_win_r": 7.98,
+      "ex_top1": {
+        "net": 74.24,
+        "pf": 1.17
+      },
+      "ex_top3": {
+        "net": 54.72,
+        "pf": 1.13
+      },
+      "ex_top5": {
+        "net": 37.53,
+        "pf": 1.09
+      },
+      "floor_hit": false,
+      "floor_net_usd": 85.0
+    }
+  ],
+  "part_d_friction": [
+    {
+      "label": "U8_100_R1.0_Combo_NoBNB_3bps_Pen0.05_R45",
+      "tp1_ratio": 0.45,
+      "trades": 600,
+      "win_rate_pct": 39.5,
+      "net_pnl_usd": 49.81,
+      "return_pct": 49.8,
+      "profit_factor": 1.12,
+      "max_dd_pct": 16.07,
+      "losing_streak": 8,
+      "fee_usd": 22.04,
+      "is_pf": 1.09,
+      "oos_pf": 1.17,
+      "winning_years": "5/5",
+      "by_year": {
+        "2022": 3.51,
+        "2023": 1.71,
+        "2024": 24.85,
+        "2025": 0.6,
+        "2026": 19.18
+      },
+      "tp1_hit_cnt": 237,
+      "roundtrip_lt_025r": 0,
+      "roundtrip_lt_050r": 0,
+      "roundtrip_neg": 0,
+      "avg_win_r": 1.82,
+      "max_win_r": 5.21,
+      "ex_top1": {
+        "net": 43.52,
+        "pf": 1.1
+      },
+      "ex_top3": {
+        "net": 32.31,
+        "pf": 1.08
+      },
+      "ex_top5": {
+        "net": 22.79,
+        "pf": 1.05
+      },
+      "floor_hit": false,
+      "floor_net_usd": 49.81
+    },
+    {
+      "label": "U8_100_R1.0_Combo_NoBNB_3bps_Pen0.05_R00",
+      "tp1_ratio": 0.0,
+      "trades": 595,
+      "win_rate_pct": 40.0,
+      "net_pnl_usd": 74.39,
+      "return_pct": 74.4,
+      "profit_factor": 1.16,
+      "max_dd_pct": 14.98,
+      "losing_streak": 8,
+      "fee_usd": 25.68,
+      "is_pf": 1.13,
+      "oos_pf": 1.22,
+      "winning_years": "5/5",
+      "by_year": {
+        "2022": 4.85,
+        "2023": 4.55,
+        "2024": 31.17,
+        "2025": 10.15,
+        "2026": 23.75
+      },
+      "tp1_hit_cnt": 238,
+      "roundtrip_lt_025r": 1,
+      "roundtrip_lt_050r": 10,
+      "roundtrip_neg": 0,
+      "avg_win_r": 1.87,
+      "max_win_r": 7.98,
+      "ex_top1": {
+        "net": 64.44,
+        "pf": 1.14
+      },
+      "ex_top3": {
+        "net": 46.22,
+        "pf": 1.1
+      },
+      "ex_top5": {
+        "net": 30.54,
+        "pf": 1.07
+      },
+      "floor_hit": false,
+      "floor_net_usd": 74.39
+    },
+    {
+      "label": "U7_USDC_100_R1.5_Combo_NoBNB_3bps_Pen0.05_R45",
+      "tp1_ratio": 0.45,
+      "trades": 597,
+      "win_rate_pct": 40.5,
+      "net_pnl_usd": 165.27,
+      "return_pct": 165.3,
+      "profit_factor": 1.2,
+      "max_dd_pct": 23.46,
+      "losing_streak": 9,
+      "fee_usd": 25.36,
+      "is_pf": 1.12,
+      "oos_pf": 1.32,
+      "winning_years": "6/6",
+      "by_year": {
+        "2022": 18.48,
+        "2023": 4.08,
+        "2024": 43.86,
+        "2025": 32.63,
+        "2026": 62.37,
+        "2027": 3.9
+      },
+      "tp1_hit_cnt": 242,
+      "roundtrip_lt_025r": 0,
+      "roundtrip_lt_050r": 0,
+      "roundtrip_neg": 0,
+      "avg_win_r": 1.85,
+      "max_win_r": 5.22,
+      "ex_top1": {
+        "net": 153.59,
+        "pf": 1.18
+      },
+      "ex_top3": {
+        "net": 130.73,
+        "pf": 1.16
+      },
+      "ex_top5": {
+        "net": 108.7,
+        "pf": 1.13
+      },
+      "floor_hit": false,
+      "floor_net_usd": 165.27
+    },
+    {
+      "label": "U7_USDC_100_R1.5_Combo_NoBNB_3bps_Pen0.05_R00",
+      "tp1_ratio": 0.0,
+      "trades": 597,
+      "win_rate_pct": 40.5,
+      "net_pnl_usd": 213.14,
+      "return_pct": 213.1,
+      "profit_factor": 1.23,
+      "max_dd_pct": 25.59,
+      "losing_streak": 9,
+      "fee_usd": 32.64,
+      "is_pf": 1.16,
+      "oos_pf": 1.33,
+      "winning_years": "6/6",
+      "by_year": {
+        "2022": 15.22,
+        "2023": 11.28,
+        "2024": 63.62,
+        "2025": 51.44,
+        "2026": 69.29,
+        "2027": 2.2
+      },
+      "tp1_hit_cnt": 242,
+      "roundtrip_lt_025r": 1,
+      "roundtrip_lt_050r": 6,
+      "roundtrip_neg": 0,
+      "avg_win_r": 1.91,
+      "max_win_r": 8.0,
+      "ex_top1": {
+        "net": 192.95,
+        "pf": 1.21
+      },
+      "ex_top3": {
+        "net": 154.2,
+        "pf": 1.17
+      },
+      "ex_top5": {
+        "net": 119.75,
+        "pf": 1.13
+      },
+      "floor_hit": false,
+      "floor_net_usd": 213.14
+    },
+    {
+      "label": "U8_100_R1.0_Slip_5bps_R45",
+      "tp1_ratio": 0.45,
+      "trades": 607,
+      "win_rate_pct": 40.0,
+      "net_pnl_usd": 55.32,
+      "return_pct": 55.3,
+      "profit_factor": 1.13,
+      "max_dd_pct": 15.36,
+      "losing_streak": 8,
+      "fee_usd": 20.16,
+      "is_pf": 1.08,
+      "oos_pf": 1.21,
+      "winning_years": "5/5",
+      "by_year": {
+        "2022": 2.91,
+        "2023": 1.98,
+        "2024": 22.38,
+        "2025": 5.68,
+        "2026": 22.23
+      },
+      "tp1_hit_cnt": 243,
+      "roundtrip_lt_025r": 0,
+      "roundtrip_lt_050r": 0,
+      "roundtrip_neg": 0,
+      "avg_win_r": 1.81,
+      "max_win_r": 5.21,
+      "ex_top1": {
+        "net": 49.16,
+        "pf": 1.11
+      },
+      "ex_top3": {
+        "net": 38.24,
+        "pf": 1.09
+      },
+      "ex_top5": {
+        "net": 28.65,
+        "pf": 1.07
+      },
+      "floor_hit": false,
+      "floor_net_usd": 55.32
+    },
+    {
+      "label": "U8_100_R1.0_Slip_5bps_R00",
+      "tp1_ratio": 0.0,
+      "trades": 602,
+      "win_rate_pct": 40.7,
+      "net_pnl_usd": 78.03,
+      "return_pct": 78.0,
+      "profit_factor": 1.17,
+      "max_dd_pct": 15.19,
+      "losing_streak": 8,
+      "fee_usd": 23.48,
+      "is_pf": 1.12,
+      "oos_pf": 1.25,
+      "winning_years": "5/5",
+      "by_year": {
+        "2022": 4.39,
+        "2023": 6.85,
+        "2024": 26.34,
+        "2025": 14.87,
+        "2026": 25.64
+      },
+      "tp1_hit_cnt": 245,
+      "roundtrip_lt_025r": 1,
+      "roundtrip_lt_050r": 14,
+      "roundtrip_neg": 0,
+      "avg_win_r": 1.84,
+      "max_win_r": 7.98,
+      "ex_top1": {
+        "net": 68.28,
+        "pf": 1.15
+      },
+      "ex_top3": {
+        "net": 50.28,
+        "pf": 1.11
+      },
+      "ex_top5": {
+        "net": 34.58,
+        "pf": 1.08
+      },
+      "floor_hit": false,
+      "floor_net_usd": 78.03
+    },
+    {
+      "label": "U7_USDC_100_R1.5_Slip_5bps_R45",
+      "tp1_ratio": 0.45,
+      "trades": 605,
+      "win_rate_pct": 41.0,
+      "net_pnl_usd": 174.11,
+      "return_pct": 174.1,
+      "profit_factor": 1.2,
+      "max_dd_pct": 20.7,
+      "losing_streak": 9,
+      "fee_usd": 25.81,
+      "is_pf": 1.12,
+      "oos_pf": 1.34,
+      "winning_years": "6/6",
+      "by_year": {
+        "2022": 20.81,
+        "2023": 4.61,
+        "2024": 40.93,
+        "2025": 33.87,
+        "2026": 69.91,
+        "2027": 3.89
+      },
+      "tp1_hit_cnt": 248,
+      "roundtrip_lt_025r": 0,
+      "roundtrip_lt_050r": 0,
+      "roundtrip_neg": 0,
+      "avg_win_r": 1.84,
+      "max_win_r": 5.22,
+      "ex_top1": {
+        "net": 162.43,
+        "pf": 1.19
+      },
+      "ex_top3": {
+        "net": 139.54,
+        "pf": 1.16
+      },
+      "ex_top5": {
+        "net": 117.15,
+        "pf": 1.14
+      },
+      "floor_hit": false,
+      "floor_net_usd": 174.11
+    },
+    {
+      "label": "U7_USDC_100_R1.5_Slip_5bps_R00",
+      "tp1_ratio": 0.0,
+      "trades": 605,
+      "win_rate_pct": 41.0,
+      "net_pnl_usd": 211.95,
+      "return_pct": 212.0,
+      "profit_factor": 1.23,
+      "max_dd_pct": 22.04,
+      "losing_streak": 9,
+      "fee_usd": 33.16,
+      "is_pf": 1.15,
+      "oos_pf": 1.34,
+      "winning_years": "6/6",
+      "by_year": {
+        "2022": 20.14,
+        "2023": 14.15,
+        "2024": 54.25,
+        "2025": 49.03,
+        "2026": 72.3,
+        "2027": 2.15
+      },
+      "tp1_hit_cnt": 248,
+      "roundtrip_lt_025r": 1,
+      "roundtrip_lt_050r": 10,
+      "roundtrip_neg": 0,
+      "avg_win_r": 1.89,
+      "max_win_r": 8.0,
+      "ex_top1": {
+        "net": 192.04,
+        "pf": 1.21
+      },
+      "ex_top3": {
+        "net": 153.81,
+        "pf": 1.17
+      },
+      "ex_top5": {
+        "net": 119.58,
+        "pf": 1.13
+      },
+      "floor_hit": false,
+      "floor_net_usd": 211.95
+    }
+  ],
+  "runtime_sec": 47.82
+}
