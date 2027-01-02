@@ -11,7 +11,9 @@
 - `exp011_symbol_cooldown_macro_blackout.py` — สคริปต์วิจัย `EXP-011` พร้อม `LabFastBacktester` (ตรวจ `EXACT_MATCH` กับ `WalkForwardBacktester` 100%) ทดสอบ Per-Symbol Cooldown, Macro Calendar Blackout, และ Stress Test `Risk 1.0%/1.5%/2.0%`
 - `exp012_tradfi_study.py` — สคริปต์วิจัย `EXP-012` ทดสอบ Binance `TradFi` Perpetuals (`TRADIFI_PERPETUAL` 10 สัญญา), Weekend/US Session Guards (`G0/G1/G2`), และพอร์ตผสม `Crypto + TradFi`
 - `exp014_multislot_study.py` — สคริปต์วิจัย `EXP-014` (`MultiSlotFastBacktester` ตรวจ `EXACT_MATCH` กับ `WalkForwardBacktester` 100%) ทดสอบ `1-Slot` vs `2-Slot` (`FREE`, `RUNNER_UNLOCK`, `OPPOSITE_OR_BE`) และ Stage 2 `$300` (`U8_NoADA` vs `+BTC`) บน `5Y fapi`
-- `results/` — คลังผลเทสสรุปถาวรและปฏิทินทางการที่นำขึ้น Git (`exp009_summary.json`, `exp010_summary.json`, `exp011_summary.json`, `exp012_tradfi_summary.json`, `exp014_multislot_summary.json`, `us_macro_calendar_2022_2026.json`) เพื่อแชร์ครบข้าม Mac Local ↔ Cloud
+- `exp015_anatomy_and_exit_plateau.py` — สคริปต์วิจัย `EXP-015` ผ่าตัดไส้ใน `Combined` vs `PullbackOnly`/`DonchianOnly`, `LONG` vs `SHORT`, Exit Reason, กวาด Plateau จุดออก (`TP1 R:R`, `TP1 Ratio`, `Trail ATR`, `Time Stop`) และเคส Integer-Lot `2→1+1` บน `5Y fapi`
+- `exp016_r20_live_stress_and_usdc.py` — สคริปต์วิจัย `EXP-016` รัน 5,000-run Monte Carlo Bootstrap (`R1.0%–2.5%`, `$100/$300`), Execution Friction Shocks (NoBNB, Slip `3–8 bps`, `GTX` Penetration & Random Miss), และเทียบสเปกสด `USDC-M` vs `USDT-M` (`U7_USDC` vs `U8_USDT`)
+- `results/` — คลังผลเทสสรุปถาวรและปฏิทินทางการที่นำขึ้น Git (`exp009_summary.json`, `exp010_summary.json`, `exp011_summary.json`, `exp012_tradfi_summary.json`, `exp014_multislot_summary.json`, `exp015_summary.json`, `exp016_summary.json`, `us_macro_calendar_2022_2026.json`) เพื่อแชร์ครบข้าม Mac Local ↔ Cloud
 
 ## วิธีใช้งาน (Mac Local หรือ Cloud)
 
@@ -41,6 +43,12 @@ PYTHONUNBUFFERED=1 bot/.venv/bin/python -m lab.exp012_tradfi_study
 
 # รัน EXP-014 ทดสอบ Multi-Slot (1-Slot vs 2-Slot) และ Stage 2 $300 (+BTC)
 PYTHONUNBUFFERED=1 bot/.venv/bin/python -m lab.exp014_multislot_study
+
+# รัน EXP-015 ผ่าตัดไส้ในกลยุทธ์ + Exit Plateau + Integer-Lot Split
+PYTHONUNBUFFERED=1 bot/.venv/bin/python -m lab.exp015_anatomy_and_exit_plateau
+
+# รัน EXP-016 ทดสอบ Monte Carlo 5,000 รอบ + Friction Shocks + Live USDC-M Specs
+PYTHONUNBUFFERED=1 bot/.venv/bin/python -m lab.exp016_r20_live_stress_and_usdc
 ```
 
 > **หมายเหตุ:** ไฟล์แคชเก็บไว้ใน `bot/data/cache/` และผลลัพธ์ JSON ดิบเก็บใน `lab/output/` (ทั้งคู่ถูก `.gitignore`) ส่วนผลสรุปถาวรและปฏิทินทางการเก็บใน `lab/results/` (ขึ้น Git เพื่อให้ทั้ง Mac Local และ Cloud ใช้งานร่วมกันได้) — หลังจบการทดลองแต่ละรอบให้สรุปผลลง [EXPERIMENTS.md](../EXPERIMENTS.md) เสมอ

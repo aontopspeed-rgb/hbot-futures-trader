@@ -11,7 +11,7 @@ This repository runs a 24/7 automated Binance USDⓈ-M Futures trading bot (`hbo
   - `PROJECT_NOTES.md` (current live state, 3-stage roadmap, resource inventory, checklist)
   - `BOT_LOGIC.md` (one-page summary of live Round 3 CTA entry/exit/risk/order rules)
   - `SYSTEM_FLOW.md` (architecture & execution flow)
-  - `EXPERIMENTS.md` (Quant Research Lab log: `EXP-001`..`EXP-012+` with full IS/OOS benchmarks & verdicts)
+  - `EXPERIMENTS.md` (Quant Research Lab log: `EXP-001`..`EXP-016+` with full IS/OOS benchmarks & verdicts)
   - `BUG_LOG.md` (past bugs, lessons learned, rejected strategies)
   - `CARBON_AUDIT_LOG.md` (permanent `Gemini Carbon (High)` adversarial audit certificates & pre-live checklists)
 - **Mandatory Doc-Sync After Any Change (กฎอัปเดตเอกสารทุกครั้งหลังแก้/จูน):** Whenever strategy logic, parameters, `.env` settings, architecture, or bugs are changed or tuned, ALWAYS update the corresponding Markdown file(s) in the same session and push to `main` so docs never drift from live code:
@@ -44,11 +44,11 @@ This repository runs a 24/7 automated Binance USDⓈ-M Futures trading bot (`hbo
 
 ## 5. Agreed Master Trading Recipe (สูตรเดียวจบ — Carbon-Audited `2027-01-02`)
 - **Strategy & Regime:** Round 3 CTA (`h1_pullback_cta`, `h1_donchian_48`) + **`M5a`**: enforce **`ADX 22`** on **both** strategies (`DONCHIAN_MIN_ADX_4H=22.0`), portfolio cooldown **`COOLDOWN_MINUTES=1440` (`24h`)** after `3` consecutive losses, **`ADAPTIVE_MODE=STATIC`**, **`AI_MODE=RULE_ONLY`** (zero Gemini regime calls), **`5x` Isolated**, `MAX_OPEN_POSITIONS=1`.
-- **Universe & Scanner:** **`U8_NoADA`** (`ETH,SOL,BNB,AVAX,LINK,DOGE,XRP,DOT`) + **`TOP_K_SYMBOLS=2`** + **`1d Macro Gate`** (`MACRO_MIN_ADX_1D=20.0`, `MACRO_MIN_SPREAD_1D=0.010`, `MACRO_REQUIRE_1D_SLOPE=true`) — validated across `5Y` `fapi` (`EXP-011`: **`5/5` winning years** at `1.0%/1.5%/2.0%`; exact parity verified `608t, +$71.40, PF 1.16, DD 13.72%`). *Stage 2 (`$300`):* consider adding `BTC` or `MAX_OPEN_POSITIONS=2` only after re-testing in `lab/` + Carbon Audit.
-- **Risk per trade progression:**
-  - **Stage 0 Demo (`0฿`):** `1.0%` (`EQUITY_CAP_USD=100.0`, Floor `$80`) until **5–10 clean live Demo trades** + exact `userTrades` reconciliation.
-  - **Stage 1 Live (`$100`):** start `1.0%–1.5%`, aggressive-but-safe target **`2.0%`** (hard max **`2.5%`**; **NEVER `5%–10%`** due to Volatility Drag). Requires lifting the `0.015` clamp in `bot/src/hbot/risk.py`, adjusting `EQUITY_FLOOR_USD` to `$65–$70` (and `DAILY_LOSS_LIMIT_PCT=0.06`), plus a mandatory **`Gemini Carbon (High)` Audit** first.
-  - **Stage 2 Live (`$300`):** `1.5%–2.0%` only after Stage 1 passes 30–50 trades (`PF >= 1.25`).
+- **Universe & Scanner:** **`U8_NoADA`** (`ETH,SOL,BNB,AVAX,LINK,DOGE,XRP,DOT`) + **`TOP_K_SYMBOLS=2`** + **`1d Macro Gate`** (`MACRO_MIN_ADX_1D=20.0`, `MACRO_MIN_SPREAD_1D=0.010`, `MACRO_REQUIRE_1D_SLOPE=true`) — validated across `5Y` `fapi` (`EXP-011`: **`5/5` winning years** at `1.0%/1.5%/2.0%`; exact parity verified `608t, +$71.40, PF 1.16, DD 13.72%`; `EXP-015` confirmed `Combined + 1.8R / 45% / 2.3x ATR / TS=0h` sits on a stable plateau). *Stage 2 (`$300`):* **keep `U8_NoADA` (or `U7_USDC`) + `MAX_OPEN_POSITIONS=1` — do NOT add `BTC` or `2-Slot FREE`** (`EXP-014` proved `U8_NoADA 1-Slot +$275.46` beat `+BTC +$132.27 HIT Floor` by `>2x`).
+- **Risk per trade progression (updated with `EXP-016` 5Y Monte Carlo & Live `USDC-M` study):**
+  - **Stage 0 Demo (`0฿`):** `1.0%` (`EQUITY_CAP_USD=100.0`, Floor `$80`) until **5–10 clean live Demo trades** + exact `userTrades` reconciliation (`EXP-013`).
+  - **Stage 1 Live (`$100`):** start `1.0%–1.5%` (strong candidate: **`U7_USDC` `R1.5%`**, `Floor $70`, `+$216.36, PF 1.24, DD 19.6%` without modifying `risk.py`, pending live `USDC` liquidity check), or max aggressive **`2.0%`** on `USDT` (**hard cap `2.0%`** — `EXP-016` rejected `2.5%` due to `45.4%–54.5%` P95 DD, and **NEVER `5%–10%`**). Using `2.0%` requires lifting the `0.015` clamp in `bot/src/hbot/risk.py`, lowering `EQUITY_FLOOR_USD` to `$60–$65` (never `$80`), setting `DAILY_LOSS_LIMIT_PCT=0.06`, plus a mandatory **`Gemini Carbon (High)` Audit (`AUDIT-002`)** first.
+  - **Stage 2 Live (`$300`):** sweet spot **`1.0%–1.5%`** (`Floor $240 / $210`, hard max `2.0%`) on **`U8_NoADA` / `U7_USDC` (`1-Slot`, NO `BTC`)** only after Stage 1 passes 30–50 trades (`PF >= 1.25`).
 - **Separate-account discipline:** Never place manual trades inside the bot's Binance Futures account.
 
 ## 6. Multi-Device & Dual-Account Auto-Sync Protocol (Mac Local ↔ Cloud)
