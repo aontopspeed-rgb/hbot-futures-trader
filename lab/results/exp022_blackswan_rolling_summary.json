@@ -1,0 +1,963 @@
+{
+  "experiment": "EXP-022",
+  "date": "2027-01-02",
+  "parity_flat_baseline": {
+    "trades": 608,
+    "net_pnl_usd": 71.4,
+    "pf": 1.16,
+    "dd_pct": 13.72
+  },
+  "forensic_portfolios_real_funding": [
+    {
+      "label": "U8_USDT_100_R1.0_R45",
+      "trades": 608,
+      "net_pnl_usd": 75.21,
+      "return_pct": 75.2,
+      "profit_factor": 1.17,
+      "max_dd_pct": 13.73,
+      "losing_streak": 8,
+      "floor_hit": false,
+      "sl_overshoot_gt1pct_cnt": 156,
+      "sl_overshoot_gt3pct_cnt": 32,
+      "worst_sl_overshoots": [
+        {
+          "date": "2023-12-11",
+          "symbol": "SOL",
+          "side": "LONG",
+          "overshoot_pct": 10.84,
+          "reason": "SL",
+          "net_pnl": -1.1228
+        },
+        {
+          "date": "2024-11-23",
+          "symbol": "DOGE",
+          "side": "LONG",
+          "overshoot_pct": 8.64,
+          "reason": "BE_STOP",
+          "net_pnl": 1.7314
+        },
+        {
+          "date": "2025-08-14",
+          "symbol": "LINK",
+          "side": "LONG",
+          "overshoot_pct": 7.35,
+          "reason": "SL",
+          "net_pnl": -1.4566
+        },
+        {
+          "date": "2022-11-08",
+          "symbol": "BNB",
+          "side": "LONG",
+          "overshoot_pct": 7.05,
+          "reason": "SL",
+          "net_pnl": -0.9217
+        },
+        {
+          "date": "2023-08-29",
+          "symbol": "AVAX",
+          "side": "SHORT",
+          "overshoot_pct": 6.73,
+          "reason": "SL",
+          "net_pnl": -0.9637
+        }
+      ],
+      "floor_net_usd": 75.21,
+      "crises": {
+        "2022_LUNA_Crash": {
+          "trades": 11,
+          "net_pnl_usd": 6.35,
+          "window_ret_pct": 6.4,
+          "window_max_dd_pct": 2.04
+        },
+        "2022_FTX_Collapse": {
+          "trades": 16,
+          "net_pnl_usd": -6.72,
+          "window_ret_pct": -6.73,
+          "window_max_dd_pct": 6.73
+        },
+        "2023_Chop_Valley": {
+          "trades": 77,
+          "net_pnl_usd": -4.08,
+          "window_ret_pct": -3.24,
+          "window_max_dd_pct": 12.25
+        },
+        "2024_Aug_YenCrash": {
+          "trades": 7,
+          "net_pnl_usd": 7.22,
+          "window_ret_pct": 6.09,
+          "window_max_dd_pct": 1.03
+        },
+        "2025_Q1_Selloff": {
+          "trades": 35,
+          "net_pnl_usd": 9.07,
+          "window_ret_pct": 6.98,
+          "window_max_dd_pct": 3.98
+        },
+        "2026_FullYear": {
+          "trades": 110,
+          "net_pnl_usd": 31.45,
+          "window_ret_pct": 21.88,
+          "window_max_dd_pct": 10.23
+        }
+      },
+      "max_underwater_days": 499,
+      "top3_dd_episodes": [
+        {
+          "peak_date": "2022-06-30",
+          "trough_date": "2023-03-22",
+          "recover_date": "2023-11-11",
+          "dd_pct": 13.73,
+          "underwater_days": 499
+        },
+        {
+          "peak_date": "2026-06-10",
+          "trough_date": "2026-08-18",
+          "recover_date": "2026-11-12",
+          "dd_pct": 10.23,
+          "underwater_days": 155
+        },
+        {
+          "peak_date": "2024-01-25",
+          "trough_date": "2024-02-20",
+          "recover_date": "2024-06-24",
+          "dd_pct": 7.98,
+          "underwater_days": 151
+        }
+      ],
+      "monthly_stats": {
+        "total_months": 60,
+        "win_months_pct": 55.0,
+        "best_month_pct": 12.5,
+        "worst_month_pct": -6.73,
+        "max_losing_months_streak": 2
+      },
+      "rolling_6m": {
+        "n_windows": 55,
+        "pct_positive": 70.9,
+        "median_ret_pct": 5.7,
+        "worst_ret_pct": -11.8,
+        "best_ret_pct": 25.85
+      },
+      "rolling_12m": {
+        "n_windows": 49,
+        "pct_positive": 79.6,
+        "median_ret_pct": 14.89,
+        "worst_ret_pct": -12.7,
+        "best_ret_pct": 33.03
+      }
+    },
+    {
+      "label": "U8_USDT_100_R2.0_R45",
+      "trades": 619,
+      "net_pnl_usd": 243.01,
+      "return_pct": 243.0,
+      "profit_factor": 1.21,
+      "max_dd_pct": 29.11,
+      "losing_streak": 8,
+      "floor_hit": false,
+      "sl_overshoot_gt1pct_cnt": 160,
+      "sl_overshoot_gt3pct_cnt": 33,
+      "worst_sl_overshoots": [
+        {
+          "date": "2023-12-11",
+          "symbol": "SOL",
+          "side": "LONG",
+          "overshoot_pct": 10.84,
+          "reason": "SL",
+          "net_pnl": -2.5099
+        },
+        {
+          "date": "2024-11-23",
+          "symbol": "DOGE",
+          "side": "LONG",
+          "overshoot_pct": 8.64,
+          "reason": "BE_STOP",
+          "net_pnl": 4.7024
+        },
+        {
+          "date": "2025-08-14",
+          "symbol": "LINK",
+          "side": "LONG",
+          "overshoot_pct": 7.35,
+          "reason": "SL",
+          "net_pnl": -4.5015
+        },
+        {
+          "date": "2022-11-08",
+          "symbol": "BNB",
+          "side": "LONG",
+          "overshoot_pct": 7.05,
+          "reason": "SL",
+          "net_pnl": -2.0278
+        },
+        {
+          "date": "2023-08-29",
+          "symbol": "AVAX",
+          "side": "SHORT",
+          "overshoot_pct": 6.73,
+          "reason": "SL",
+          "net_pnl": -2.088
+        }
+      ],
+      "floor_net_usd": 243.01,
+      "crises": {
+        "2022_LUNA_Crash": {
+          "trades": 17,
+          "net_pnl_usd": 23.04,
+          "window_ret_pct": 23.88,
+          "window_max_dd_pct": 5.02
+        },
+        "2022_FTX_Collapse": {
+          "trades": 16,
+          "net_pnl_usd": -14.23,
+          "window_ret_pct": -13.29,
+          "window_max_dd_pct": 13.29
+        },
+        "2023_Chop_Valley": {
+          "trades": 77,
+          "net_pnl_usd": -9.12,
+          "window_ret_pct": -7.57,
+          "window_max_dd_pct": 23.17
+        },
+        "2024_Aug_YenCrash": {
+          "trades": 7,
+          "net_pnl_usd": 18.19,
+          "window_ret_pct": 12.4,
+          "window_max_dd_pct": 2.07
+        },
+        "2025_Q1_Selloff": {
+          "trades": 36,
+          "net_pnl_usd": 40.73,
+          "window_ret_pct": 24.02,
+          "window_max_dd_pct": 9.26
+        },
+        "2026_FullYear": {
+          "trades": 110,
+          "net_pnl_usd": 92.02,
+          "window_ret_pct": 36.66,
+          "window_max_dd_pct": 13.61
+        }
+      },
+      "max_underwater_days": 527,
+      "top3_dd_episodes": [
+        {
+          "peak_date": "2022-06-30",
+          "trough_date": "2023-07-08",
+          "recover_date": "2023-12-09",
+          "dd_pct": 27.88,
+          "underwater_days": 527
+        },
+        {
+          "peak_date": "2022-01-23",
+          "trough_date": "2022-04-19",
+          "recover_date": "2022-05-09",
+          "dd_pct": 16.83,
+          "underwater_days": 106
+        },
+        {
+          "peak_date": "2024-09-07",
+          "trough_date": "2024-10-25",
+          "recover_date": "2024-11-10",
+          "dd_pct": 15.87,
+          "underwater_days": 64
+        }
+      ],
+      "monthly_stats": {
+        "total_months": 60,
+        "win_months_pct": 58.3,
+        "best_month_pct": 25.85,
+        "worst_month_pct": -13.29,
+        "max_losing_months_streak": 2
+      },
+      "rolling_6m": {
+        "n_windows": 55,
+        "pct_positive": 80.0,
+        "median_ret_pct": 12.83,
+        "worst_ret_pct": -24.69,
+        "best_ret_pct": 50.2
+      },
+      "rolling_12m": {
+        "n_windows": 49,
+        "pct_positive": 83.7,
+        "median_ret_pct": 36.85,
+        "worst_ret_pct": -26.35,
+        "best_ret_pct": 75.38
+      }
+    },
+    {
+      "label": "U7_USDC_100_R1.5_R45",
+      "trades": 605,
+      "net_pnl_usd": 232.76,
+      "return_pct": 232.8,
+      "profit_factor": 1.26,
+      "max_dd_pct": 19.19,
+      "losing_streak": 9,
+      "floor_hit": false,
+      "sl_overshoot_gt1pct_cnt": 161,
+      "sl_overshoot_gt3pct_cnt": 33,
+      "worst_sl_overshoots": [
+        {
+          "date": "2023-12-11",
+          "symbol": "SOL",
+          "side": "LONG",
+          "overshoot_pct": 10.84,
+          "reason": "SL",
+          "net_pnl": -2.0319
+        },
+        {
+          "date": "2024-11-23",
+          "symbol": "DOGE",
+          "side": "LONG",
+          "overshoot_pct": 8.64,
+          "reason": "BE_STOP",
+          "net_pnl": 3.4924
+        },
+        {
+          "date": "2025-08-14",
+          "symbol": "LINK",
+          "side": "LONG",
+          "overshoot_pct": 7.35,
+          "reason": "SL",
+          "net_pnl": -3.0949
+        },
+        {
+          "date": "2022-11-08",
+          "symbol": "BNB",
+          "side": "LONG",
+          "overshoot_pct": 7.05,
+          "reason": "SL",
+          "net_pnl": -1.5537
+        },
+        {
+          "date": "2023-08-29",
+          "symbol": "AVAX",
+          "side": "SHORT",
+          "overshoot_pct": 6.73,
+          "reason": "SL",
+          "net_pnl": -1.9604
+        }
+      ],
+      "floor_net_usd": 232.76,
+      "crises": {
+        "2022_LUNA_Crash": {
+          "trades": 16,
+          "net_pnl_usd": 22.57,
+          "window_ret_pct": 21.94,
+          "window_max_dd_pct": 4.49
+        },
+        "2022_FTX_Collapse": {
+          "trades": 16,
+          "net_pnl_usd": -10.94,
+          "window_ret_pct": -9.71,
+          "window_max_dd_pct": 9.71
+        },
+        "2023_Chop_Valley": {
+          "trades": 68,
+          "net_pnl_usd": -6.46,
+          "window_ret_pct": -4.33,
+          "window_max_dd_pct": 19.19
+        },
+        "2024_Aug_YenCrash": {
+          "trades": 5,
+          "net_pnl_usd": 6.84,
+          "window_ret_pct": 4.58,
+          "window_max_dd_pct": 3.07
+        },
+        "2025_Q1_Selloff": {
+          "trades": 38,
+          "net_pnl_usd": 35.75,
+          "window_ret_pct": 20.88,
+          "window_max_dd_pct": 6.47
+        },
+        "2026_FullYear": {
+          "trades": 104,
+          "net_pnl_usd": 94.42,
+          "window_ret_pct": 40.29,
+          "window_max_dd_pct": 7.34
+        }
+      },
+      "max_underwater_days": 198,
+      "top3_dd_episodes": [
+        {
+          "peak_date": "2023-08-26",
+          "trough_date": "2023-10-13",
+          "recover_date": "2023-12-09",
+          "dd_pct": 19.19,
+          "underwater_days": 105
+        },
+        {
+          "peak_date": "2022-08-13",
+          "trough_date": "2022-11-30",
+          "recover_date": "2023-01-01",
+          "dd_pct": 19.15,
+          "underwater_days": 141
+        },
+        {
+          "peak_date": "2023-01-02",
+          "trough_date": "2023-03-22",
+          "recover_date": "2023-07-19",
+          "dd_pct": 19.13,
+          "underwater_days": 198
+        }
+      ],
+      "monthly_stats": {
+        "total_months": 60,
+        "win_months_pct": 61.7,
+        "best_month_pct": 22.13,
+        "worst_month_pct": -9.88,
+        "max_losing_months_streak": 5
+      },
+      "rolling_6m": {
+        "n_windows": 55,
+        "pct_positive": 81.8,
+        "median_ret_pct": 12.61,
+        "worst_ret_pct": -15.81,
+        "best_ret_pct": 40.91
+      },
+      "rolling_12m": {
+        "n_windows": 49,
+        "pct_positive": 91.8,
+        "median_ret_pct": 26.91,
+        "worst_ret_pct": -16.65,
+        "best_ret_pct": 54.39
+      }
+    },
+    {
+      "label": "U7_USDC_100_R1.5_R00",
+      "trades": 605,
+      "net_pnl_usd": 281.1,
+      "return_pct": 281.1,
+      "profit_factor": 1.28,
+      "max_dd_pct": 20.75,
+      "losing_streak": 9,
+      "floor_hit": false,
+      "sl_overshoot_gt1pct_cnt": 161,
+      "sl_overshoot_gt3pct_cnt": 33,
+      "worst_sl_overshoots": [
+        {
+          "date": "2023-12-11",
+          "symbol": "SOL",
+          "side": "LONG",
+          "overshoot_pct": 10.84,
+          "reason": "SL",
+          "net_pnl": -2.2067
+        },
+        {
+          "date": "2024-11-23",
+          "symbol": "DOGE",
+          "side": "LONG",
+          "overshoot_pct": 8.64,
+          "reason": "BE_STOP",
+          "net_pnl": 2.7278
+        },
+        {
+          "date": "2025-08-14",
+          "symbol": "LINK",
+          "side": "LONG",
+          "overshoot_pct": 7.35,
+          "reason": "SL",
+          "net_pnl": -3.618
+        },
+        {
+          "date": "2022-11-08",
+          "symbol": "BNB",
+          "side": "LONG",
+          "overshoot_pct": 7.05,
+          "reason": "SL",
+          "net_pnl": -1.5537
+        },
+        {
+          "date": "2023-08-29",
+          "symbol": "AVAX",
+          "side": "SHORT",
+          "overshoot_pct": 6.73,
+          "reason": "SL",
+          "net_pnl": -2.136
+        }
+      ],
+      "floor_net_usd": 281.1,
+      "crises": {
+        "2022_LUNA_Crash": {
+          "trades": 16,
+          "net_pnl_usd": 24.77,
+          "window_ret_pct": 24.59,
+          "window_max_dd_pct": 4.48
+        },
+        "2022_FTX_Collapse": {
+          "trades": 16,
+          "net_pnl_usd": -12.82,
+          "window_ret_pct": -11.29,
+          "window_max_dd_pct": 11.29
+        },
+        "2023_Chop_Valley": {
+          "trades": 68,
+          "net_pnl_usd": -0.04,
+          "window_ret_pct": 1.52,
+          "window_max_dd_pct": 19.73
+        },
+        "2024_Aug_YenCrash": {
+          "trades": 5,
+          "net_pnl_usd": 6.72,
+          "window_ret_pct": 4.29,
+          "window_max_dd_pct": 3.07
+        },
+        "2025_Q1_Selloff": {
+          "trades": 38,
+          "net_pnl_usd": 43.77,
+          "window_ret_pct": 22.31,
+          "window_max_dd_pct": 7.62
+        },
+        "2026_FullYear": {
+          "trades": 104,
+          "net_pnl_usd": 98.28,
+          "window_ret_pct": 35.04,
+          "window_max_dd_pct": 9.34
+        }
+      },
+      "max_underwater_days": 389,
+      "top3_dd_episodes": [
+        {
+          "peak_date": "2023-08-26",
+          "trough_date": "2023-10-27",
+          "recover_date": "2023-11-11",
+          "dd_pct": 20.75,
+          "underwater_days": 77
+        },
+        {
+          "peak_date": "2022-06-20",
+          "trough_date": "2022-11-30",
+          "recover_date": "2023-07-14",
+          "dd_pct": 20.18,
+          "underwater_days": 389
+        },
+        {
+          "peak_date": "2024-09-07",
+          "trough_date": "2024-10-25",
+          "recover_date": "2024-11-10",
+          "dd_pct": 14.79,
+          "underwater_days": 64
+        }
+      ],
+      "monthly_stats": {
+        "total_months": 60,
+        "win_months_pct": 58.3,
+        "best_month_pct": 28.96,
+        "worst_month_pct": -11.29,
+        "max_losing_months_streak": 5
+      },
+      "rolling_6m": {
+        "n_windows": 55,
+        "pct_positive": 81.8,
+        "median_ret_pct": 12.15,
+        "worst_ret_pct": -14.17,
+        "best_ret_pct": 49.37
+      },
+      "rolling_12m": {
+        "n_windows": 49,
+        "pct_positive": 98.0,
+        "median_ret_pct": 34.79,
+        "worst_ret_pct": -15.52,
+        "best_ret_pct": 66.33
+      }
+    },
+    {
+      "label": "U7_USDC_300_R1.5_R45",
+      "trades": 605,
+      "net_pnl_usd": 694.61,
+      "return_pct": 231.5,
+      "profit_factor": 1.25,
+      "max_dd_pct": 19.34,
+      "losing_streak": 9,
+      "floor_hit": false,
+      "sl_overshoot_gt1pct_cnt": 161,
+      "sl_overshoot_gt3pct_cnt": 33,
+      "worst_sl_overshoots": [
+        {
+          "date": "2023-12-11",
+          "symbol": "SOL",
+          "side": "LONG",
+          "overshoot_pct": 10.84,
+          "reason": "SL",
+          "net_pnl": -6.074
+        },
+        {
+          "date": "2024-11-23",
+          "symbol": "DOGE",
+          "side": "LONG",
+          "overshoot_pct": 8.64,
+          "reason": "BE_STOP",
+          "net_pnl": 10.4549
+        },
+        {
+          "date": "2025-08-14",
+          "symbol": "LINK",
+          "side": "LONG",
+          "overshoot_pct": 7.35,
+          "reason": "SL",
+          "net_pnl": -9.2339
+        },
+        {
+          "date": "2022-11-08",
+          "symbol": "BNB",
+          "side": "LONG",
+          "overshoot_pct": 7.05,
+          "reason": "SL",
+          "net_pnl": -4.844
+        },
+        {
+          "date": "2023-08-29",
+          "symbol": "AVAX",
+          "side": "SHORT",
+          "overshoot_pct": 6.73,
+          "reason": "SL",
+          "net_pnl": -5.8591
+        }
+      ],
+      "floor_net_usd": 694.61,
+      "crises": {
+        "2022_LUNA_Crash": {
+          "trades": 16,
+          "net_pnl_usd": 68.1,
+          "window_ret_pct": 22.07,
+          "window_max_dd_pct": 4.49
+        },
+        "2022_FTX_Collapse": {
+          "trades": 16,
+          "net_pnl_usd": -33.53,
+          "window_ret_pct": -9.92,
+          "window_max_dd_pct": 9.92
+        },
+        "2023_Chop_Valley": {
+          "trades": 68,
+          "net_pnl_usd": -19.81,
+          "window_ret_pct": -4.47,
+          "window_max_dd_pct": 19.21
+        },
+        "2024_Aug_YenCrash": {
+          "trades": 5,
+          "net_pnl_usd": 20.42,
+          "window_ret_pct": 4.59,
+          "window_max_dd_pct": 3.07
+        },
+        "2025_Q1_Selloff": {
+          "trades": 38,
+          "net_pnl_usd": 107.42,
+          "window_ret_pct": 21.03,
+          "window_max_dd_pct": 6.46
+        },
+        "2026_FullYear": {
+          "trades": 104,
+          "net_pnl_usd": 282.84,
+          "window_ret_pct": 40.42,
+          "window_max_dd_pct": 7.36
+        }
+      },
+      "max_underwater_days": 232,
+      "top3_dd_episodes": [
+        {
+          "peak_date": "2022-08-13",
+          "trough_date": "2022-11-30",
+          "recover_date": "2023-01-01",
+          "dd_pct": 19.34,
+          "underwater_days": 141
+        },
+        {
+          "peak_date": "2023-08-26",
+          "trough_date": "2023-10-13",
+          "recover_date": "2023-12-09",
+          "dd_pct": 19.21,
+          "underwater_days": 105
+        },
+        {
+          "peak_date": "2023-01-02",
+          "trough_date": "2023-03-22",
+          "recover_date": "2023-08-22",
+          "dd_pct": 19.2,
+          "underwater_days": 232
+        }
+      ],
+      "monthly_stats": {
+        "total_months": 60,
+        "win_months_pct": 61.7,
+        "best_month_pct": 22.14,
+        "worst_month_pct": -9.92,
+        "max_losing_months_streak": 5
+      },
+      "rolling_6m": {
+        "n_windows": 55,
+        "pct_positive": 81.8,
+        "median_ret_pct": 12.39,
+        "worst_ret_pct": -15.96,
+        "best_ret_pct": 41.3
+      },
+      "rolling_12m": {
+        "n_windows": 49,
+        "pct_positive": 91.8,
+        "median_ret_pct": 27.03,
+        "worst_ret_pct": -17.03,
+        "best_ret_pct": 54.42
+      }
+    },
+    {
+      "label": "U7_USDC_300_R1.5_R00",
+      "trades": 605,
+      "net_pnl_usd": 843.61,
+      "return_pct": 281.2,
+      "profit_factor": 1.28,
+      "max_dd_pct": 20.76,
+      "losing_streak": 9,
+      "floor_hit": false,
+      "sl_overshoot_gt1pct_cnt": 161,
+      "sl_overshoot_gt3pct_cnt": 33,
+      "worst_sl_overshoots": [
+        {
+          "date": "2023-12-11",
+          "symbol": "SOL",
+          "side": "LONG",
+          "overshoot_pct": 10.84,
+          "reason": "SL",
+          "net_pnl": -6.6858
+        },
+        {
+          "date": "2024-11-23",
+          "symbol": "DOGE",
+          "side": "LONG",
+          "overshoot_pct": 8.64,
+          "reason": "BE_STOP",
+          "net_pnl": 8.1834
+        },
+        {
+          "date": "2025-08-14",
+          "symbol": "LINK",
+          "side": "LONG",
+          "overshoot_pct": 7.35,
+          "reason": "SL",
+          "net_pnl": -10.8613
+        },
+        {
+          "date": "2022-11-08",
+          "symbol": "BNB",
+          "side": "LONG",
+          "overshoot_pct": 7.05,
+          "reason": "SL",
+          "net_pnl": -4.844
+        },
+        {
+          "date": "2023-08-29",
+          "symbol": "AVAX",
+          "side": "SHORT",
+          "overshoot_pct": 6.73,
+          "reason": "SL",
+          "net_pnl": -6.4129
+        }
+      ],
+      "floor_net_usd": 843.61,
+      "crises": {
+        "2022_LUNA_Crash": {
+          "trades": 16,
+          "net_pnl_usd": 74.53,
+          "window_ret_pct": 24.68,
+          "window_max_dd_pct": 4.49
+        },
+        "2022_FTX_Collapse": {
+          "trades": 16,
+          "net_pnl_usd": -39.07,
+          "window_ret_pct": -11.46,
+          "window_max_dd_pct": 11.46
+        },
+        "2023_Chop_Valley": {
+          "trades": 68,
+          "net_pnl_usd": 0.14,
+          "window_ret_pct": 1.6,
+          "window_max_dd_pct": 19.74
+        },
+        "2024_Aug_YenCrash": {
+          "trades": 5,
+          "net_pnl_usd": 20.18,
+          "window_ret_pct": 4.3,
+          "window_max_dd_pct": 3.07
+        },
+        "2025_Q1_Selloff": {
+          "trades": 38,
+          "net_pnl_usd": 131.6,
+          "window_ret_pct": 22.37,
+          "window_max_dd_pct": 7.61
+        },
+        "2026_FullYear": {
+          "trades": 104,
+          "net_pnl_usd": 295.02,
+          "window_ret_pct": 35.05,
+          "window_max_dd_pct": 9.33
+        }
+      },
+      "max_underwater_days": 389,
+      "top3_dd_episodes": [
+        {
+          "peak_date": "2023-08-26",
+          "trough_date": "2023-10-27",
+          "recover_date": "2023-11-11",
+          "dd_pct": 20.76,
+          "underwater_days": 77
+        },
+        {
+          "peak_date": "2022-06-20",
+          "trough_date": "2022-11-30",
+          "recover_date": "2023-07-14",
+          "dd_pct": 20.21,
+          "underwater_days": 389
+        },
+        {
+          "peak_date": "2024-09-07",
+          "trough_date": "2024-10-25",
+          "recover_date": "2024-11-10",
+          "dd_pct": 14.82,
+          "underwater_days": 64
+        }
+      ],
+      "monthly_stats": {
+        "total_months": 60,
+        "win_months_pct": 58.3,
+        "best_month_pct": 28.98,
+        "worst_month_pct": -11.46,
+        "max_losing_months_streak": 5
+      },
+      "rolling_6m": {
+        "n_windows": 55,
+        "pct_positive": 80.0,
+        "median_ret_pct": 12.15,
+        "worst_ret_pct": -14.17,
+        "best_ret_pct": 49.45
+      },
+      "rolling_12m": {
+        "n_windows": 49,
+        "pct_positive": 98.0,
+        "median_ret_pct": 34.71,
+        "worst_ret_pct": -15.54,
+        "best_ret_pct": 66.41
+      }
+    }
+  ],
+  "flash_gap_sl_stress": [
+    {
+      "tag": "U8_USDT_100_R1.0_R45",
+      "gap_frac_pct": 25,
+      "net_pnl_usd": 29.63,
+      "profit_factor": 1.07,
+      "max_dd_pct": 19.78,
+      "floor_hit": false,
+      "floor_net_usd": 29.63,
+      "delta_vs_base_usd": -45.58
+    },
+    {
+      "tag": "U8_USDT_100_R1.0_R45",
+      "gap_frac_pct": 50,
+      "net_pnl_usd": -11.24,
+      "profit_factor": 0.97,
+      "max_dd_pct": 26.96,
+      "floor_hit": true,
+      "floor_net_usd": -20.78,
+      "delta_vs_base_usd": -86.45
+    },
+    {
+      "tag": "U8_USDT_100_R2.0_R45",
+      "gap_frac_pct": 25,
+      "net_pnl_usd": 70.18,
+      "profit_factor": 1.08,
+      "max_dd_pct": 38.69,
+      "floor_hit": false,
+      "floor_net_usd": 70.18,
+      "delta_vs_base_usd": -172.83
+    },
+    {
+      "tag": "U8_USDT_100_R2.0_R45",
+      "gap_frac_pct": 50,
+      "net_pnl_usd": -26.58,
+      "profit_factor": 0.95,
+      "max_dd_pct": 54.03,
+      "floor_hit": true,
+      "floor_net_usd": -35.98,
+      "delta_vs_base_usd": -269.59
+    },
+    {
+      "tag": "U7_USDC_100_R1.5_R45",
+      "gap_frac_pct": 25,
+      "net_pnl_usd": 109.95,
+      "profit_factor": 1.15,
+      "max_dd_pct": 28.12,
+      "floor_hit": false,
+      "floor_net_usd": 109.95,
+      "delta_vs_base_usd": -122.81
+    },
+    {
+      "tag": "U7_USDC_100_R1.5_R45",
+      "gap_frac_pct": 50,
+      "net_pnl_usd": 28.19,
+      "profit_factor": 1.05,
+      "max_dd_pct": 38.26,
+      "floor_hit": false,
+      "floor_net_usd": 28.19,
+      "delta_vs_base_usd": -204.57
+    },
+    {
+      "tag": "U7_USDC_100_R1.5_R00",
+      "gap_frac_pct": 25,
+      "net_pnl_usd": 129.71,
+      "profit_factor": 1.16,
+      "max_dd_pct": 26.34,
+      "floor_hit": false,
+      "floor_net_usd": 129.71,
+      "delta_vs_base_usd": -151.39
+    },
+    {
+      "tag": "U7_USDC_100_R1.5_R00",
+      "gap_frac_pct": 50,
+      "net_pnl_usd": 35.23,
+      "profit_factor": 1.06,
+      "max_dd_pct": 35.85,
+      "floor_hit": false,
+      "floor_net_usd": 35.23,
+      "delta_vs_base_usd": -245.87
+    },
+    {
+      "tag": "U7_USDC_300_R1.5_R45",
+      "gap_frac_pct": 25,
+      "net_pnl_usd": 332.26,
+      "profit_factor": 1.15,
+      "max_dd_pct": 28.23,
+      "floor_hit": false,
+      "floor_net_usd": 332.26,
+      "delta_vs_base_usd": -362.35
+    },
+    {
+      "tag": "U7_USDC_300_R1.5_R45",
+      "gap_frac_pct": 50,
+      "net_pnl_usd": 96.19,
+      "profit_factor": 1.05,
+      "max_dd_pct": 38.29,
+      "floor_hit": false,
+      "floor_net_usd": 96.19,
+      "delta_vs_base_usd": -598.42
+    },
+    {
+      "tag": "U7_USDC_300_R1.5_R00",
+      "gap_frac_pct": 25,
+      "net_pnl_usd": 389.71,
+      "profit_factor": 1.16,
+      "max_dd_pct": 26.38,
+      "floor_hit": false,
+      "floor_net_usd": 389.71,
+      "delta_vs_base_usd": -453.9
+    },
+    {
+      "tag": "U7_USDC_300_R1.5_R00",
+      "gap_frac_pct": 50,
+      "net_pnl_usd": 108.27,
+      "profit_factor": 1.06,
+      "max_dd_pct": 36.23,
+      "floor_hit": false,
+      "floor_net_usd": 108.27,
+      "delta_vs_base_usd": -735.34
+    }
+  ],
+  "runtime_sec": 20.88
+}

@@ -32,7 +32,7 @@
 
 ## 2. ผลจำลองจริง 365 วันบน Binance USDⓈ-M Futures (2026-01-01 → 2027-01-01)
 
-> **สมุดแล็บฉบับเต็มทุกรอบ (`EXP-001`–`EXP-021` + แฟ้มส่ง Carbon `AUDIT-002`):** ดู **[EXPERIMENTS.md](EXPERIMENTS.md)** และ **[lab/CARBON_REVIEW_PACKAGE.md](lab/CARBON_REVIEW_PACKAGE.md)**
+> **สมุดแล็บฉบับเต็มทุกรอบ (`EXP-001`–`EXP-022` + แฟ้มส่ง Carbon `AUDIT-002`):** ดู **[EXPERIMENTS.md](EXPERIMENTS.md)** และ **[lab/CARBON_REVIEW_PACKAGE.md](lab/CARBON_REVIEW_PACKAGE.md)**
 
 จำลองด้วย `round3_combined` (`h1_pullback_cta` + `h1_donchian_48`), สเปกเหรียญจริงจาก `fapi.binance.com` (`BTC: stepSize 0.001 / minNotional \$50`, `ETH: 0.001 / \$20`, `SOL: 0.01 / \$5`), และค่า Fee `USDT-M` (หักส่วนลด BNB `10%`: **`0.018%` Maker / `0.045%` Taker**):
 
@@ -90,7 +90,7 @@
 | **`5Y`** (`2022–2026`) | `511` | `$79.32` | `-$20.68` | `0.93` | `29.21%` | `10` | **ชน** | `-$20.11` |
 
 > [!WARNING]
-> **ข้อค้นพบสำคัญจากงานวิจัย `EXP-008`–`EXP-021` (เก็บผลถาวรครบใน [lab/results/](lab/README.md) & แฟ้มสรุปส่ง Carbon [lab/CARBON_REVIEW_PACKAGE.md](lab/CARBON_REVIEW_PACKAGE.md)):**
+> **ข้อค้นพบสำคัญจากงานวิจัย `EXP-008`–`EXP-022` (เก็บผลถาวรครบใน [lab/results/](lab/README.md) & แฟ้มสรุปส่ง Carbon [lab/CARBON_REVIEW_PACKAGE.md](lab/CARBON_REVIEW_PACKAGE.md)):**
 > - **คริปโต 5 ปี (`2022–2026`, `fapi`):** ผลสวยของ `ETH,SOL,BNB` มาจากปี `2026` ปีเดียว (`4Y/5Y` ชน Floor ทุกความเสี่ยง!) แต่ **`U8_NoADA_K2 + M5a` (`Donchian ADX>=22` + `PortCD 24h`)** ทำกำไร **`5/5` ปีบวก** ทั้งที่ `Risk 1.0%` (`+$71.40, DD 13.7%`), `1.5%` (`+$106.12, DD 25.2%`), และ `2.0%` (`+$229.67, DD 29.0%`)
 > - **ตัดทิ้งถาวร (ไม่คุ้ม — `EXP-010/011/014/019/020/021`):** `PAXGUSDT`, Per-Symbol / Post-SL Cooldown, Macro Blackout, `2-Slot FREE`, ใส่ `BTC` ใน Stage 2 `$300` (`U8_NoADA` ชนะ `+BTC` กว่า `2x`), Anti-DD Risk Throttles ทั้ง 6 แบบ (ติด Recovery Trap), Crowded Funding Filter, `BTC DirAlign`, สูตรจัดอันดับอื่น (Live `|Spread|×ADX` ชนะ `~2x`), และการบล็อก Session (ทุก Session บวกหมด!)
 > - **ยืนยันค่า Live, `USDC-M` จริง, Funding จริง & โครงสร้างจุดออก (`EXP-015`–`EXP-021`):** `Combined` ชนะรันเดี่ยว `2x–4x`, รอดทุก Friction Shock; **`EXP-017` ยืนยันบน Orderbook สด + กราฟ `USDC` จริง `2.63 ปี`** ว่า **`U7_USDC R1.5%`** ชนะ `USDT` ขาดทุกขั้น; **`EXP-020`** (`44,043` รอบ Funding จริง) ยืนยันว่า Funding จริงถูกกว่าที่ตั้งเผื่อ **`2x`** (`U7_USDC R1.5%` พุ่ง `+$232.76, PF 1.26`); และ **`EXP-018`** พบ **`TP1 Ratio 0%`** ชนะ `45%` ครบ `15/15` ชุด + รอดตัดไม้ฟลุก *(รอ **`Gemini Carbon (High)`** วิจารณ์ชี้ขาดใน `AUDIT-002`)*

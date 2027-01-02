@@ -1,8 +1,8 @@
 # Carbon Investment Committee & Pre-Stage-1 Review Package (`AUDIT-002` Brief)
 
-> **วัตถุประสงค์:** แฟ้มสรุปรวมหลักฐานเชิงประจักษ์ทั้งหมดจาก Quant Research Lab (**`EXP-001`–`EXP-021`**, ข้อมูล Binance Futures จริง `5` ปี `2022–2026` + กราฟ `USDC-M` จริง `2.63` ปี + Funding จริง `44,043` รอบ) เพื่อให้ **`Gemini Carbon (High)`** ทำ **Independent Adversarial Review (`AUDIT-002`)** จับผิดหา Selection Bias, Multiple-Testing Bias, Edge Cases และความเสี่ยงฝั่งโค้ด **ก่อนแก้โค้ดแม้แต่บรรทัดเดียวหรือขยับขึ้น Stage 1 (`\$100` เงินจริง)**
+> **วัตถุประสงค์:** แฟ้มสรุปรวมหลักฐานเชิงประจักษ์ทั้งหมดจาก Quant Research Lab (**`EXP-001`–`EXP-022`**, ข้อมูล Binance Futures จริง `5` ปี `2022–2026` + กราฟ `USDC-M` จริง `2.63` ปี + Funding จริง `44,043` รอบ + Black-Swan Crisis Forensic) เพื่อให้ **`Gemini Carbon (High)`** ทำ **Independent Adversarial Review (`AUDIT-002`)** จับผิดหา Selection Bias, Multiple-Testing Bias, Edge Cases และความเสี่ยงฝั่งโค้ด **ก่อนแก้โค้ดแม้แต่บรรทัดเดียวหรือขยับขึ้น Stage 1 (`\$100` เงินจริง)**
 >
-> **สถานะระบบสดปัจจุบัน (`hbot-sg-01`):** Stage 0 Binance Demo (`0฿`), `U8_NoADA + Top-2 + 1d Macro Gate + M5a`, `STATIC`, `RULE_ONLY`, `EQUITY_CAP_USD=100.0`, `Risk 1.0%`, `52/52 pytest`, ผ่าน `AUDIT-001` (`CARBON_AUDIT_LOG.md`) — โค้ดใต้ `bot/` **ไม่ถูกแตะเลย** ระหว่างงานวิจัย `EXP-014`–`EXP-021`
+> **สถานะระบบสดปัจจุบัน (`hbot-sg-01`):** Stage 0 Binance Demo (`0฿`), `U8_NoADA + Top-2 + 1d Macro Gate + M5a`, `STATIC`, `RULE_ONLY`, `EQUITY_CAP_USD=100.0`, `Risk 1.0%`, `52/52 pytest`, ผ่าน `AUDIT-001` (`CARBON_AUDIT_LOG.md`) — โค้ดใต้ `bot/` **ไม่ถูกแตะเลย** ระหว่างงานวิจัย `EXP-014`–`EXP-022`
 
 ---
 
@@ -18,6 +18,7 @@
 | **Exit Plateau (Locked)** | `Chandelier Trail = 2.3x ATR`, `Time Stop = 0h` (ปิด), `BE +0.10%` | **`EXP-015`**: `2.3x ATR` และ `TS=0h` ชนะทุกค่าข้างเคียงข้าม `U8 R1.0/2.0` และ `U6` (ไม่ Overfit) |
 | **Risk Sizing & Execution** | **Flat Risk** (ห้ามลดไซส์กลาง DD!), **รัน 24/7**, `SymSL Cooldown = 0h`, `Hard Cap <= 2.0%` | **`EXP-016`**, **`EXP-019`**, **`EXP-021`**: รอดทุก Friction Shock (แม้ Slip `8 bps` หรือ `NoBNB+3bps+Pen0.05%`); ทุก Session (`Asia/EU/US/LateUS`) บวกหมด (`PF 1.07–1.36`); Flat Risk ชนะ Throttle ทุกแบบ |
 | **Real Funding Cushion** | สมมติฐาน `-1.0 bps/8h` แพงกว่าความจริง **`2x`** | **`EXP-020`** (`44,043` รอบจริง `2022–2026`): Funding จริงลดลงครึ่งหนึ่ง (`U7_USDC R1.5%`: `+$216.36 → +$232.76, PF 1.26`; `$300`: `+$647.94 → +$694.61`) |
+| **Crisis Alpha & Flash-Gap Survival** | ทำเงินในวิกฤตเทรนด์ & รอด Flash-Gap `50%` บน `U7_USDC` | **`EXP-022`**: `LUNA +21.9%–24.6%`, `YenCrash +4.3%–4.6%`, `Q1-25 +20.9%–22.3%`, `FTX -9.7%` คุมได้; `Roll12M` บวก **`91.8%` (`R45`) / `98.0%` (`R00`)**; รอด `FlashGap 50%` ทุกชุด (ขณะที่ `U8_USDT` ชน Floor!) แต่ต้องทน `MaxUW 198–389d` และแพ้ติด `5` เดือนได้ |
 
 ---
 
@@ -64,6 +65,7 @@
 - `lab/results/exp019_risk_throttle_summary.json` — `6` Anti-DD Risk Throttles vs `Flat Risk`
 - `lab/results/exp020_real_funding_summary.json` — **44,043 Real 5Y 8h Funding Settlements** & Crowded Filter
 - `lab/results/exp021_ranking_btc_hygiene_summary.json` — `6` Ranking Formulas, `BTC` Overlay, Post-SL CD, Session Anatomy
+- `lab/results/exp022_blackswan_rolling_summary.json` — Black-Swan Crisis Forensic (`LUNA/FTX/2023 Chop/YenCrash/Q1-25`), Flash-Gap `25%/50%` SL Shock, Rolling `6M/12M` & `MaxUW`
 
 ---
 
@@ -72,12 +74,12 @@
 > สลับโมเดลเป็น **`Gemini Carbon (High)`** แล้วส่งข้อความนี้ได้เลยครับ:
 >
 > ```text
-> ช่วยทำ Independent Adversarial Review & Pre-Stage-1 Audit (AUDIT-002) จากแฟ้ม lab/CARBON_REVIEW_PACKAGE.md, EXPERIMENTS.md, CARBON_AUDIT_LOG.md, และไฟล์ JSON ใน lab/results/ (exp014..exp021) พร้อมตรวจโค้ดจริงใน bot/src/hbot/adapters/binance.py, bot/src/hbot/runner.py และ bot/src/hbot/risk.py (แบบ read-only ห้ามแก้โค้ดหรือแตะ .env ก่อนผมอนุมัติ)
+> ช่วยทำ Independent Adversarial Review & Pre-Stage-1 Audit (AUDIT-002) จากแฟ้ม lab/CARBON_REVIEW_PACKAGE.md, EXPERIMENTS.md, CARBON_AUDIT_LOG.md, และไฟล์ JSON ใน lab/results/ (exp014..exp022) พร้อมตรวจโค้ดจริงใน bot/src/hbot/adapters/binance.py, bot/src/hbot/runner.py และ bot/src/hbot/risk.py (แบบ read-only ห้ามแก้โค้ดหรือแตะ .env ก่อนผมอนุมัติ)
 >
 > ขอให้ช่วยถล่มจับผิดอย่างตรงไปตรงมา 5 เรื่อง:
-> 1. ประเมิน Multiple-Testing / Selection Bias ของภาพรวม EXP-008..EXP-021 ว่าสูตรไหนแข็งแรงจริง และสูตรไหนเสี่ยง Overfit
+> 1. ประเมิน Multiple-Testing / Selection Bias ของภาพรวม EXP-008..EXP-022 ว่าสูตรไหนแข็งแรงจริง และสูตรไหนเสี่ยง Overfit
 > 2. ชี้ขาดแคนดิเดตทั้ง 3 ข้อ (C1: U7_USDC R1.5% Floor $70, C2: TP1 Ratio 0% BE+100% Trail, C3: M2_BTC_NoDeadChop) — ควร "อนุมัติ / รอก่อน / ตัดทิ้ง" ตัวไหนบ้าง เพราะอะไร
-> 3. ตรวจความพร้อมโค้ด binance.py / runner.py / risk.py สำหรับ Stage 1 ($100 เงินจริง) โดยเฉพาะกรณีใช้ USDC-M (Single-Asset Mode, ISOLATED 5x, balance/fee reconcile, LINKUSDC/AVAXUSDC liquidity risk) และกรณีจะทำ TP1 Ratio 0%
+> 3. ตรวจความพร้อมโค้ด binance.py / runner.py / risk.py สำหรับ Stage 1 ($100 เงินจริง) โดยเฉพาะกรณีใช้ USDC-M (Single-Asset Mode, ISOLATED 5x, balance/fee reconcile, LINKUSDC/AVAXUSDC liquidity risk ตอน Flash-Gap) และกรณีจะทำ TP1 Ratio 0%
 > 4. สรุปพิมพ์เขียว Stage 1 ($100) และ Stage 2 ($300) สุดท้ายที่ปลอดภัยและคมที่สุด พร้อมเกณฑ์ผ่าน Stage 0 Demo (EXP-013)
 > 5. บันทึกคำตัดสินลง CARBON_AUDIT_LOG.md เป็นรหัส AUDIT-002 (หลังผมเห็นชอบ)
 > ```
