@@ -1,0 +1,5015 @@
+{
+  "experiment": "EXP-014",
+  "date": "2027-01-02",
+  "source": "fapi",
+  "window_start": "2022-01-02T15:00:00+00:00",
+  "window_end": "2027-01-01T15:00:00+00:00",
+  "parity_check": {
+    "status": "EXACT_MATCH",
+    "trades": 608,
+    "end_equity": 171.4,
+    "net_pnl_usd": 71.4,
+    "profit_factor": 1.16,
+    "max_dd_pct": 13.72,
+    "max_dd_mtm_pct": 15.03
+  },
+  "part_a_100_u8_noada": [
+    {
+      "label": "S1_1Slot_R1.0_K2",
+      "capital": 100.0,
+      "slots": 1,
+      "slot2_mode": "FREE",
+      "risk_pct": 1.0,
+      "floor_usd": 80.0,
+      "trades": 608,
+      "trades_per_week": 2.33,
+      "win_rate_pct": 40.1,
+      "end_equity": 171.4,
+      "net_pnl_usd": 71.4,
+      "return_pct": 71.4,
+      "cagr_pct": 11.38,
+      "profit_factor": 1.16,
+      "net_over_dd": 5.2,
+      "max_dd_pct": 13.72,
+      "max_dd_mtm_pct": 15.03,
+      "losing_streak": 8,
+      "fee_usd": 21.25,
+      "funding_usd": 7.84,
+      "win_months": "33/60",
+      "is_pf": 1.11,
+      "oos_pf": 1.24,
+      "oos_net_pnl": 30.39,
+      "oos_dd_pct": 11.27,
+      "floor_hit": false,
+      "floor_net_usd": 71.4,
+      "overlap2_pct": 0.0,
+      "same_side2_pct": 0.0,
+      "same_day_double_sl": 19,
+      "same_bar_double_sl": 0,
+      "risk_rejects": 49,
+      "margin_rejects": 0,
+      "per_symbol": {
+        "AVAX": {
+          "trades": 113,
+          "win_rate_pct": 38.9,
+          "net_pnl_usd": 4.47
+        },
+        "BNB": {
+          "trades": 31,
+          "win_rate_pct": 35.5,
+          "net_pnl_usd": -1.54
+        },
+        "DOGE": {
+          "trades": 82,
+          "win_rate_pct": 50.0,
+          "net_pnl_usd": 47.18
+        },
+        "DOT": {
+          "trades": 90,
+          "win_rate_pct": 35.6,
+          "net_pnl_usd": -15.31
+        },
+        "ETH": {
+          "trades": 89,
+          "win_rate_pct": 38.2,
+          "net_pnl_usd": 2.83
+        },
+        "LINK": {
+          "trades": 43,
+          "win_rate_pct": 30.2,
+          "net_pnl_usd": -9.34
+        },
+        "SOL": {
+          "trades": 112,
+          "win_rate_pct": 46.4,
+          "net_pnl_usd": 35.78
+        },
+        "XRP": {
+          "trades": 48,
+          "win_rate_pct": 35.4,
+          "net_pnl_usd": 7.34
+        }
+      },
+      "annual": {
+        "2022": {
+          "trades": 102,
+          "net_pnl_usd": 4.91,
+          "pf": 1.08,
+          "max_dd_pct": 11.68
+        },
+        "2023": {
+          "trades": 137,
+          "net_pnl_usd": 5.34,
+          "pf": 1.06,
+          "max_dd_pct": 13.01
+        },
+        "2024": {
+          "trades": 119,
+          "net_pnl_usd": 21.17,
+          "pf": 1.29,
+          "max_dd_pct": 8.38
+        },
+        "2025": {
+          "trades": 139,
+          "net_pnl_usd": 4.98,
+          "pf": 1.06,
+          "max_dd_pct": 8.38
+        },
+        "2026": {
+          "trades": 111,
+          "net_pnl_usd": 19.18,
+          "pf": 1.27,
+          "max_dd_pct": 11.32
+        }
+      },
+      "winning_years": "5/5"
+    },
+    {
+      "label": "S1_1Slot_R1.5_K2",
+      "capital": 100.0,
+      "slots": 1,
+      "slot2_mode": "FREE",
+      "risk_pct": 1.5,
+      "floor_usd": 70.0,
+      "trades": 616,
+      "trades_per_week": 2.36,
+      "win_rate_pct": 40.3,
+      "end_equity": 206.12,
+      "net_pnl_usd": 106.12,
+      "return_pct": 106.12,
+      "cagr_pct": 15.56,
+      "profit_factor": 1.15,
+      "net_over_dd": 4.22,
+      "max_dd_pct": 25.16,
+      "max_dd_mtm_pct": 25.44,
+      "losing_streak": 8,
+      "fee_usd": 33.49,
+      "funding_usd": 12.29,
+      "win_months": "34/60",
+      "is_pf": 1.09,
+      "oos_pf": 1.22,
+      "oos_net_pnl": 44.86,
+      "oos_dd_pct": 16.61,
+      "floor_hit": false,
+      "floor_net_usd": 106.12,
+      "overlap2_pct": 0.0,
+      "same_side2_pct": 0.0,
+      "same_day_double_sl": 20,
+      "same_bar_double_sl": 0,
+      "risk_rejects": 30,
+      "margin_rejects": 0,
+      "per_symbol": {
+        "AVAX": {
+          "trades": 121,
+          "win_rate_pct": 40.5,
+          "net_pnl_usd": 10.61
+        },
+        "BNB": {
+          "trades": 30,
+          "win_rate_pct": 36.7,
+          "net_pnl_usd": 1.65
+        },
+        "DOGE": {
+          "trades": 82,
+          "win_rate_pct": 50.0,
+          "net_pnl_usd": 75.57
+        },
+        "DOT": {
+          "trades": 90,
+          "win_rate_pct": 35.6,
+          "net_pnl_usd": -26.52
+        },
+        "ETH": {
+          "trades": 92,
+          "win_rate_pct": 37.0,
+          "net_pnl_usd": -0.7
+        },
+        "LINK": {
+          "trades": 43,
+          "win_rate_pct": 27.9,
+          "net_pnl_usd": -18.74
+        },
+        "SOL": {
+          "trades": 110,
+          "win_rate_pct": 47.3,
+          "net_pnl_usd": 52.97
+        },
+        "XRP": {
+          "trades": 48,
+          "win_rate_pct": 35.4,
+          "net_pnl_usd": 11.28
+        }
+      },
+      "annual": {
+        "2022": {
+          "trades": 108,
+          "net_pnl_usd": 0.33,
+          "pf": 1.0,
+          "max_dd_pct": 20.86
+        },
+        "2023": {
+          "trades": 138,
+          "net_pnl_usd": 6.5,
+          "pf": 1.05,
+          "max_dd_pct": 20.44
+        },
+        "2024": {
+          "trades": 122,
+          "net_pnl_usd": 27.93,
+          "pf": 1.24,
+          "max_dd_pct": 12.33
+        },
+        "2025": {
+          "trades": 139,
+          "net_pnl_usd": 8.0,
+          "pf": 1.06,
+          "max_dd_pct": 12.52
+        },
+        "2026": {
+          "trades": 110,
+          "net_pnl_usd": 30.12,
+          "pf": 1.26,
+          "max_dd_pct": 16.72
+        }
+      },
+      "winning_years": "5/5"
+    },
+    {
+      "label": "S1_1Slot_R2.0_K2",
+      "capital": 100.0,
+      "slots": 1,
+      "slot2_mode": "FREE",
+      "risk_pct": 2.0,
+      "floor_usd": 65.0,
+      "trades": 619,
+      "trades_per_week": 2.37,
+      "win_rate_pct": 41.0,
+      "end_equity": 329.67,
+      "net_pnl_usd": 229.67,
+      "return_pct": 229.67,
+      "cagr_pct": 26.95,
+      "profit_factor": 1.19,
+      "net_over_dd": 7.91,
+      "max_dd_pct": 29.03,
+      "max_dd_mtm_pct": 29.91,
+      "losing_streak": 8,
+      "fee_usd": 55.19,
+      "funding_usd": 20.37,
+      "win_months": "34/60",
+      "is_pf": 1.13,
+      "oos_pf": 1.23,
+      "oos_net_pnl": 67.66,
+      "oos_dd_pct": 21.25,
+      "floor_hit": false,
+      "floor_net_usd": 229.67,
+      "overlap2_pct": 0.0,
+      "same_side2_pct": 0.0,
+      "same_day_double_sl": 19,
+      "same_bar_double_sl": 0,
+      "risk_rejects": 3,
+      "margin_rejects": 0,
+      "per_symbol": {
+        "AVAX": {
+          "trades": 129,
+          "win_rate_pct": 43.4,
+          "net_pnl_usd": 67.96
+        },
+        "BNB": {
+          "trades": 30,
+          "win_rate_pct": 36.7,
+          "net_pnl_usd": 11.18
+        },
+        "DOGE": {
+          "trades": 82,
+          "win_rate_pct": 50.0,
+          "net_pnl_usd": 116.06
+        },
+        "DOT": {
+          "trades": 91,
+          "win_rate_pct": 35.2,
+          "net_pnl_usd": -46.59
+        },
+        "ETH": {
+          "trades": 92,
+          "win_rate_pct": 37.0,
+          "net_pnl_usd": -0.54
+        },
+        "LINK": {
+          "trades": 40,
+          "win_rate_pct": 30.0,
+          "net_pnl_usd": -24.46
+        },
+        "SOL": {
+          "trades": 107,
+          "win_rate_pct": 47.7,
+          "net_pnl_usd": 84.68
+        },
+        "XRP": {
+          "trades": 48,
+          "win_rate_pct": 35.4,
+          "net_pnl_usd": 21.38
+        }
+      },
+      "annual": {
+        "2022": {
+          "trades": 111,
+          "net_pnl_usd": 17.24,
+          "pf": 1.12,
+          "max_dd_pct": 23.57
+        },
+        "2023": {
+          "trades": 142,
+          "net_pnl_usd": 13.15,
+          "pf": 1.08,
+          "max_dd_pct": 25.47
+        },
+        "2024": {
+          "trades": 122,
+          "net_pnl_usd": 41.2,
+          "pf": 1.26,
+          "max_dd_pct": 16.18
+        },
+        "2025": {
+          "trades": 139,
+          "net_pnl_usd": 16.57,
+          "pf": 1.1,
+          "max_dd_pct": 16.61
+        },
+        "2026": {
+          "trades": 110,
+          "net_pnl_usd": 41.07,
+          "pf": 1.26,
+          "max_dd_pct": 21.8
+        }
+      },
+      "winning_years": "5/5"
+    },
+    {
+      "label": "S2A_Free_R1.0_K2_F80",
+      "capital": 100.0,
+      "slots": 2,
+      "slot2_mode": "FREE",
+      "risk_pct": 1.0,
+      "floor_usd": 80.0,
+      "trades": 799,
+      "trades_per_week": 3.06,
+      "win_rate_pct": 39.3,
+      "end_equity": 173.71,
+      "net_pnl_usd": 73.71,
+      "return_pct": 73.71,
+      "cagr_pct": 11.68,
+      "profit_factor": 1.12,
+      "net_over_dd": 4.52,
+      "max_dd_pct": 16.29,
+      "max_dd_mtm_pct": 17.55,
+      "losing_streak": 11,
+      "fee_usd": 29.59,
+      "funding_usd": 11.04,
+      "win_months": "29/60",
+      "is_pf": 1.1,
+      "oos_pf": 1.17,
+      "oos_net_pnl": 31.75,
+      "oos_dd_pct": 12.57,
+      "floor_hit": false,
+      "floor_net_usd": 73.71,
+      "overlap2_pct": 7.44,
+      "same_side2_pct": 7.23,
+      "same_day_double_sl": 74,
+      "same_bar_double_sl": 27,
+      "risk_rejects": 88,
+      "margin_rejects": 0,
+      "per_symbol": {
+        "AVAX": {
+          "trades": 148,
+          "win_rate_pct": 38.5,
+          "net_pnl_usd": 5.05
+        },
+        "BNB": {
+          "trades": 42,
+          "win_rate_pct": 35.7,
+          "net_pnl_usd": -3.93
+        },
+        "DOGE": {
+          "trades": 100,
+          "win_rate_pct": 47.0,
+          "net_pnl_usd": 46.3
+        },
+        "DOT": {
+          "trades": 137,
+          "win_rate_pct": 38.0,
+          "net_pnl_usd": -12.63
+        },
+        "ETH": {
+          "trades": 113,
+          "win_rate_pct": 38.9,
+          "net_pnl_usd": 11.73
+        },
+        "LINK": {
+          "trades": 62,
+          "win_rate_pct": 35.5,
+          "net_pnl_usd": 6.52
+        },
+        "SOL": {
+          "trades": 140,
+          "win_rate_pct": 41.4,
+          "net_pnl_usd": 16.04
+        },
+        "XRP": {
+          "trades": 57,
+          "win_rate_pct": 33.3,
+          "net_pnl_usd": 4.61
+        }
+      },
+      "annual": {
+        "2022": {
+          "trades": 136,
+          "net_pnl_usd": 2.1,
+          "pf": 1.03,
+          "max_dd_pct": 15.65
+        },
+        "2023": {
+          "trades": 170,
+          "net_pnl_usd": 4.72,
+          "pf": 1.04,
+          "max_dd_pct": 16.36
+        },
+        "2024": {
+          "trades": 159,
+          "net_pnl_usd": 33.78,
+          "pf": 1.33,
+          "max_dd_pct": 11.06
+        },
+        "2025": {
+          "trades": 181,
+          "net_pnl_usd": 10.74,
+          "pf": 1.1,
+          "max_dd_pct": 12.2
+        },
+        "2026": {
+          "trades": 150,
+          "net_pnl_usd": 16.74,
+          "pf": 1.16,
+          "max_dd_pct": 12.68
+        }
+      },
+      "winning_years": "5/5"
+    },
+    {
+      "label": "S2A_Free_R1.0_K2_F65",
+      "capital": 100.0,
+      "slots": 2,
+      "slot2_mode": "FREE",
+      "risk_pct": 1.0,
+      "floor_usd": 65.0,
+      "trades": 799,
+      "trades_per_week": 3.06,
+      "win_rate_pct": 39.3,
+      "end_equity": 173.71,
+      "net_pnl_usd": 73.71,
+      "return_pct": 73.71,
+      "cagr_pct": 11.68,
+      "profit_factor": 1.12,
+      "net_over_dd": 4.52,
+      "max_dd_pct": 16.29,
+      "max_dd_mtm_pct": 17.55,
+      "losing_streak": 11,
+      "fee_usd": 29.59,
+      "funding_usd": 11.04,
+      "win_months": "29/60",
+      "is_pf": 1.1,
+      "oos_pf": 1.17,
+      "oos_net_pnl": 31.75,
+      "oos_dd_pct": 12.57,
+      "floor_hit": false,
+      "floor_net_usd": 73.71,
+      "overlap2_pct": 7.44,
+      "same_side2_pct": 7.23,
+      "same_day_double_sl": 74,
+      "same_bar_double_sl": 27,
+      "risk_rejects": 88,
+      "margin_rejects": 0,
+      "per_symbol": {
+        "AVAX": {
+          "trades": 148,
+          "win_rate_pct": 38.5,
+          "net_pnl_usd": 5.05
+        },
+        "BNB": {
+          "trades": 42,
+          "win_rate_pct": 35.7,
+          "net_pnl_usd": -3.93
+        },
+        "DOGE": {
+          "trades": 100,
+          "win_rate_pct": 47.0,
+          "net_pnl_usd": 46.3
+        },
+        "DOT": {
+          "trades": 137,
+          "win_rate_pct": 38.0,
+          "net_pnl_usd": -12.63
+        },
+        "ETH": {
+          "trades": 113,
+          "win_rate_pct": 38.9,
+          "net_pnl_usd": 11.73
+        },
+        "LINK": {
+          "trades": 62,
+          "win_rate_pct": 35.5,
+          "net_pnl_usd": 6.52
+        },
+        "SOL": {
+          "trades": 140,
+          "win_rate_pct": 41.4,
+          "net_pnl_usd": 16.04
+        },
+        "XRP": {
+          "trades": 57,
+          "win_rate_pct": 33.3,
+          "net_pnl_usd": 4.61
+        }
+      },
+      "annual": {
+        "2022": {
+          "trades": 136,
+          "net_pnl_usd": 2.1,
+          "pf": 1.03,
+          "max_dd_pct": 15.65
+        },
+        "2023": {
+          "trades": 170,
+          "net_pnl_usd": 4.72,
+          "pf": 1.04,
+          "max_dd_pct": 16.36
+        },
+        "2024": {
+          "trades": 159,
+          "net_pnl_usd": 33.78,
+          "pf": 1.33,
+          "max_dd_pct": 11.06
+        },
+        "2025": {
+          "trades": 181,
+          "net_pnl_usd": 10.74,
+          "pf": 1.1,
+          "max_dd_pct": 12.2
+        },
+        "2026": {
+          "trades": 150,
+          "net_pnl_usd": 16.74,
+          "pf": 1.16,
+          "max_dd_pct": 12.68
+        }
+      },
+      "winning_years": "5/5"
+    },
+    {
+      "label": "S2B_Split_R0.5_K2",
+      "capital": 100.0,
+      "slots": 2,
+      "slot2_mode": "FREE",
+      "risk_pct": 0.5,
+      "floor_usd": 80.0,
+      "trades": 624,
+      "trades_per_week": 2.39,
+      "win_rate_pct": 39.4,
+      "end_equity": 119.01,
+      "net_pnl_usd": 19.01,
+      "return_pct": 19.01,
+      "cagr_pct": 3.54,
+      "profit_factor": 1.09,
+      "net_over_dd": 1.91,
+      "max_dd_pct": 9.93,
+      "max_dd_mtm_pct": 10.24,
+      "losing_streak": 10,
+      "fee_usd": 10.56,
+      "funding_usd": 3.87,
+      "win_months": "26/60",
+      "is_pf": 1.04,
+      "oos_pf": 1.21,
+      "oos_net_pnl": 15.04,
+      "oos_dd_pct": 6.63,
+      "floor_hit": false,
+      "floor_net_usd": 19.01,
+      "overlap2_pct": 4.82,
+      "same_side2_pct": 4.65,
+      "same_day_double_sl": 57,
+      "same_bar_double_sl": 17,
+      "risk_rejects": 697,
+      "margin_rejects": 0,
+      "per_symbol": {
+        "AVAX": {
+          "trades": 103,
+          "win_rate_pct": 41.7,
+          "net_pnl_usd": 3.21
+        },
+        "BNB": {
+          "trades": 46,
+          "win_rate_pct": 32.6,
+          "net_pnl_usd": -2.47
+        },
+        "DOGE": {
+          "trades": 77,
+          "win_rate_pct": 45.5,
+          "net_pnl_usd": 12.4
+        },
+        "DOT": {
+          "trades": 128,
+          "win_rate_pct": 37.5,
+          "net_pnl_usd": -6.65
+        },
+        "ETH": {
+          "trades": 88,
+          "win_rate_pct": 43.2,
+          "net_pnl_usd": 9.35
+        },
+        "LINK": {
+          "trades": 33,
+          "win_rate_pct": 45.5,
+          "net_pnl_usd": 5.67
+        },
+        "SOL": {
+          "trades": 100,
+          "win_rate_pct": 39.0,
+          "net_pnl_usd": 5.05
+        },
+        "XRP": {
+          "trades": 49,
+          "win_rate_pct": 26.5,
+          "net_pnl_usd": -7.56
+        }
+      },
+      "annual": {
+        "2022": {
+          "trades": 91,
+          "net_pnl_usd": 3.9,
+          "pf": 1.14,
+          "max_dd_pct": 6.77
+        },
+        "2023": {
+          "trades": 131,
+          "net_pnl_usd": -1.43,
+          "pf": 0.96,
+          "max_dd_pct": 9.01
+        },
+        "2024": {
+          "trades": 106,
+          "net_pnl_usd": 4.19,
+          "pf": 1.13,
+          "max_dd_pct": 5.93
+        },
+        "2025": {
+          "trades": 139,
+          "net_pnl_usd": 6.4,
+          "pf": 1.16,
+          "max_dd_pct": 5.32
+        },
+        "2026": {
+          "trades": 137,
+          "net_pnl_usd": 5.52,
+          "pf": 1.13,
+          "max_dd_pct": 6.89
+        }
+      },
+      "winning_years": "4/5"
+    },
+    {
+      "label": "S2C_Mid_R0.75_K2_F80",
+      "capital": 100.0,
+      "slots": 2,
+      "slot2_mode": "FREE",
+      "risk_pct": 0.75,
+      "floor_usd": 80.0,
+      "trades": 773,
+      "trades_per_week": 2.96,
+      "win_rate_pct": 39.6,
+      "end_equity": 162.35,
+      "net_pnl_usd": 62.35,
+      "return_pct": 62.35,
+      "cagr_pct": 10.18,
+      "profit_factor": 1.14,
+      "net_over_dd": 4.95,
+      "max_dd_pct": 12.6,
+      "max_dd_mtm_pct": 13.75,
+      "losing_streak": 11,
+      "fee_usd": 20.96,
+      "funding_usd": 7.83,
+      "win_months": "32/60",
+      "is_pf": 1.12,
+      "oos_pf": 1.16,
+      "oos_net_pnl": 21.45,
+      "oos_dd_pct": 9.35,
+      "floor_hit": false,
+      "floor_net_usd": 62.35,
+      "overlap2_pct": 6.76,
+      "same_side2_pct": 6.55,
+      "same_day_double_sl": 73,
+      "same_bar_double_sl": 25,
+      "risk_rejects": 168,
+      "margin_rejects": 0,
+      "per_symbol": {
+        "AVAX": {
+          "trades": 134,
+          "win_rate_pct": 39.6,
+          "net_pnl_usd": 11.32
+        },
+        "BNB": {
+          "trades": 42,
+          "win_rate_pct": 35.7,
+          "net_pnl_usd": -2.07
+        },
+        "DOGE": {
+          "trades": 99,
+          "win_rate_pct": 46.5,
+          "net_pnl_usd": 32.29
+        },
+        "DOT": {
+          "trades": 140,
+          "win_rate_pct": 37.9,
+          "net_pnl_usd": -9.75
+        },
+        "ETH": {
+          "trades": 109,
+          "win_rate_pct": 39.4,
+          "net_pnl_usd": 9.39
+        },
+        "LINK": {
+          "trades": 59,
+          "win_rate_pct": 37.3,
+          "net_pnl_usd": 6.38
+        },
+        "SOL": {
+          "trades": 133,
+          "win_rate_pct": 41.4,
+          "net_pnl_usd": 11.82
+        },
+        "XRP": {
+          "trades": 57,
+          "win_rate_pct": 33.3,
+          "net_pnl_usd": 2.97
+        }
+      },
+      "annual": {
+        "2022": {
+          "trades": 124,
+          "net_pnl_usd": 4.07,
+          "pf": 1.07,
+          "max_dd_pct": 11.99
+        },
+        "2023": {
+          "trades": 163,
+          "net_pnl_usd": 5.62,
+          "pf": 1.07,
+          "max_dd_pct": 12.66
+        },
+        "2024": {
+          "trades": 152,
+          "net_pnl_usd": 21.96,
+          "pf": 1.31,
+          "max_dd_pct": 8.56
+        },
+        "2025": {
+          "trades": 174,
+          "net_pnl_usd": 7.58,
+          "pf": 1.09,
+          "max_dd_pct": 8.3
+        },
+        "2026": {
+          "trades": 153,
+          "net_pnl_usd": 12.76,
+          "pf": 1.17,
+          "max_dd_pct": 9.06
+        }
+      },
+      "winning_years": "5/5"
+    },
+    {
+      "label": "S2C_Mid_R0.75_K2_F70",
+      "capital": 100.0,
+      "slots": 2,
+      "slot2_mode": "FREE",
+      "risk_pct": 0.75,
+      "floor_usd": 70.0,
+      "trades": 773,
+      "trades_per_week": 2.96,
+      "win_rate_pct": 39.6,
+      "end_equity": 162.35,
+      "net_pnl_usd": 62.35,
+      "return_pct": 62.35,
+      "cagr_pct": 10.18,
+      "profit_factor": 1.14,
+      "net_over_dd": 4.95,
+      "max_dd_pct": 12.6,
+      "max_dd_mtm_pct": 13.75,
+      "losing_streak": 11,
+      "fee_usd": 20.96,
+      "funding_usd": 7.83,
+      "win_months": "32/60",
+      "is_pf": 1.12,
+      "oos_pf": 1.16,
+      "oos_net_pnl": 21.45,
+      "oos_dd_pct": 9.35,
+      "floor_hit": false,
+      "floor_net_usd": 62.35,
+      "overlap2_pct": 6.76,
+      "same_side2_pct": 6.55,
+      "same_day_double_sl": 73,
+      "same_bar_double_sl": 25,
+      "risk_rejects": 168,
+      "margin_rejects": 0,
+      "per_symbol": {
+        "AVAX": {
+          "trades": 134,
+          "win_rate_pct": 39.6,
+          "net_pnl_usd": 11.32
+        },
+        "BNB": {
+          "trades": 42,
+          "win_rate_pct": 35.7,
+          "net_pnl_usd": -2.07
+        },
+        "DOGE": {
+          "trades": 99,
+          "win_rate_pct": 46.5,
+          "net_pnl_usd": 32.29
+        },
+        "DOT": {
+          "trades": 140,
+          "win_rate_pct": 37.9,
+          "net_pnl_usd": -9.75
+        },
+        "ETH": {
+          "trades": 109,
+          "win_rate_pct": 39.4,
+          "net_pnl_usd": 9.39
+        },
+        "LINK": {
+          "trades": 59,
+          "win_rate_pct": 37.3,
+          "net_pnl_usd": 6.38
+        },
+        "SOL": {
+          "trades": 133,
+          "win_rate_pct": 41.4,
+          "net_pnl_usd": 11.82
+        },
+        "XRP": {
+          "trades": 57,
+          "win_rate_pct": 33.3,
+          "net_pnl_usd": 2.97
+        }
+      },
+      "annual": {
+        "2022": {
+          "trades": 124,
+          "net_pnl_usd": 4.07,
+          "pf": 1.07,
+          "max_dd_pct": 11.99
+        },
+        "2023": {
+          "trades": 163,
+          "net_pnl_usd": 5.62,
+          "pf": 1.07,
+          "max_dd_pct": 12.66
+        },
+        "2024": {
+          "trades": 152,
+          "net_pnl_usd": 21.96,
+          "pf": 1.31,
+          "max_dd_pct": 8.56
+        },
+        "2025": {
+          "trades": 174,
+          "net_pnl_usd": 7.58,
+          "pf": 1.09,
+          "max_dd_pct": 8.3
+        },
+        "2026": {
+          "trades": 153,
+          "net_pnl_usd": 12.76,
+          "pf": 1.17,
+          "max_dd_pct": 9.06
+        }
+      },
+      "winning_years": "5/5"
+    },
+    {
+      "label": "S2D_RunUnl_R1.0_K2",
+      "capital": 100.0,
+      "slots": 2,
+      "slot2_mode": "RUNNER_UNLOCK",
+      "risk_pct": 1.0,
+      "floor_usd": 80.0,
+      "trades": 654,
+      "trades_per_week": 2.51,
+      "win_rate_pct": 40.2,
+      "end_equity": 176.17,
+      "net_pnl_usd": 76.17,
+      "return_pct": 76.17,
+      "cagr_pct": 11.99,
+      "profit_factor": 1.16,
+      "net_over_dd": 5.26,
+      "max_dd_pct": 14.48,
+      "max_dd_mtm_pct": 15.62,
+      "losing_streak": 8,
+      "fee_usd": 23.4,
+      "funding_usd": 8.37,
+      "win_months": "34/60",
+      "is_pf": 1.1,
+      "oos_pf": 1.27,
+      "oos_net_pnl": 36.83,
+      "oos_dd_pct": 11.35,
+      "floor_hit": false,
+      "floor_net_usd": 76.17,
+      "overlap2_pct": 0.77,
+      "same_side2_pct": 0.76,
+      "same_day_double_sl": 24,
+      "same_bar_double_sl": 0,
+      "risk_rejects": 57,
+      "margin_rejects": 0,
+      "per_symbol": {
+        "AVAX": {
+          "trades": 124,
+          "win_rate_pct": 39.5,
+          "net_pnl_usd": 4.98
+        },
+        "BNB": {
+          "trades": 33,
+          "win_rate_pct": 36.4,
+          "net_pnl_usd": -1.34
+        },
+        "DOGE": {
+          "trades": 85,
+          "win_rate_pct": 49.4,
+          "net_pnl_usd": 45.77
+        },
+        "DOT": {
+          "trades": 103,
+          "win_rate_pct": 35.0,
+          "net_pnl_usd": -17.78
+        },
+        "ETH": {
+          "trades": 97,
+          "win_rate_pct": 39.2,
+          "net_pnl_usd": 7.28
+        },
+        "LINK": {
+          "trades": 47,
+          "win_rate_pct": 31.9,
+          "net_pnl_usd": -8.49
+        },
+        "SOL": {
+          "trades": 116,
+          "win_rate_pct": 46.6,
+          "net_pnl_usd": 40.95
+        },
+        "XRP": {
+          "trades": 49,
+          "win_rate_pct": 34.7,
+          "net_pnl_usd": 4.78
+        }
+      },
+      "annual": {
+        "2022": {
+          "trades": 109,
+          "net_pnl_usd": 6.62,
+          "pf": 1.1,
+          "max_dd_pct": 10.72
+        },
+        "2023": {
+          "trades": 148,
+          "net_pnl_usd": 6.1,
+          "pf": 1.07,
+          "max_dd_pct": 14.8
+        },
+        "2024": {
+          "trades": 129,
+          "net_pnl_usd": 9.85,
+          "pf": 1.12,
+          "max_dd_pct": 10.36
+        },
+        "2025": {
+          "trades": 150,
+          "net_pnl_usd": 12.89,
+          "pf": 1.14,
+          "max_dd_pct": 8.41
+        },
+        "2026": {
+          "trades": 117,
+          "net_pnl_usd": 24.5,
+          "pf": 1.32,
+          "max_dd_pct": 11.42
+        }
+      },
+      "winning_years": "5/5"
+    },
+    {
+      "label": "S2D_RunUnl_R1.5_K2",
+      "capital": 100.0,
+      "slots": 2,
+      "slot2_mode": "RUNNER_UNLOCK",
+      "risk_pct": 1.5,
+      "floor_usd": 70.0,
+      "trades": 666,
+      "trades_per_week": 2.55,
+      "win_rate_pct": 40.2,
+      "end_equity": 207.16,
+      "net_pnl_usd": 107.16,
+      "return_pct": 107.16,
+      "cagr_pct": 15.68,
+      "profit_factor": 1.14,
+      "net_over_dd": 5.06,
+      "max_dd_pct": 21.19,
+      "max_dd_mtm_pct": 22.76,
+      "losing_streak": 8,
+      "fee_usd": 36.83,
+      "funding_usd": 13.15,
+      "win_months": "35/60",
+      "is_pf": 1.07,
+      "oos_pf": 1.24,
+      "oos_net_pnl": 53.79,
+      "oos_dd_pct": 16.69,
+      "floor_hit": false,
+      "floor_net_usd": 107.16,
+      "overlap2_pct": 0.84,
+      "same_side2_pct": 0.84,
+      "same_day_double_sl": 26,
+      "same_bar_double_sl": 0,
+      "risk_rejects": 26,
+      "margin_rejects": 0,
+      "per_symbol": {
+        "AVAX": {
+          "trades": 138,
+          "win_rate_pct": 41.3,
+          "net_pnl_usd": 14.19
+        },
+        "BNB": {
+          "trades": 32,
+          "win_rate_pct": 37.5,
+          "net_pnl_usd": 2.6
+        },
+        "DOGE": {
+          "trades": 85,
+          "win_rate_pct": 49.4,
+          "net_pnl_usd": 71.32
+        },
+        "DOT": {
+          "trades": 103,
+          "win_rate_pct": 34.0,
+          "net_pnl_usd": -35.64
+        },
+        "ETH": {
+          "trades": 100,
+          "win_rate_pct": 39.0,
+          "net_pnl_usd": 8.51
+        },
+        "LINK": {
+          "trades": 46,
+          "win_rate_pct": 30.4,
+          "net_pnl_usd": -15.99
+        },
+        "SOL": {
+          "trades": 113,
+          "win_rate_pct": 46.0,
+          "net_pnl_usd": 55.21
+        },
+        "XRP": {
+          "trades": 49,
+          "win_rate_pct": 34.7,
+          "net_pnl_usd": 6.96
+        }
+      },
+      "annual": {
+        "2022": {
+          "trades": 115,
+          "net_pnl_usd": 5.1,
+          "pf": 1.05,
+          "max_dd_pct": 15.85
+        },
+        "2023": {
+          "trades": 151,
+          "net_pnl_usd": 10.14,
+          "pf": 1.07,
+          "max_dd_pct": 21.21
+        },
+        "2024": {
+          "trades": 133,
+          "net_pnl_usd": 8.73,
+          "pf": 1.07,
+          "max_dd_pct": 15.97
+        },
+        "2025": {
+          "trades": 151,
+          "net_pnl_usd": 13.24,
+          "pf": 1.09,
+          "max_dd_pct": 12.6
+        },
+        "2026": {
+          "trades": 117,
+          "net_pnl_usd": 37.17,
+          "pf": 1.3,
+          "max_dd_pct": 16.68
+        }
+      },
+      "winning_years": "5/5"
+    },
+    {
+      "label": "S2D_RunUnl_R2.0_K2",
+      "capital": 100.0,
+      "slots": 2,
+      "slot2_mode": "RUNNER_UNLOCK",
+      "risk_pct": 2.0,
+      "floor_usd": 65.0,
+      "trades": 671,
+      "trades_per_week": 2.57,
+      "win_rate_pct": 40.5,
+      "end_equity": 265.04,
+      "net_pnl_usd": 165.04,
+      "return_pct": 165.04,
+      "cagr_pct": 21.52,
+      "profit_factor": 1.15,
+      "net_over_dd": 5.81,
+      "max_dd_pct": 28.42,
+      "max_dd_mtm_pct": 29.76,
+      "losing_streak": 8,
+      "fee_usd": 54.07,
+      "funding_usd": 19.32,
+      "win_months": "34/60",
+      "is_pf": 1.06,
+      "oos_pf": 1.23,
+      "oos_net_pnl": 73.79,
+      "oos_dd_pct": 21.28,
+      "floor_hit": false,
+      "floor_net_usd": 165.04,
+      "overlap2_pct": 0.88,
+      "same_side2_pct": 0.87,
+      "same_day_double_sl": 26,
+      "same_bar_double_sl": 0,
+      "risk_rejects": 6,
+      "margin_rejects": 0,
+      "per_symbol": {
+        "AVAX": {
+          "trades": 148,
+          "win_rate_pct": 43.2,
+          "net_pnl_usd": 38.79
+        },
+        "BNB": {
+          "trades": 32,
+          "win_rate_pct": 37.5,
+          "net_pnl_usd": 7.28
+        },
+        "DOGE": {
+          "trades": 85,
+          "win_rate_pct": 48.2,
+          "net_pnl_usd": 93.67
+        },
+        "DOT": {
+          "trades": 104,
+          "win_rate_pct": 33.7,
+          "net_pnl_usd": -54.73
+        },
+        "ETH": {
+          "trades": 100,
+          "win_rate_pct": 39.0,
+          "net_pnl_usd": 13.31
+        },
+        "LINK": {
+          "trades": 42,
+          "win_rate_pct": 31.0,
+          "net_pnl_usd": -23.85
+        },
+        "SOL": {
+          "trades": 111,
+          "win_rate_pct": 45.9,
+          "net_pnl_usd": 79.53
+        },
+        "XRP": {
+          "trades": 49,
+          "win_rate_pct": 34.7,
+          "net_pnl_usd": 11.05
+        }
+      },
+      "annual": {
+        "2022": {
+          "trades": 117,
+          "net_pnl_usd": 19.78,
+          "pf": 1.13,
+          "max_dd_pct": 20.48
+        },
+        "2023": {
+          "trades": 153,
+          "net_pnl_usd": 14.45,
+          "pf": 1.08,
+          "max_dd_pct": 27.6
+        },
+        "2024": {
+          "trades": 133,
+          "net_pnl_usd": 15.37,
+          "pf": 1.09,
+          "max_dd_pct": 20.33
+        },
+        "2025": {
+          "trades": 150,
+          "net_pnl_usd": 20.33,
+          "pf": 1.11,
+          "max_dd_pct": 16.51
+        },
+        "2026": {
+          "trades": 117,
+          "net_pnl_usd": 51.05,
+          "pf": 1.29,
+          "max_dd_pct": 21.69
+        }
+      },
+      "winning_years": "5/5"
+    },
+    {
+      "label": "S2E_OppOrBE_R1.0_K2",
+      "capital": 100.0,
+      "slots": 2,
+      "slot2_mode": "OPPOSITE_OR_BE",
+      "risk_pct": 1.0,
+      "floor_usd": 80.0,
+      "trades": 668,
+      "trades_per_week": 2.56,
+      "win_rate_pct": 40.0,
+      "end_equity": 179.76,
+      "net_pnl_usd": 79.76,
+      "return_pct": 79.76,
+      "cagr_pct": 12.44,
+      "profit_factor": 1.16,
+      "net_over_dd": 5.4,
+      "max_dd_pct": 14.76,
+      "max_dd_mtm_pct": 15.9,
+      "losing_streak": 8,
+      "fee_usd": 24.57,
+      "funding_usd": 8.77,
+      "win_months": "32/60",
+      "is_pf": 1.11,
+      "oos_pf": 1.24,
+      "oos_net_pnl": 33.23,
+      "oos_dd_pct": 11.39,
+      "floor_hit": false,
+      "floor_net_usd": 79.76,
+      "overlap2_pct": 0.99,
+      "same_side2_pct": 0.77,
+      "same_day_double_sl": 24,
+      "same_bar_double_sl": 0,
+      "risk_rejects": 55,
+      "margin_rejects": 0,
+      "per_symbol": {
+        "AVAX": {
+          "trades": 128,
+          "win_rate_pct": 39.1,
+          "net_pnl_usd": 6.55
+        },
+        "BNB": {
+          "trades": 36,
+          "win_rate_pct": 36.1,
+          "net_pnl_usd": -2.2
+        },
+        "DOGE": {
+          "trades": 86,
+          "win_rate_pct": 48.8,
+          "net_pnl_usd": 46.49
+        },
+        "DOT": {
+          "trades": 103,
+          "win_rate_pct": 35.0,
+          "net_pnl_usd": -18.16
+        },
+        "ETH": {
+          "trades": 98,
+          "win_rate_pct": 37.8,
+          "net_pnl_usd": 3.06
+        },
+        "LINK": {
+          "trades": 49,
+          "win_rate_pct": 34.7,
+          "net_pnl_usd": -1.65
+        },
+        "SOL": {
+          "trades": 116,
+          "win_rate_pct": 46.6,
+          "net_pnl_usd": 41.58
+        },
+        "XRP": {
+          "trades": 52,
+          "win_rate_pct": 34.6,
+          "net_pnl_usd": 4.08
+        }
+      },
+      "annual": {
+        "2022": {
+          "trades": 111,
+          "net_pnl_usd": 4.57,
+          "pf": 1.07,
+          "max_dd_pct": 12.43
+        },
+        "2023": {
+          "trades": 152,
+          "net_pnl_usd": 11.27,
+          "pf": 1.12,
+          "max_dd_pct": 14.5
+        },
+        "2024": {
+          "trades": 131,
+          "net_pnl_usd": 14.65,
+          "pf": 1.18,
+          "max_dd_pct": 10.25
+        },
+        "2025": {
+          "trades": 150,
+          "net_pnl_usd": 12.89,
+          "pf": 1.14,
+          "max_dd_pct": 8.41
+        },
+        "2026": {
+          "trades": 121,
+          "net_pnl_usd": 21.41,
+          "pf": 1.27,
+          "max_dd_pct": 11.47
+        }
+      },
+      "winning_years": "5/5"
+    },
+    {
+      "label": "S2F_Free_R1.0_K3",
+      "capital": 100.0,
+      "slots": 2,
+      "slot2_mode": "FREE",
+      "risk_pct": 1.0,
+      "floor_usd": 80.0,
+      "trades": 994,
+      "trades_per_week": 3.81,
+      "win_rate_pct": 38.2,
+      "end_equity": 131.39,
+      "net_pnl_usd": 31.39,
+      "return_pct": 31.39,
+      "cagr_pct": 5.61,
+      "profit_factor": 1.04,
+      "net_over_dd": 1.29,
+      "max_dd_pct": 24.4,
+      "max_dd_mtm_pct": 25.18,
+      "losing_streak": 16,
+      "fee_usd": 33.3,
+      "funding_usd": 12.1,
+      "win_months": "28/61",
+      "is_pf": 1.02,
+      "oos_pf": 1.09,
+      "oos_net_pnl": 20.13,
+      "oos_dd_pct": 23.51,
+      "floor_hit": false,
+      "floor_net_usd": 31.39,
+      "overlap2_pct": 11.29,
+      "same_side2_pct": 10.95,
+      "same_day_double_sl": 117,
+      "same_bar_double_sl": 49,
+      "risk_rejects": 63,
+      "margin_rejects": 0,
+      "per_symbol": {
+        "AVAX": {
+          "trades": 145,
+          "win_rate_pct": 40.7,
+          "net_pnl_usd": 15.13
+        },
+        "BNB": {
+          "trades": 58,
+          "win_rate_pct": 43.1,
+          "net_pnl_usd": 10.27
+        },
+        "DOGE": {
+          "trades": 126,
+          "win_rate_pct": 41.3,
+          "net_pnl_usd": 25.27
+        },
+        "DOT": {
+          "trades": 159,
+          "win_rate_pct": 37.7,
+          "net_pnl_usd": -11.32
+        },
+        "ETH": {
+          "trades": 137,
+          "win_rate_pct": 35.8,
+          "net_pnl_usd": -13.12
+        },
+        "LINK": {
+          "trades": 116,
+          "win_rate_pct": 31.0,
+          "net_pnl_usd": -12.17
+        },
+        "SOL": {
+          "trades": 158,
+          "win_rate_pct": 38.0,
+          "net_pnl_usd": 5.29
+        },
+        "XRP": {
+          "trades": 95,
+          "win_rate_pct": 41.1,
+          "net_pnl_usd": 12.03
+        }
+      },
+      "annual": {
+        "2022": {
+          "trades": 178,
+          "net_pnl_usd": 8.64,
+          "pf": 1.07,
+          "max_dd_pct": 19.67
+        },
+        "2023": {
+          "trades": 210,
+          "net_pnl_usd": -4.92,
+          "pf": 0.96,
+          "max_dd_pct": 18.11
+        },
+        "2024": {
+          "trades": 222,
+          "net_pnl_usd": 12.24,
+          "pf": 1.08,
+          "max_dd_pct": 19.44
+        },
+        "2025": {
+          "trades": 211,
+          "net_pnl_usd": 6.28,
+          "pf": 1.05,
+          "max_dd_pct": 12.04
+        },
+        "2026": {
+          "trades": 173,
+          "net_pnl_usd": 2.86,
+          "pf": 1.02,
+          "max_dd_pct": 23.74
+        }
+      },
+      "winning_years": "4/5"
+    },
+    {
+      "label": "S2F_RunUnl_R1.0_K3",
+      "capital": 100.0,
+      "slots": 2,
+      "slot2_mode": "RUNNER_UNLOCK",
+      "risk_pct": 1.0,
+      "floor_usd": 80.0,
+      "trades": 773,
+      "trades_per_week": 2.96,
+      "win_rate_pct": 38.6,
+      "end_equity": 126.7,
+      "net_pnl_usd": 26.7,
+      "return_pct": 26.7,
+      "cagr_pct": 4.85,
+      "profit_factor": 1.05,
+      "net_over_dd": 1.4,
+      "max_dd_pct": 19.03,
+      "max_dd_mtm_pct": 19.7,
+      "losing_streak": 9,
+      "fee_usd": 24.11,
+      "funding_usd": 8.52,
+      "win_months": "30/61",
+      "is_pf": 1.02,
+      "oos_pf": 1.12,
+      "oos_net_pnl": 18.42,
+      "oos_dd_pct": 16.7,
+      "floor_hit": false,
+      "floor_net_usd": 26.7,
+      "overlap2_pct": 1.53,
+      "same_side2_pct": 1.52,
+      "same_day_double_sl": 31,
+      "same_bar_double_sl": 0,
+      "risk_rejects": 52,
+      "margin_rejects": 0,
+      "per_symbol": {
+        "AVAX": {
+          "trades": 115,
+          "win_rate_pct": 38.3,
+          "net_pnl_usd": 1.25
+        },
+        "BNB": {
+          "trades": 44,
+          "win_rate_pct": 47.7,
+          "net_pnl_usd": 11.05
+        },
+        "DOGE": {
+          "trades": 98,
+          "win_rate_pct": 43.9,
+          "net_pnl_usd": 27.55
+        },
+        "DOT": {
+          "trades": 111,
+          "win_rate_pct": 36.9,
+          "net_pnl_usd": -6.6
+        },
+        "ETH": {
+          "trades": 112,
+          "win_rate_pct": 34.8,
+          "net_pnl_usd": -10.41
+        },
+        "LINK": {
+          "trades": 89,
+          "win_rate_pct": 30.3,
+          "net_pnl_usd": -19.4
+        },
+        "SOL": {
+          "trades": 126,
+          "win_rate_pct": 40.5,
+          "net_pnl_usd": 14.28
+        },
+        "XRP": {
+          "trades": 78,
+          "win_rate_pct": 41.0,
+          "net_pnl_usd": 8.98
+        }
+      },
+      "annual": {
+        "2022": {
+          "trades": 132,
+          "net_pnl_usd": 0.42,
+          "pf": 1.01,
+          "max_dd_pct": 16.05
+        },
+        "2023": {
+          "trades": 168,
+          "net_pnl_usd": 1.75,
+          "pf": 1.02,
+          "max_dd_pct": 15.22
+        },
+        "2024": {
+          "trades": 176,
+          "net_pnl_usd": 2.23,
+          "pf": 1.02,
+          "max_dd_pct": 12.08
+        },
+        "2025": {
+          "trades": 160,
+          "net_pnl_usd": 7.51,
+          "pf": 1.08,
+          "max_dd_pct": 11.22
+        },
+        "2026": {
+          "trades": 135,
+          "net_pnl_usd": 5.36,
+          "pf": 1.06,
+          "max_dd_pct": 16.65
+        }
+      },
+      "winning_years": "5/5"
+    }
+  ],
+  "part_b1_300_u8_noada": [
+    {
+      "label": "300_U8K2_1Slot_R1.0",
+      "capital": 300.0,
+      "slots": 1,
+      "slot2_mode": "FREE",
+      "risk_pct": 1.0,
+      "floor_usd": 240.0,
+      "trades": 619,
+      "trades_per_week": 2.37,
+      "win_rate_pct": 41.0,
+      "end_equity": 575.46,
+      "net_pnl_usd": 275.46,
+      "return_pct": 91.82,
+      "cagr_pct": 13.91,
+      "profit_factor": 1.19,
+      "net_over_dd": 6.28,
+      "max_dd_pct": 14.63,
+      "max_dd_mtm_pct": 15.98,
+      "losing_streak": 8,
+      "fee_usd": 69.32,
+      "funding_usd": 25.54,
+      "win_months": "35/60",
+      "is_pf": 1.13,
+      "oos_pf": 1.29,
+      "oos_net_pnl": 112.9,
+      "oos_dd_pct": 11.49,
+      "floor_hit": false,
+      "floor_net_usd": 275.46,
+      "overlap2_pct": 0.0,
+      "same_side2_pct": 0.0,
+      "same_day_double_sl": 20,
+      "same_bar_double_sl": 0,
+      "risk_rejects": 1,
+      "margin_rejects": 0,
+      "per_symbol": {
+        "AVAX": {
+          "trades": 130,
+          "win_rate_pct": 43.8,
+          "net_pnl_usd": 65.88
+        },
+        "BNB": {
+          "trades": 30,
+          "win_rate_pct": 36.7,
+          "net_pnl_usd": 3.84
+        },
+        "DOGE": {
+          "trades": 82,
+          "win_rate_pct": 50.0,
+          "net_pnl_usd": 153.48
+        },
+        "DOT": {
+          "trades": 91,
+          "win_rate_pct": 35.2,
+          "net_pnl_usd": -54.45
+        },
+        "ETH": {
+          "trades": 92,
+          "win_rate_pct": 37.0,
+          "net_pnl_usd": 0.34
+        },
+        "LINK": {
+          "trades": 39,
+          "win_rate_pct": 28.2,
+          "net_pnl_usd": -36.34
+        },
+        "SOL": {
+          "trades": 107,
+          "win_rate_pct": 47.7,
+          "net_pnl_usd": 120.6
+        },
+        "XRP": {
+          "trades": 48,
+          "win_rate_pct": 35.4,
+          "net_pnl_usd": 22.12
+        }
+      },
+      "annual": {
+        "2022": {
+          "trades": 110,
+          "net_pnl_usd": 22.91,
+          "pf": 1.12,
+          "max_dd_pct": 11.73
+        },
+        "2023": {
+          "trades": 143,
+          "net_pnl_usd": 11.61,
+          "pf": 1.05,
+          "max_dd_pct": 14.23
+        },
+        "2024": {
+          "trades": 118,
+          "net_pnl_usd": 57.88,
+          "pf": 1.26,
+          "max_dd_pct": 8.44
+        },
+        "2025": {
+          "trades": 139,
+          "net_pnl_usd": 43.03,
+          "pf": 1.17,
+          "max_dd_pct": 8.62
+        },
+        "2026": {
+          "trades": 110,
+          "net_pnl_usd": 59.16,
+          "pf": 1.27,
+          "max_dd_pct": 11.45
+        }
+      },
+      "winning_years": "5/5"
+    },
+    {
+      "label": "300_U8K2_1Slot_R1.5",
+      "capital": 300.0,
+      "slots": 1,
+      "slot2_mode": "FREE",
+      "risk_pct": 1.5,
+      "floor_usd": 210.0,
+      "trades": 617,
+      "trades_per_week": 2.37,
+      "win_rate_pct": 41.0,
+      "end_equity": 769.2,
+      "net_pnl_usd": 469.2,
+      "return_pct": 156.4,
+      "cagr_pct": 20.72,
+      "profit_factor": 1.19,
+      "net_over_dd": 7.17,
+      "max_dd_pct": 21.82,
+      "max_dd_mtm_pct": 23.52,
+      "losing_streak": 8,
+      "fee_usd": 119.32,
+      "funding_usd": 43.97,
+      "win_months": "35/60",
+      "is_pf": 1.13,
+      "oos_pf": 1.27,
+      "oos_net_pnl": 175.19,
+      "oos_dd_pct": 16.82,
+      "floor_hit": false,
+      "floor_net_usd": 469.2,
+      "overlap2_pct": 0.0,
+      "same_side2_pct": 0.0,
+      "same_day_double_sl": 20,
+      "same_bar_double_sl": 0,
+      "risk_rejects": 0,
+      "margin_rejects": 0,
+      "per_symbol": {
+        "AVAX": {
+          "trades": 129,
+          "win_rate_pct": 44.2,
+          "net_pnl_usd": 130.57
+        },
+        "BNB": {
+          "trades": 30,
+          "win_rate_pct": 36.7,
+          "net_pnl_usd": 12.5
+        },
+        "DOGE": {
+          "trades": 82,
+          "win_rate_pct": 50.0,
+          "net_pnl_usd": 264.33
+        },
+        "DOT": {
+          "trades": 91,
+          "win_rate_pct": 35.2,
+          "net_pnl_usd": -101.6
+        },
+        "ETH": {
+          "trades": 92,
+          "win_rate_pct": 37.0,
+          "net_pnl_usd": 0.37
+        },
+        "LINK": {
+          "trades": 39,
+          "win_rate_pct": 28.2,
+          "net_pnl_usd": -58.44
+        },
+        "SOL": {
+          "trades": 106,
+          "win_rate_pct": 47.2,
+          "net_pnl_usd": 180.56
+        },
+        "XRP": {
+          "trades": 48,
+          "win_rate_pct": 35.4,
+          "net_pnl_usd": 40.91
+        }
+      },
+      "annual": {
+        "2022": {
+          "trades": 109,
+          "net_pnl_usd": 46.98,
+          "pf": 1.15,
+          "max_dd_pct": 16.74
+        },
+        "2023": {
+          "trades": 143,
+          "net_pnl_usd": 18.03,
+          "pf": 1.05,
+          "max_dd_pct": 20.77
+        },
+        "2024": {
+          "trades": 118,
+          "net_pnl_usd": 86.16,
+          "pf": 1.25,
+          "max_dd_pct": 12.39
+        },
+        "2025": {
+          "trades": 139,
+          "net_pnl_usd": 72.61,
+          "pf": 1.18,
+          "max_dd_pct": 12.72
+        },
+        "2026": {
+          "trades": 110,
+          "net_pnl_usd": 90.94,
+          "pf": 1.26,
+          "max_dd_pct": 16.84
+        }
+      },
+      "winning_years": "5/5"
+    },
+    {
+      "label": "300_U8K2_1Slot_R2.0",
+      "capital": 300.0,
+      "slots": 1,
+      "slot2_mode": "FREE",
+      "risk_pct": 2.0,
+      "floor_usd": 210.0,
+      "trades": 614,
+      "trades_per_week": 2.36,
+      "win_rate_pct": 41.0,
+      "end_equity": 981.09,
+      "net_pnl_usd": 681.09,
+      "return_pct": 227.03,
+      "cagr_pct": 26.74,
+      "profit_factor": 1.19,
+      "net_over_dd": 7.87,
+      "max_dd_pct": 28.86,
+      "max_dd_mtm_pct": 30.75,
+      "losing_streak": 8,
+      "fee_usd": 167.98,
+      "funding_usd": 61.99,
+      "win_months": "34/60",
+      "is_pf": 1.12,
+      "oos_pf": 1.26,
+      "oos_net_pnl": 241.7,
+      "oos_dd_pct": 20.97,
+      "floor_hit": false,
+      "floor_net_usd": 681.09,
+      "overlap2_pct": 0.0,
+      "same_side2_pct": 0.0,
+      "same_day_double_sl": 19,
+      "same_bar_double_sl": 0,
+      "risk_rejects": 0,
+      "margin_rejects": 0,
+      "per_symbol": {
+        "AVAX": {
+          "trades": 127,
+          "win_rate_pct": 44.1,
+          "net_pnl_usd": 212.93
+        },
+        "BNB": {
+          "trades": 30,
+          "win_rate_pct": 36.7,
+          "net_pnl_usd": 31.75
+        },
+        "DOGE": {
+          "trades": 82,
+          "win_rate_pct": 50.0,
+          "net_pnl_usd": 345.79
+        },
+        "DOT": {
+          "trades": 91,
+          "win_rate_pct": 35.2,
+          "net_pnl_usd": -138.08
+        },
+        "ETH": {
+          "trades": 92,
+          "win_rate_pct": 37.0,
+          "net_pnl_usd": -3.61
+        },
+        "LINK": {
+          "trades": 38,
+          "win_rate_pct": 28.9,
+          "net_pnl_usd": -83.03
+        },
+        "SOL": {
+          "trades": 106,
+          "win_rate_pct": 47.2,
+          "net_pnl_usd": 252.42
+        },
+        "XRP": {
+          "trades": 48,
+          "win_rate_pct": 35.4,
+          "net_pnl_usd": 62.93
+        }
+      },
+      "annual": {
+        "2022": {
+          "trades": 107,
+          "net_pnl_usd": 76.59,
+          "pf": 1.18,
+          "max_dd_pct": 22.21
+        },
+        "2023": {
+          "trades": 141,
+          "net_pnl_usd": 13.79,
+          "pf": 1.03,
+          "max_dd_pct": 27.48
+        },
+        "2024": {
+          "trades": 118,
+          "net_pnl_usd": 115.4,
+          "pf": 1.24,
+          "max_dd_pct": 16.26
+        },
+        "2025": {
+          "trades": 139,
+          "net_pnl_usd": 100.49,
+          "pf": 1.18,
+          "max_dd_pct": 16.73
+        },
+        "2026": {
+          "trades": 110,
+          "net_pnl_usd": 121.08,
+          "pf": 1.25,
+          "max_dd_pct": 21.85
+        }
+      },
+      "winning_years": "5/5"
+    },
+    {
+      "label": "300_U8K2_2Slot_Free_R0.5",
+      "capital": 300.0,
+      "slots": 2,
+      "slot2_mode": "FREE",
+      "risk_pct": 0.5,
+      "floor_usd": 240.0,
+      "trades": 814,
+      "trades_per_week": 3.12,
+      "win_rate_pct": 39.8,
+      "end_equity": 423.05,
+      "net_pnl_usd": 123.05,
+      "return_pct": 41.02,
+      "cagr_pct": 7.12,
+      "profit_factor": 1.14,
+      "net_over_dd": 4.76,
+      "max_dd_pct": 8.62,
+      "max_dd_mtm_pct": 9.27,
+      "losing_streak": 11,
+      "fee_usd": 40.96,
+      "funding_usd": 15.28,
+      "win_months": "32/60",
+      "is_pf": 1.12,
+      "oos_pf": 1.16,
+      "oos_net_pnl": 40.86,
+      "oos_dd_pct": 6.89,
+      "floor_hit": false,
+      "floor_net_usd": 123.05,
+      "overlap2_pct": 7.66,
+      "same_side2_pct": 7.46,
+      "same_day_double_sl": 77,
+      "same_bar_double_sl": 28,
+      "risk_rejects": 45,
+      "margin_rejects": 0,
+      "per_symbol": {
+        "AVAX": {
+          "trades": 162,
+          "win_rate_pct": 40.7,
+          "net_pnl_usd": 20.66
+        },
+        "BNB": {
+          "trades": 41,
+          "win_rate_pct": 36.6,
+          "net_pnl_usd": -2.04
+        },
+        "DOGE": {
+          "trades": 100,
+          "win_rate_pct": 47.0,
+          "net_pnl_usd": 60.85
+        },
+        "DOT": {
+          "trades": 137,
+          "win_rate_pct": 38.0,
+          "net_pnl_usd": -14.54
+        },
+        "ETH": {
+          "trades": 116,
+          "win_rate_pct": 38.8,
+          "net_pnl_usd": 14.43
+        },
+        "LINK": {
+          "trades": 62,
+          "win_rate_pct": 35.5,
+          "net_pnl_usd": 7.42
+        },
+        "SOL": {
+          "trades": 139,
+          "win_rate_pct": 41.7,
+          "net_pnl_usd": 31.02
+        },
+        "XRP": {
+          "trades": 57,
+          "win_rate_pct": 33.3,
+          "net_pnl_usd": 5.25
+        }
+      },
+      "annual": {
+        "2022": {
+          "trades": 144,
+          "net_pnl_usd": 11.14,
+          "pf": 1.08,
+          "max_dd_pct": 8.21
+        },
+        "2023": {
+          "trades": 174,
+          "net_pnl_usd": 10.07,
+          "pf": 1.06,
+          "max_dd_pct": 8.68
+        },
+        "2024": {
+          "trades": 162,
+          "net_pnl_usd": 42.24,
+          "pf": 1.28,
+          "max_dd_pct": 5.95
+        },
+        "2025": {
+          "trades": 183,
+          "net_pnl_usd": 12.36,
+          "pf": 1.07,
+          "max_dd_pct": 7.1
+        },
+        "2026": {
+          "trades": 150,
+          "net_pnl_usd": 25.79,
+          "pf": 1.17,
+          "max_dd_pct": 6.48
+        }
+      },
+      "winning_years": "5/5"
+    },
+    {
+      "label": "300_U8K2_2Slot_Free_R0.75",
+      "capital": 300.0,
+      "slots": 2,
+      "slot2_mode": "FREE",
+      "risk_pct": 0.75,
+      "floor_usd": 210.0,
+      "trades": 823,
+      "trades_per_week": 3.16,
+      "win_rate_pct": 40.1,
+      "end_equity": 506.99,
+      "net_pnl_usd": 206.99,
+      "return_pct": 69.0,
+      "cagr_pct": 11.06,
+      "profit_factor": 1.14,
+      "net_over_dd": 5.44,
+      "max_dd_pct": 12.68,
+      "max_dd_mtm_pct": 13.6,
+      "losing_streak": 11,
+      "fee_usd": 68.56,
+      "funding_usd": 25.43,
+      "win_months": "31/60",
+      "is_pf": 1.12,
+      "oos_pf": 1.17,
+      "oos_net_pnl": 69.65,
+      "oos_dd_pct": 9.7,
+      "floor_hit": false,
+      "floor_net_usd": 206.99,
+      "overlap2_pct": 7.97,
+      "same_side2_pct": 7.77,
+      "same_day_double_sl": 78,
+      "same_bar_double_sl": 29,
+      "risk_rejects": 4,
+      "margin_rejects": 0,
+      "per_symbol": {
+        "AVAX": {
+          "trades": 172,
+          "win_rate_pct": 42.4,
+          "net_pnl_usd": 46.92
+        },
+        "BNB": {
+          "trades": 41,
+          "win_rate_pct": 36.6,
+          "net_pnl_usd": -2.83
+        },
+        "DOGE": {
+          "trades": 100,
+          "win_rate_pct": 47.0,
+          "net_pnl_usd": 102.79
+        },
+        "DOT": {
+          "trades": 137,
+          "win_rate_pct": 38.0,
+          "net_pnl_usd": -27.41
+        },
+        "ETH": {
+          "trades": 116,
+          "win_rate_pct": 38.8,
+          "net_pnl_usd": 23.99
+        },
+        "LINK": {
+          "trades": 62,
+          "win_rate_pct": 35.5,
+          "net_pnl_usd": 13.0
+        },
+        "SOL": {
+          "trades": 138,
+          "win_rate_pct": 41.3,
+          "net_pnl_usd": 41.34
+        },
+        "XRP": {
+          "trades": 57,
+          "win_rate_pct": 33.3,
+          "net_pnl_usd": 9.2
+        }
+      },
+      "annual": {
+        "2022": {
+          "trades": 151,
+          "net_pnl_usd": 27.91,
+          "pf": 1.13,
+          "max_dd_pct": 11.86
+        },
+        "2023": {
+          "trades": 180,
+          "net_pnl_usd": 9.79,
+          "pf": 1.04,
+          "max_dd_pct": 12.73
+        },
+        "2024": {
+          "trades": 160,
+          "net_pnl_usd": 68.27,
+          "pf": 1.3,
+          "max_dd_pct": 8.84
+        },
+        "2025": {
+          "trades": 183,
+          "net_pnl_usd": 19.87,
+          "pf": 1.08,
+          "max_dd_pct": 9.74
+        },
+        "2026": {
+          "trades": 150,
+          "net_pnl_usd": 38.35,
+          "pf": 1.16,
+          "max_dd_pct": 9.55
+        }
+      },
+      "winning_years": "5/5"
+    },
+    {
+      "label": "300_U8K2_2Slot_Free_R1.0",
+      "capital": 300.0,
+      "slots": 2,
+      "slot2_mode": "FREE",
+      "risk_pct": 1.0,
+      "floor_usd": 240.0,
+      "trades": 822,
+      "trades_per_week": 3.15,
+      "win_rate_pct": 40.1,
+      "end_equity": 611.64,
+      "net_pnl_usd": 311.64,
+      "return_pct": 103.88,
+      "cagr_pct": 15.31,
+      "profit_factor": 1.14,
+      "net_over_dd": 6.24,
+      "max_dd_pct": 16.66,
+      "max_dd_mtm_pct": 17.81,
+      "losing_streak": 11,
+      "fee_usd": 102.85,
+      "funding_usd": 38.19,
+      "win_months": "31/60",
+      "is_pf": 1.12,
+      "oos_pf": 1.18,
+      "oos_net_pnl": 105.73,
+      "oos_dd_pct": 12.65,
+      "floor_hit": false,
+      "floor_net_usd": 311.64,
+      "overlap2_pct": 8.05,
+      "same_side2_pct": 7.84,
+      "same_day_double_sl": 78,
+      "same_bar_double_sl": 29,
+      "risk_rejects": 2,
+      "margin_rejects": 0,
+      "per_symbol": {
+        "AVAX": {
+          "trades": 170,
+          "win_rate_pct": 42.9,
+          "net_pnl_usd": 82.2
+        },
+        "BNB": {
+          "trades": 41,
+          "win_rate_pct": 36.6,
+          "net_pnl_usd": -2.92
+        },
+        "DOGE": {
+          "trades": 100,
+          "win_rate_pct": 47.0,
+          "net_pnl_usd": 157.36
+        },
+        "DOT": {
+          "trades": 138,
+          "win_rate_pct": 37.7,
+          "net_pnl_usd": -49.41
+        },
+        "ETH": {
+          "trades": 116,
+          "win_rate_pct": 38.8,
+          "net_pnl_usd": 36.89
+        },
+        "LINK": {
+          "trades": 62,
+          "win_rate_pct": 35.5,
+          "net_pnl_usd": 21.39
+        },
+        "SOL": {
+          "trades": 138,
+          "win_rate_pct": 41.3,
+          "net_pnl_usd": 51.21
+        },
+        "XRP": {
+          "trades": 57,
+          "win_rate_pct": 33.3,
+          "net_pnl_usd": 14.91
+        }
+      },
+      "annual": {
+        "2022": {
+          "trades": 151,
+          "net_pnl_usd": 47.46,
+          "pf": 1.17,
+          "max_dd_pct": 15.39
+        },
+        "2023": {
+          "trades": 182,
+          "net_pnl_usd": 5.66,
+          "pf": 1.02,
+          "max_dd_pct": 16.69
+        },
+        "2024": {
+          "trades": 158,
+          "net_pnl_usd": 83.42,
+          "pf": 1.27,
+          "max_dd_pct": 11.73
+        },
+        "2025": {
+          "trades": 183,
+          "net_pnl_usd": 34.48,
+          "pf": 1.1,
+          "max_dd_pct": 13.43
+        },
+        "2026": {
+          "trades": 150,
+          "net_pnl_usd": 49.35,
+          "pf": 1.15,
+          "max_dd_pct": 12.79
+        }
+      },
+      "winning_years": "5/5"
+    },
+    {
+      "label": "300_U8K2_2Slot_RunUnl_R1.0",
+      "capital": 300.0,
+      "slots": 2,
+      "slot2_mode": "RUNNER_UNLOCK",
+      "risk_pct": 1.0,
+      "floor_usd": 240.0,
+      "trades": 671,
+      "trades_per_week": 2.57,
+      "win_rate_pct": 40.8,
+      "end_equity": 568.88,
+      "net_pnl_usd": 268.88,
+      "return_pct": 89.63,
+      "cagr_pct": 13.65,
+      "profit_factor": 1.17,
+      "net_over_dd": 6.12,
+      "max_dd_pct": 14.65,
+      "max_dd_mtm_pct": 15.8,
+      "losing_streak": 8,
+      "fee_usd": 75.51,
+      "funding_usd": 26.96,
+      "win_months": "35/60",
+      "is_pf": 1.11,
+      "oos_pf": 1.28,
+      "oos_net_pnl": 122.15,
+      "oos_dd_pct": 11.47,
+      "floor_hit": false,
+      "floor_net_usd": 268.88,
+      "overlap2_pct": 0.94,
+      "same_side2_pct": 0.93,
+      "same_day_double_sl": 26,
+      "same_bar_double_sl": 0,
+      "risk_rejects": 0,
+      "margin_rejects": 0,
+      "per_symbol": {
+        "AVAX": {
+          "trades": 146,
+          "win_rate_pct": 44.5,
+          "net_pnl_usd": 77.02
+        },
+        "BNB": {
+          "trades": 32,
+          "win_rate_pct": 37.5,
+          "net_pnl_usd": 5.92
+        },
+        "DOGE": {
+          "trades": 86,
+          "win_rate_pct": 48.8,
+          "net_pnl_usd": 141.16
+        },
+        "DOT": {
+          "trades": 106,
+          "win_rate_pct": 34.0,
+          "net_pnl_usd": -68.02
+        },
+        "ETH": {
+          "trades": 100,
+          "win_rate_pct": 39.0,
+          "net_pnl_usd": 19.55
+        },
+        "LINK": {
+          "trades": 41,
+          "win_rate_pct": 29.3,
+          "net_pnl_usd": -37.55
+        },
+        "SOL": {
+          "trades": 111,
+          "win_rate_pct": 45.9,
+          "net_pnl_usd": 117.26
+        },
+        "XRP": {
+          "trades": 49,
+          "win_rate_pct": 34.7,
+          "net_pnl_usd": 13.55
+        }
+      },
+      "annual": {
+        "2022": {
+          "trades": 117,
+          "net_pnl_usd": 34.59,
+          "pf": 1.16,
+          "max_dd_pct": 10.56
+        },
+        "2023": {
+          "trades": 155,
+          "net_pnl_usd": 15.29,
+          "pf": 1.05,
+          "max_dd_pct": 14.63
+        },
+        "2024": {
+          "trades": 131,
+          "net_pnl_usd": 15.3,
+          "pf": 1.06,
+          "max_dd_pct": 11.35
+        },
+        "2025": {
+          "trades": 151,
+          "net_pnl_usd": 44.19,
+          "pf": 1.15,
+          "max_dd_pct": 8.61
+        },
+        "2026": {
+          "trades": 117,
+          "net_pnl_usd": 73.74,
+          "pf": 1.32,
+          "max_dd_pct": 11.48
+        }
+      },
+      "winning_years": "5/5"
+    },
+    {
+      "label": "300_U8K2_2Slot_RunUnl_R1.5",
+      "capital": 300.0,
+      "slots": 2,
+      "slot2_mode": "RUNNER_UNLOCK",
+      "risk_pct": 1.5,
+      "floor_usd": 210.0,
+      "trades": 669,
+      "trades_per_week": 2.57,
+      "win_rate_pct": 40.5,
+      "end_equity": 696.29,
+      "net_pnl_usd": 396.29,
+      "return_pct": 132.1,
+      "cagr_pct": 18.34,
+      "profit_factor": 1.16,
+      "net_over_dd": 6.07,
+      "max_dd_pct": 21.75,
+      "max_dd_mtm_pct": 22.86,
+      "losing_streak": 8,
+      "fee_usd": 122.41,
+      "funding_usd": 43.59,
+      "win_months": "34/60",
+      "is_pf": 1.09,
+      "oos_pf": 1.27,
+      "oos_net_pnl": 189.56,
+      "oos_dd_pct": 16.83,
+      "floor_hit": false,
+      "floor_net_usd": 396.29,
+      "overlap2_pct": 1.01,
+      "same_side2_pct": 1.0,
+      "same_day_double_sl": 26,
+      "same_bar_double_sl": 0,
+      "risk_rejects": 0,
+      "margin_rejects": 0,
+      "per_symbol": {
+        "AVAX": {
+          "trades": 142,
+          "win_rate_pct": 43.7,
+          "net_pnl_usd": 108.9
+        },
+        "BNB": {
+          "trades": 32,
+          "win_rate_pct": 37.5,
+          "net_pnl_usd": 13.05
+        },
+        "DOGE": {
+          "trades": 86,
+          "win_rate_pct": 48.8,
+          "net_pnl_usd": 223.26
+        },
+        "DOT": {
+          "trades": 106,
+          "win_rate_pct": 34.0,
+          "net_pnl_usd": -114.58
+        },
+        "ETH": {
+          "trades": 100,
+          "win_rate_pct": 39.0,
+          "net_pnl_usd": 30.9
+        },
+        "LINK": {
+          "trades": 42,
+          "win_rate_pct": 28.6,
+          "net_pnl_usd": -63.6
+        },
+        "SOL": {
+          "trades": 112,
+          "win_rate_pct": 45.5,
+          "net_pnl_usd": 176.55
+        },
+        "XRP": {
+          "trades": 49,
+          "win_rate_pct": 34.7,
+          "net_pnl_usd": 21.81
+        }
+      },
+      "annual": {
+        "2022": {
+          "trades": 117,
+          "net_pnl_usd": 56.71,
+          "pf": 1.17,
+          "max_dd_pct": 15.71
+        },
+        "2023": {
+          "trades": 153,
+          "net_pnl_usd": 9.77,
+          "pf": 1.02,
+          "max_dd_pct": 21.34
+        },
+        "2024": {
+          "trades": 131,
+          "net_pnl_usd": 20.79,
+          "pf": 1.06,
+          "max_dd_pct": 16.86
+        },
+        "2025": {
+          "trades": 152,
+          "net_pnl_usd": 85.15,
+          "pf": 1.18,
+          "max_dd_pct": 12.72
+        },
+        "2026": {
+          "trades": 117,
+          "net_pnl_usd": 114.3,
+          "pf": 1.31,
+          "max_dd_pct": 16.81
+        }
+      },
+      "winning_years": "5/5"
+    },
+    {
+      "label": "300_U8K2_2Slot_RunUnl_R2.0",
+      "capital": 300.0,
+      "slots": 2,
+      "slot2_mode": "RUNNER_UNLOCK",
+      "risk_pct": 2.0,
+      "floor_usd": 210.0,
+      "trades": 668,
+      "trades_per_week": 2.56,
+      "win_rate_pct": 40.6,
+      "end_equity": 852.95,
+      "net_pnl_usd": 552.95,
+      "return_pct": 184.32,
+      "cagr_pct": 23.24,
+      "profit_factor": 1.16,
+      "net_over_dd": 6.39,
+      "max_dd_pct": 28.86,
+      "max_dd_mtm_pct": 30.19,
+      "losing_streak": 8,
+      "fee_usd": 169.46,
+      "funding_usd": 60.44,
+      "win_months": "34/60",
+      "is_pf": 1.08,
+      "oos_pf": 1.25,
+      "oos_net_pnl": 251.02,
+      "oos_dd_pct": 20.96,
+      "floor_hit": false,
+      "floor_net_usd": 552.95,
+      "overlap2_pct": 1.03,
+      "same_side2_pct": 1.02,
+      "same_day_double_sl": 25,
+      "same_bar_double_sl": 0,
+      "risk_rejects": 0,
+      "margin_rejects": 0,
+      "per_symbol": {
+        "AVAX": {
+          "trades": 141,
+          "win_rate_pct": 44.0,
+          "net_pnl_usd": 158.49
+        },
+        "BNB": {
+          "trades": 32,
+          "win_rate_pct": 37.5,
+          "net_pnl_usd": 27.72
+        },
+        "DOGE": {
+          "trades": 86,
+          "win_rate_pct": 48.8,
+          "net_pnl_usd": 298.91
+        },
+        "DOT": {
+          "trades": 106,
+          "win_rate_pct": 34.0,
+          "net_pnl_usd": -156.56
+        },
+        "ETH": {
+          "trades": 100,
+          "win_rate_pct": 39.0,
+          "net_pnl_usd": 42.98
+        },
+        "LINK": {
+          "trades": 42,
+          "win_rate_pct": 28.6,
+          "net_pnl_usd": -91.83
+        },
+        "SOL": {
+          "trades": 112,
+          "win_rate_pct": 45.5,
+          "net_pnl_usd": 239.18
+        },
+        "XRP": {
+          "trades": 49,
+          "win_rate_pct": 34.7,
+          "net_pnl_usd": 34.06
+        }
+      },
+      "annual": {
+        "2022": {
+          "trades": 117,
+          "net_pnl_usd": 70.55,
+          "pf": 1.16,
+          "max_dd_pct": 20.5
+        },
+        "2023": {
+          "trades": 153,
+          "net_pnl_usd": 0.73,
+          "pf": 1.0,
+          "max_dd_pct": 27.56
+        },
+        "2024": {
+          "trades": 131,
+          "net_pnl_usd": 23.5,
+          "pf": 1.05,
+          "max_dd_pct": 21.31
+        },
+        "2025": {
+          "trades": 152,
+          "net_pnl_usd": 117.82,
+          "pf": 1.18,
+          "max_dd_pct": 16.72
+        },
+        "2026": {
+          "trades": 117,
+          "net_pnl_usd": 153.04,
+          "pf": 1.29,
+          "max_dd_pct": 21.79
+        }
+      },
+      "winning_years": "5/5"
+    },
+    {
+      "label": "300_U8K2_2Slot_OppOrBE_R1.0",
+      "capital": 300.0,
+      "slots": 2,
+      "slot2_mode": "OPPOSITE_OR_BE",
+      "risk_pct": 1.0,
+      "floor_usd": 240.0,
+      "trades": 683,
+      "trades_per_week": 2.62,
+      "win_rate_pct": 40.7,
+      "end_equity": 587.57,
+      "net_pnl_usd": 287.57,
+      "return_pct": 95.86,
+      "cagr_pct": 14.39,
+      "profit_factor": 1.17,
+      "net_over_dd": 6.49,
+      "max_dd_pct": 14.78,
+      "max_dd_mtm_pct": 15.92,
+      "losing_streak": 8,
+      "fee_usd": 79.72,
+      "funding_usd": 28.43,
+      "win_months": "33/60",
+      "is_pf": 1.13,
+      "oos_pf": 1.25,
+      "oos_net_pnl": 111.66,
+      "oos_dd_pct": 11.5,
+      "floor_hit": false,
+      "floor_net_usd": 287.57,
+      "overlap2_pct": 1.16,
+      "same_side2_pct": 0.95,
+      "same_day_double_sl": 26,
+      "same_bar_double_sl": 0,
+      "risk_rejects": 0,
+      "margin_rejects": 0,
+      "per_symbol": {
+        "AVAX": {
+          "trades": 148,
+          "win_rate_pct": 44.6,
+          "net_pnl_usd": 88.21
+        },
+        "BNB": {
+          "trades": 35,
+          "win_rate_pct": 37.1,
+          "net_pnl_usd": 1.13
+        },
+        "DOGE": {
+          "trades": 87,
+          "win_rate_pct": 48.3,
+          "net_pnl_usd": 145.36
+        },
+        "DOT": {
+          "trades": 106,
+          "win_rate_pct": 34.0,
+          "net_pnl_usd": -70.24
+        },
+        "ETH": {
+          "trades": 101,
+          "win_rate_pct": 37.6,
+          "net_pnl_usd": 8.19
+        },
+        "LINK": {
+          "trades": 43,
+          "win_rate_pct": 32.6,
+          "net_pnl_usd": -15.62
+        },
+        "SOL": {
+          "trades": 111,
+          "win_rate_pct": 45.9,
+          "net_pnl_usd": 118.9
+        },
+        "XRP": {
+          "trades": 52,
+          "win_rate_pct": 34.6,
+          "net_pnl_usd": 11.64
+        }
+      },
+      "annual": {
+        "2022": {
+          "trades": 119,
+          "net_pnl_usd": 27.07,
+          "pf": 1.12,
+          "max_dd_pct": 12.56
+        },
+        "2023": {
+          "trades": 159,
+          "net_pnl_usd": 31.68,
+          "pf": 1.11,
+          "max_dd_pct": 14.74
+        },
+        "2024": {
+          "trades": 133,
+          "net_pnl_usd": 30.46,
+          "pf": 1.12,
+          "max_dd_pct": 10.52
+        },
+        "2025": {
+          "trades": 151,
+          "net_pnl_usd": 44.19,
+          "pf": 1.15,
+          "max_dd_pct": 8.61
+        },
+        "2026": {
+          "trades": 121,
+          "net_pnl_usd": 63.97,
+          "pf": 1.27,
+          "max_dd_pct": 11.48
+        }
+      },
+      "winning_years": "5/5"
+    }
+  ],
+  "part_b2_300_u9_plus_btc": [
+    {
+      "label": "300_U9BTCK2_1Slot_R1.0",
+      "capital": 300.0,
+      "slots": 1,
+      "slot2_mode": "FREE",
+      "risk_pct": 1.0,
+      "floor_usd": 240.0,
+      "trades": 635,
+      "trades_per_week": 2.44,
+      "win_rate_pct": 40.2,
+      "end_equity": 432.27,
+      "net_pnl_usd": 132.27,
+      "return_pct": 44.09,
+      "cagr_pct": 7.58,
+      "profit_factor": 1.11,
+      "net_over_dd": 1.66,
+      "max_dd_pct": 26.59,
+      "max_dd_mtm_pct": 27.57,
+      "losing_streak": 8,
+      "fee_usd": 60.14,
+      "funding_usd": 21.8,
+      "win_months": "33/60",
+      "is_pf": 1.05,
+      "oos_pf": 1.21,
+      "oos_net_pnl": 81.76,
+      "oos_dd_pct": 11.51,
+      "floor_hit": true,
+      "floor_net_usd": -60.06,
+      "overlap2_pct": 0.0,
+      "same_side2_pct": 0.0,
+      "same_day_double_sl": 28,
+      "same_bar_double_sl": 0,
+      "risk_rejects": 1,
+      "margin_rejects": 0,
+      "per_symbol": {
+        "AVAX": {
+          "trades": 130,
+          "win_rate_pct": 44.6,
+          "net_pnl_usd": 47.48
+        },
+        "BNB": {
+          "trades": 28,
+          "win_rate_pct": 35.7,
+          "net_pnl_usd": 0.3
+        },
+        "BTC": {
+          "trades": 44,
+          "win_rate_pct": 31.8,
+          "net_pnl_usd": -31.39
+        },
+        "DOGE": {
+          "trades": 75,
+          "win_rate_pct": 49.3,
+          "net_pnl_usd": 107.68
+        },
+        "DOT": {
+          "trades": 88,
+          "win_rate_pct": 34.1,
+          "net_pnl_usd": -54.53
+        },
+        "ETH": {
+          "trades": 80,
+          "win_rate_pct": 40.0,
+          "net_pnl_usd": 21.33
+        },
+        "LINK": {
+          "trades": 35,
+          "win_rate_pct": 25.7,
+          "net_pnl_usd": -33.15
+        },
+        "SOL": {
+          "trades": 109,
+          "win_rate_pct": 45.0,
+          "net_pnl_usd": 60.69
+        },
+        "XRP": {
+          "trades": 46,
+          "win_rate_pct": 34.8,
+          "net_pnl_usd": 13.87
+        }
+      },
+      "annual": {
+        "2022": {
+          "trades": 114,
+          "net_pnl_usd": 3.42,
+          "pf": 1.02,
+          "max_dd_pct": 12.49
+        },
+        "2023": {
+          "trades": 147,
+          "net_pnl_usd": -29.85,
+          "pf": 0.88,
+          "max_dd_pct": 24.99
+        },
+        "2024": {
+          "trades": 119,
+          "net_pnl_usd": 59.85,
+          "pf": 1.27,
+          "max_dd_pct": 9.39
+        },
+        "2025": {
+          "trades": 149,
+          "net_pnl_usd": 54.51,
+          "pf": 1.19,
+          "max_dd_pct": 7.47
+        },
+        "2026": {
+          "trades": 107,
+          "net_pnl_usd": 35.66,
+          "pf": 1.17,
+          "max_dd_pct": 11.46
+        }
+      },
+      "winning_years": "4/5"
+    },
+    {
+      "label": "300_U9BTCK2_1Slot_R1.5",
+      "capital": 300.0,
+      "slots": 1,
+      "slot2_mode": "FREE",
+      "risk_pct": 1.5,
+      "floor_usd": 210.0,
+      "trades": 635,
+      "trades_per_week": 2.44,
+      "win_rate_pct": 40.2,
+      "end_equity": 532.65,
+      "net_pnl_usd": 232.65,
+      "return_pct": 77.55,
+      "cagr_pct": 12.17,
+      "profit_factor": 1.12,
+      "net_over_dd": 2.05,
+      "max_dd_pct": 37.76,
+      "max_dd_mtm_pct": 39.01,
+      "losing_streak": 8,
+      "fee_usd": 96.54,
+      "funding_usd": 34.86,
+      "win_months": "33/60",
+      "is_pf": 1.07,
+      "oos_pf": 1.19,
+      "oos_net_pnl": 121.73,
+      "oos_dd_pct": 16.84,
+      "floor_hit": true,
+      "floor_net_usd": -92.22,
+      "overlap2_pct": 0.0,
+      "same_side2_pct": 0.0,
+      "same_day_double_sl": 28,
+      "same_bar_double_sl": 0,
+      "risk_rejects": 0,
+      "margin_rejects": 0,
+      "per_symbol": {
+        "AVAX": {
+          "trades": 129,
+          "win_rate_pct": 45.0,
+          "net_pnl_usd": 103.18
+        },
+        "BNB": {
+          "trades": 28,
+          "win_rate_pct": 35.7,
+          "net_pnl_usd": 2.17
+        },
+        "BTC": {
+          "trades": 44,
+          "win_rate_pct": 31.8,
+          "net_pnl_usd": -49.81
+        },
+        "DOGE": {
+          "trades": 75,
+          "win_rate_pct": 49.3,
+          "net_pnl_usd": 181.1
+        },
+        "DOT": {
+          "trades": 89,
+          "win_rate_pct": 33.7,
+          "net_pnl_usd": -100.79
+        },
+        "ETH": {
+          "trades": 80,
+          "win_rate_pct": 40.0,
+          "net_pnl_usd": 37.42
+        },
+        "LINK": {
+          "trades": 35,
+          "win_rate_pct": 25.7,
+          "net_pnl_usd": -48.52
+        },
+        "SOL": {
+          "trades": 109,
+          "win_rate_pct": 45.0,
+          "net_pnl_usd": 86.39
+        },
+        "XRP": {
+          "trades": 46,
+          "win_rate_pct": 34.8,
+          "net_pnl_usd": 21.53
+        }
+      },
+      "annual": {
+        "2022": {
+          "trades": 114,
+          "net_pnl_usd": 6.18,
+          "pf": 1.02,
+          "max_dd_pct": 18.53
+        },
+        "2023": {
+          "trades": 147,
+          "net_pnl_usd": -48.82,
+          "pf": 0.86,
+          "max_dd_pct": 35.68
+        },
+        "2024": {
+          "trades": 119,
+          "net_pnl_usd": 92.97,
+          "pf": 1.27,
+          "max_dd_pct": 13.64
+        },
+        "2025": {
+          "trades": 149,
+          "net_pnl_usd": 86.51,
+          "pf": 1.19,
+          "max_dd_pct": 11.46
+        },
+        "2026": {
+          "trades": 107,
+          "net_pnl_usd": 52.0,
+          "pf": 1.16,
+          "max_dd_pct": 16.81
+        }
+      },
+      "winning_years": "4/5"
+    },
+    {
+      "label": "300_U9BTCK2_1Slot_R2.0",
+      "capital": 300.0,
+      "slots": 1,
+      "slot2_mode": "FREE",
+      "risk_pct": 2.0,
+      "floor_usd": 210.0,
+      "trades": 631,
+      "trades_per_week": 2.42,
+      "win_rate_pct": 40.1,
+      "end_equity": 597.74,
+      "net_pnl_usd": 297.74,
+      "return_pct": 99.25,
+      "cagr_pct": 14.78,
+      "profit_factor": 1.11,
+      "net_over_dd": 2.09,
+      "max_dd_pct": 47.51,
+      "max_dd_mtm_pct": 48.9,
+      "losing_streak": 8,
+      "fee_usd": 128.2,
+      "funding_usd": 46.4,
+      "win_months": "33/60",
+      "is_pf": 1.05,
+      "oos_pf": 1.18,
+      "oos_net_pnl": 165.24,
+      "oos_dd_pct": 21.5,
+      "floor_hit": true,
+      "floor_net_usd": -94.39,
+      "overlap2_pct": 0.0,
+      "same_side2_pct": 0.0,
+      "same_day_double_sl": 28,
+      "same_bar_double_sl": 0,
+      "risk_rejects": 0,
+      "margin_rejects": 0,
+      "per_symbol": {
+        "AVAX": {
+          "trades": 127,
+          "win_rate_pct": 44.9,
+          "net_pnl_usd": 140.12
+        },
+        "BNB": {
+          "trades": 28,
+          "win_rate_pct": 35.7,
+          "net_pnl_usd": 6.16
+        },
+        "BTC": {
+          "trades": 44,
+          "win_rate_pct": 31.8,
+          "net_pnl_usd": -72.72
+        },
+        "DOGE": {
+          "trades": 75,
+          "win_rate_pct": 49.3,
+          "net_pnl_usd": 244.94
+        },
+        "DOT": {
+          "trades": 89,
+          "win_rate_pct": 33.7,
+          "net_pnl_usd": -145.17
+        },
+        "ETH": {
+          "trades": 80,
+          "win_rate_pct": 40.0,
+          "net_pnl_usd": 47.76
+        },
+        "LINK": {
+          "trades": 34,
+          "win_rate_pct": 26.5,
+          "net_pnl_usd": -58.55
+        },
+        "SOL": {
+          "trades": 108,
+          "win_rate_pct": 44.4,
+          "net_pnl_usd": 100.77
+        },
+        "XRP": {
+          "trades": 46,
+          "win_rate_pct": 34.8,
+          "net_pnl_usd": 34.45
+        }
+      },
+      "annual": {
+        "2022": {
+          "trades": 111,
+          "net_pnl_usd": 8.58,
+          "pf": 1.02,
+          "max_dd_pct": 24.1
+        },
+        "2023": {
+          "trades": 146,
+          "net_pnl_usd": -64.05,
+          "pf": 0.85,
+          "max_dd_pct": 44.69
+        },
+        "2024": {
+          "trades": 119,
+          "net_pnl_usd": 123.09,
+          "pf": 1.26,
+          "max_dd_pct": 18.05
+        },
+        "2025": {
+          "trades": 149,
+          "net_pnl_usd": 121.9,
+          "pf": 1.19,
+          "max_dd_pct": 15.19
+        },
+        "2026": {
+          "trades": 107,
+          "net_pnl_usd": 65.59,
+          "pf": 1.14,
+          "max_dd_pct": 21.91
+        }
+      },
+      "winning_years": "4/5"
+    },
+    {
+      "label": "300_U9BTCK2_2Slot_Free_R0.5",
+      "capital": 300.0,
+      "slots": 2,
+      "slot2_mode": "FREE",
+      "risk_pct": 0.5,
+      "floor_usd": 240.0,
+      "trades": 824,
+      "trades_per_week": 3.16,
+      "win_rate_pct": 39.4,
+      "end_equity": 395.18,
+      "net_pnl_usd": 95.18,
+      "return_pct": 31.73,
+      "cagr_pct": 5.67,
+      "profit_factor": 1.12,
+      "net_over_dd": 2.1,
+      "max_dd_pct": 15.09,
+      "max_dd_mtm_pct": 15.98,
+      "losing_streak": 12,
+      "fee_usd": 39.33,
+      "funding_usd": 14.44,
+      "win_months": "32/60",
+      "is_pf": 1.08,
+      "oos_pf": 1.17,
+      "oos_net_pnl": 41.52,
+      "oos_dd_pct": 7.15,
+      "floor_hit": false,
+      "floor_net_usd": 95.18,
+      "overlap2_pct": 7.53,
+      "same_side2_pct": 7.39,
+      "same_day_double_sl": 82,
+      "same_bar_double_sl": 29,
+      "risk_rejects": 71,
+      "margin_rejects": 0,
+      "per_symbol": {
+        "AVAX": {
+          "trades": 155,
+          "win_rate_pct": 40.6,
+          "net_pnl_usd": 22.18
+        },
+        "BNB": {
+          "trades": 37,
+          "win_rate_pct": 40.5,
+          "net_pnl_usd": 6.6
+        },
+        "BTC": {
+          "trades": 52,
+          "win_rate_pct": 32.7,
+          "net_pnl_usd": -16.99
+        },
+        "DOGE": {
+          "trades": 96,
+          "win_rate_pct": 47.9,
+          "net_pnl_usd": 57.37
+        },
+        "DOT": {
+          "trades": 132,
+          "win_rate_pct": 37.9,
+          "net_pnl_usd": -13.89
+        },
+        "ETH": {
+          "trades": 104,
+          "win_rate_pct": 40.4,
+          "net_pnl_usd": 23.09
+        },
+        "LINK": {
+          "trades": 58,
+          "win_rate_pct": 34.5,
+          "net_pnl_usd": 5.81
+        },
+        "SOL": {
+          "trades": 138,
+          "win_rate_pct": 39.9,
+          "net_pnl_usd": 7.94
+        },
+        "XRP": {
+          "trades": 52,
+          "win_rate_pct": 32.7,
+          "net_pnl_usd": 3.06
+        }
+      },
+      "annual": {
+        "2022": {
+          "trades": 147,
+          "net_pnl_usd": 8.44,
+          "pf": 1.06,
+          "max_dd_pct": 9.18
+        },
+        "2023": {
+          "trades": 178,
+          "net_pnl_usd": -8.58,
+          "pf": 0.95,
+          "max_dd_pct": 12.46
+        },
+        "2024": {
+          "trades": 163,
+          "net_pnl_usd": 41.62,
+          "pf": 1.28,
+          "max_dd_pct": 6.07
+        },
+        "2025": {
+          "trades": 193,
+          "net_pnl_usd": 18.17,
+          "pf": 1.1,
+          "max_dd_pct": 7.28
+        },
+        "2026": {
+          "trades": 145,
+          "net_pnl_usd": 26.59,
+          "pf": 1.19,
+          "max_dd_pct": 6.42
+        }
+      },
+      "winning_years": "4/5"
+    },
+    {
+      "label": "300_U9BTCK2_2Slot_Free_R0.75",
+      "capital": 300.0,
+      "slots": 2,
+      "slot2_mode": "FREE",
+      "risk_pct": 0.75,
+      "floor_usd": 210.0,
+      "trades": 835,
+      "trades_per_week": 3.2,
+      "win_rate_pct": 39.5,
+      "end_equity": 423.8,
+      "net_pnl_usd": 123.8,
+      "return_pct": 41.27,
+      "cagr_pct": 7.15,
+      "profit_factor": 1.1,
+      "net_over_dd": 1.89,
+      "max_dd_pct": 21.84,
+      "max_dd_mtm_pct": 23.05,
+      "losing_streak": 12,
+      "fee_usd": 61.23,
+      "funding_usd": 22.55,
+      "win_months": "29/60",
+      "is_pf": 1.06,
+      "oos_pf": 1.17,
+      "oos_net_pnl": 66.61,
+      "oos_dd_pct": 9.97,
+      "floor_hit": false,
+      "floor_net_usd": 123.8,
+      "overlap2_pct": 8.15,
+      "same_side2_pct": 7.96,
+      "same_day_double_sl": 83,
+      "same_bar_double_sl": 30,
+      "risk_rejects": 7,
+      "margin_rejects": 0,
+      "per_symbol": {
+        "AVAX": {
+          "trades": 168,
+          "win_rate_pct": 42.3,
+          "net_pnl_usd": 42.11
+        },
+        "BNB": {
+          "trades": 37,
+          "win_rate_pct": 40.5,
+          "net_pnl_usd": 8.96
+        },
+        "BTC": {
+          "trades": 55,
+          "win_rate_pct": 30.9,
+          "net_pnl_usd": -45.14
+        },
+        "DOGE": {
+          "trades": 95,
+          "win_rate_pct": 47.4,
+          "net_pnl_usd": 83.36
+        },
+        "DOT": {
+          "trades": 132,
+          "win_rate_pct": 37.9,
+          "net_pnl_usd": -22.6
+        },
+        "ETH": {
+          "trades": 103,
+          "win_rate_pct": 40.8,
+          "net_pnl_usd": 37.8
+        },
+        "LINK": {
+          "trades": 58,
+          "win_rate_pct": 34.5,
+          "net_pnl_usd": 9.32
+        },
+        "SOL": {
+          "trades": 136,
+          "win_rate_pct": 39.0,
+          "net_pnl_usd": 2.29
+        },
+        "XRP": {
+          "trades": 51,
+          "win_rate_pct": 33.3,
+          "net_pnl_usd": 7.71
+        }
+      },
+      "annual": {
+        "2022": {
+          "trades": 152,
+          "net_pnl_usd": 10.28,
+          "pf": 1.05,
+          "max_dd_pct": 13.19
+        },
+        "2023": {
+          "trades": 183,
+          "net_pnl_usd": -22.91,
+          "pf": 0.91,
+          "max_dd_pct": 19.29
+        },
+        "2024": {
+          "trades": 162,
+          "net_pnl_usd": 66.79,
+          "pf": 1.29,
+          "max_dd_pct": 9.14
+        },
+        "2025": {
+          "trades": 193,
+          "net_pnl_usd": 25.74,
+          "pf": 1.09,
+          "max_dd_pct": 8.54
+        },
+        "2026": {
+          "trades": 146,
+          "net_pnl_usd": 35.78,
+          "pf": 1.16,
+          "max_dd_pct": 9.93
+        }
+      },
+      "winning_years": "4/5"
+    },
+    {
+      "label": "300_U9BTCK2_2Slot_Free_R1.0",
+      "capital": 300.0,
+      "slots": 2,
+      "slot2_mode": "FREE",
+      "risk_pct": 1.0,
+      "floor_usd": 240.0,
+      "trades": 832,
+      "trades_per_week": 3.19,
+      "win_rate_pct": 39.4,
+      "end_equity": 479.95,
+      "net_pnl_usd": 179.95,
+      "return_pct": 59.98,
+      "cagr_pct": 9.85,
+      "profit_factor": 1.1,
+      "net_over_dd": 2.08,
+      "max_dd_pct": 28.8,
+      "max_dd_mtm_pct": 30.28,
+      "losing_streak": 12,
+      "fee_usd": 85.16,
+      "funding_usd": 31.45,
+      "win_months": "29/60",
+      "is_pf": 1.06,
+      "oos_pf": 1.17,
+      "oos_net_pnl": 97.01,
+      "oos_dd_pct": 13.57,
+      "floor_hit": true,
+      "floor_net_usd": -61.07,
+      "overlap2_pct": 8.2,
+      "same_side2_pct": 8.01,
+      "same_day_double_sl": 83,
+      "same_bar_double_sl": 30,
+      "risk_rejects": 3,
+      "margin_rejects": 0,
+      "per_symbol": {
+        "AVAX": {
+          "trades": 166,
+          "win_rate_pct": 42.8,
+          "net_pnl_usd": 68.28
+        },
+        "BNB": {
+          "trades": 37,
+          "win_rate_pct": 40.5,
+          "net_pnl_usd": 12.99
+        },
+        "BTC": {
+          "trades": 53,
+          "win_rate_pct": 28.3,
+          "net_pnl_usd": -56.58
+        },
+        "DOGE": {
+          "trades": 95,
+          "win_rate_pct": 47.4,
+          "net_pnl_usd": 117.8
+        },
+        "DOT": {
+          "trades": 133,
+          "win_rate_pct": 37.6,
+          "net_pnl_usd": -38.28
+        },
+        "ETH": {
+          "trades": 103,
+          "win_rate_pct": 40.8,
+          "net_pnl_usd": 52.45
+        },
+        "LINK": {
+          "trades": 58,
+          "win_rate_pct": 34.5,
+          "net_pnl_usd": 14.59
+        },
+        "SOL": {
+          "trades": 136,
+          "win_rate_pct": 39.0,
+          "net_pnl_usd": -1.71
+        },
+        "XRP": {
+          "trades": 51,
+          "win_rate_pct": 33.3,
+          "net_pnl_usd": 10.41
+        }
+      },
+      "annual": {
+        "2022": {
+          "trades": 152,
+          "net_pnl_usd": 16.02,
+          "pf": 1.06,
+          "max_dd_pct": 17.41
+        },
+        "2023": {
+          "trades": 185,
+          "net_pnl_usd": -39.56,
+          "pf": 0.87,
+          "max_dd_pct": 24.95
+        },
+        "2024": {
+          "trades": 160,
+          "net_pnl_usd": 78.31,
+          "pf": 1.25,
+          "max_dd_pct": 12.52
+        },
+        "2025": {
+          "trades": 191,
+          "net_pnl_usd": 47.18,
+          "pf": 1.12,
+          "max_dd_pct": 11.19
+        },
+        "2026": {
+          "trades": 146,
+          "net_pnl_usd": 47.14,
+          "pf": 1.15,
+          "max_dd_pct": 13.36
+        }
+      },
+      "winning_years": "4/5"
+    },
+    {
+      "label": "300_U9BTCK2_2Slot_RunUnl_R1.0",
+      "capital": 300.0,
+      "slots": 2,
+      "slot2_mode": "RUNNER_UNLOCK",
+      "risk_pct": 1.0,
+      "floor_usd": 240.0,
+      "trades": 684,
+      "trades_per_week": 2.62,
+      "win_rate_pct": 39.8,
+      "end_equity": 408.02,
+      "net_pnl_usd": 108.02,
+      "return_pct": 36.01,
+      "cagr_pct": 6.34,
+      "profit_factor": 1.08,
+      "net_over_dd": 1.26,
+      "max_dd_pct": 28.53,
+      "max_dd_mtm_pct": 29.2,
+      "losing_streak": 8,
+      "fee_usd": 62.39,
+      "funding_usd": 21.88,
+      "win_months": "32/60",
+      "is_pf": 1.02,
+      "oos_pf": 1.22,
+      "oos_net_pnl": 91.46,
+      "oos_dd_pct": 11.46,
+      "floor_hit": true,
+      "floor_net_usd": -62.45,
+      "overlap2_pct": 0.85,
+      "same_side2_pct": 0.85,
+      "same_day_double_sl": 33,
+      "same_bar_double_sl": 0,
+      "risk_rejects": 1,
+      "margin_rejects": 0,
+      "per_symbol": {
+        "AVAX": {
+          "trades": 144,
+          "win_rate_pct": 44.4,
+          "net_pnl_usd": 50.81
+        },
+        "BNB": {
+          "trades": 30,
+          "win_rate_pct": 36.7,
+          "net_pnl_usd": 0.71
+        },
+        "BTC": {
+          "trades": 44,
+          "win_rate_pct": 31.8,
+          "net_pnl_usd": -29.5
+        },
+        "DOGE": {
+          "trades": 79,
+          "win_rate_pct": 48.1,
+          "net_pnl_usd": 93.6
+        },
+        "DOT": {
+          "trades": 102,
+          "win_rate_pct": 32.4,
+          "net_pnl_usd": -69.88
+        },
+        "ETH": {
+          "trades": 89,
+          "win_rate_pct": 41.6,
+          "net_pnl_usd": 32.14
+        },
+        "LINK": {
+          "trades": 37,
+          "win_rate_pct": 27.0,
+          "net_pnl_usd": -32.79
+        },
+        "SOL": {
+          "trades": 113,
+          "win_rate_pct": 43.4,
+          "net_pnl_usd": 54.18
+        },
+        "XRP": {
+          "trades": 46,
+          "win_rate_pct": 34.8,
+          "net_pnl_usd": 8.76
+        }
+      },
+      "annual": {
+        "2022": {
+          "trades": 121,
+          "net_pnl_usd": 11.09,
+          "pf": 1.05,
+          "max_dd_pct": 11.57
+        },
+        "2023": {
+          "trades": 158,
+          "net_pnl_usd": -38.99,
+          "pf": 0.85,
+          "max_dd_pct": 27.16
+        },
+        "2024": {
+          "trades": 131,
+          "net_pnl_usd": 20.76,
+          "pf": 1.09,
+          "max_dd_pct": 12.42
+        },
+        "2025": {
+          "trades": 161,
+          "net_pnl_usd": 52.52,
+          "pf": 1.17,
+          "max_dd_pct": 7.49
+        },
+        "2026": {
+          "trades": 114,
+          "net_pnl_usd": 49.68,
+          "pf": 1.22,
+          "max_dd_pct": 11.49
+        }
+      },
+      "winning_years": "4/5"
+    },
+    {
+      "label": "300_U9BTCK2_2Slot_RunUnl_R1.5",
+      "capital": 300.0,
+      "slots": 2,
+      "slot2_mode": "RUNNER_UNLOCK",
+      "risk_pct": 1.5,
+      "floor_usd": 210.0,
+      "trades": 685,
+      "trades_per_week": 2.63,
+      "win_rate_pct": 39.9,
+      "end_equity": 486.52,
+      "net_pnl_usd": 186.52,
+      "return_pct": 62.17,
+      "cagr_pct": 10.15,
+      "profit_factor": 1.09,
+      "net_over_dd": 1.55,
+      "max_dd_pct": 40.11,
+      "max_dd_mtm_pct": 40.95,
+      "losing_streak": 8,
+      "fee_usd": 97.99,
+      "funding_usd": 34.4,
+      "win_months": "32/60",
+      "is_pf": 1.03,
+      "oos_pf": 1.2,
+      "oos_net_pnl": 134.86,
+      "oos_dd_pct": 16.8,
+      "floor_hit": true,
+      "floor_net_usd": -90.91,
+      "overlap2_pct": 0.87,
+      "same_side2_pct": 0.87,
+      "same_day_double_sl": 33,
+      "same_bar_double_sl": 0,
+      "risk_rejects": 0,
+      "margin_rejects": 0,
+      "per_symbol": {
+        "AVAX": {
+          "trades": 143,
+          "win_rate_pct": 44.8,
+          "net_pnl_usd": 91.31
+        },
+        "BNB": {
+          "trades": 30,
+          "win_rate_pct": 36.7,
+          "net_pnl_usd": 4.68
+        },
+        "BTC": {
+          "trades": 44,
+          "win_rate_pct": 31.8,
+          "net_pnl_usd": -50.28
+        },
+        "DOGE": {
+          "trades": 79,
+          "win_rate_pct": 48.1,
+          "net_pnl_usd": 150.94
+        },
+        "DOT": {
+          "trades": 104,
+          "win_rate_pct": 32.7,
+          "net_pnl_usd": -106.7
+        },
+        "ETH": {
+          "trades": 89,
+          "win_rate_pct": 41.6,
+          "net_pnl_usd": 55.11
+        },
+        "LINK": {
+          "trades": 37,
+          "win_rate_pct": 27.0,
+          "net_pnl_usd": -48.46
+        },
+        "SOL": {
+          "trades": 113,
+          "win_rate_pct": 43.4,
+          "net_pnl_usd": 77.94
+        },
+        "XRP": {
+          "trades": 46,
+          "win_rate_pct": 34.8,
+          "net_pnl_usd": 11.97
+        }
+      },
+      "annual": {
+        "2022": {
+          "trades": 121,
+          "net_pnl_usd": 17.46,
+          "pf": 1.05,
+          "max_dd_pct": 17.14
+        },
+        "2023": {
+          "trades": 158,
+          "net_pnl_usd": -51.89,
+          "pf": 0.86,
+          "max_dd_pct": 38.05
+        },
+        "2024": {
+          "trades": 131,
+          "net_pnl_usd": 32.89,
+          "pf": 1.09,
+          "max_dd_pct": 17.42
+        },
+        "2025": {
+          "trades": 162,
+          "net_pnl_usd": 96.9,
+          "pf": 1.19,
+          "max_dd_pct": 11.31
+        },
+        "2026": {
+          "trades": 114,
+          "net_pnl_usd": 72.9,
+          "pf": 1.2,
+          "max_dd_pct": 16.77
+        }
+      },
+      "winning_years": "4/5"
+    },
+    {
+      "label": "300_U9BTCK2_2Slot_RunUnl_R2.0",
+      "capital": 300.0,
+      "slots": 2,
+      "slot2_mode": "RUNNER_UNLOCK",
+      "risk_pct": 2.0,
+      "floor_usd": 210.0,
+      "trades": 684,
+      "trades_per_week": 2.62,
+      "win_rate_pct": 39.6,
+      "end_equity": 504.59,
+      "net_pnl_usd": 204.59,
+      "return_pct": 68.2,
+      "cagr_pct": 10.96,
+      "profit_factor": 1.08,
+      "net_over_dd": 1.36,
+      "max_dd_pct": 50.11,
+      "max_dd_mtm_pct": 51.05,
+      "losing_streak": 8,
+      "fee_usd": 124.23,
+      "funding_usd": 43.36,
+      "win_months": "31/60",
+      "is_pf": 1.01,
+      "oos_pf": 1.18,
+      "oos_net_pnl": 175.33,
+      "oos_dd_pct": 21.48,
+      "floor_hit": true,
+      "floor_net_usd": -93.77,
+      "overlap2_pct": 0.93,
+      "same_side2_pct": 0.93,
+      "same_day_double_sl": 33,
+      "same_bar_double_sl": 0,
+      "risk_rejects": 0,
+      "margin_rejects": 0,
+      "per_symbol": {
+        "AVAX": {
+          "trades": 140,
+          "win_rate_pct": 44.3,
+          "net_pnl_usd": 114.66
+        },
+        "BNB": {
+          "trades": 30,
+          "win_rate_pct": 36.7,
+          "net_pnl_usd": 7.23
+        },
+        "BTC": {
+          "trades": 44,
+          "win_rate_pct": 31.8,
+          "net_pnl_usd": -68.55
+        },
+        "DOGE": {
+          "trades": 79,
+          "win_rate_pct": 48.1,
+          "net_pnl_usd": 187.43
+        },
+        "DOT": {
+          "trades": 104,
+          "win_rate_pct": 32.7,
+          "net_pnl_usd": -141.41
+        },
+        "ETH": {
+          "trades": 89,
+          "win_rate_pct": 41.6,
+          "net_pnl_usd": 65.77
+        },
+        "LINK": {
+          "trades": 38,
+          "win_rate_pct": 26.3,
+          "net_pnl_usd": -65.45
+        },
+        "SOL": {
+          "trades": 114,
+          "win_rate_pct": 43.0,
+          "net_pnl_usd": 90.52
+        },
+        "XRP": {
+          "trades": 46,
+          "win_rate_pct": 34.8,
+          "net_pnl_usd": 14.38
+        }
+      },
+      "annual": {
+        "2022": {
+          "trades": 121,
+          "net_pnl_usd": 14.99,
+          "pf": 1.04,
+          "max_dd_pct": 22.46
+        },
+        "2023": {
+          "trades": 157,
+          "net_pnl_usd": -82.1,
+          "pf": 0.82,
+          "max_dd_pct": 47.58
+        },
+        "2024": {
+          "trades": 131,
+          "net_pnl_usd": 33.52,
+          "pf": 1.07,
+          "max_dd_pct": 23.02
+        },
+        "2025": {
+          "trades": 162,
+          "net_pnl_usd": 136.29,
+          "pf": 1.18,
+          "max_dd_pct": 15.01
+        },
+        "2026": {
+          "trades": 114,
+          "net_pnl_usd": 95.48,
+          "pf": 1.19,
+          "max_dd_pct": 21.88
+        }
+      },
+      "winning_years": "4/5"
+    },
+    {
+      "label": "300_U9BTCK2_2Slot_OppOrBE_R1.0",
+      "capital": 300.0,
+      "slots": 2,
+      "slot2_mode": "OPPOSITE_OR_BE",
+      "risk_pct": 1.0,
+      "floor_usd": 240.0,
+      "trades": 695,
+      "trades_per_week": 2.67,
+      "win_rate_pct": 39.7,
+      "end_equity": 422.82,
+      "net_pnl_usd": 122.82,
+      "return_pct": 40.94,
+      "cagr_pct": 7.1,
+      "profit_factor": 1.09,
+      "net_over_dd": 1.57,
+      "max_dd_pct": 26.15,
+      "max_dd_mtm_pct": 26.84,
+      "losing_streak": 8,
+      "fee_usd": 66.1,
+      "funding_usd": 23.21,
+      "win_months": "32/60",
+      "is_pf": 1.04,
+      "oos_pf": 1.19,
+      "oos_net_pnl": 80.62,
+      "oos_dd_pct": 12.55,
+      "floor_hit": true,
+      "floor_net_usd": -61.5,
+      "overlap2_pct": 1.06,
+      "same_side2_pct": 0.86,
+      "same_day_double_sl": 32,
+      "same_bar_double_sl": 0,
+      "risk_rejects": 1,
+      "margin_rejects": 0,
+      "per_symbol": {
+        "AVAX": {
+          "trades": 146,
+          "win_rate_pct": 44.5,
+          "net_pnl_usd": 58.56
+        },
+        "BNB": {
+          "trades": 33,
+          "win_rate_pct": 36.4,
+          "net_pnl_usd": -1.85
+        },
+        "BTC": {
+          "trades": 45,
+          "win_rate_pct": 31.1,
+          "net_pnl_usd": -34.54
+        },
+        "DOGE": {
+          "trades": 80,
+          "win_rate_pct": 47.5,
+          "net_pnl_usd": 96.45
+        },
+        "DOT": {
+          "trades": 102,
+          "win_rate_pct": 32.4,
+          "net_pnl_usd": -72.6
+        },
+        "ETH": {
+          "trades": 90,
+          "win_rate_pct": 41.1,
+          "net_pnl_usd": 31.13
+        },
+        "LINK": {
+          "trades": 39,
+          "win_rate_pct": 30.8,
+          "net_pnl_usd": -16.59
+        },
+        "SOL": {
+          "trades": 113,
+          "win_rate_pct": 43.4,
+          "net_pnl_usd": 55.27
+        },
+        "XRP": {
+          "trades": 47,
+          "win_rate_pct": 34.0,
+          "net_pnl_usd": 7.0
+        }
+      },
+      "annual": {
+        "2022": {
+          "trades": 122,
+          "net_pnl_usd": 7.98,
+          "pf": 1.04,
+          "max_dd_pct": 11.78
+        },
+        "2023": {
+          "trades": 162,
+          "net_pnl_usd": -27.2,
+          "pf": 0.9,
+          "max_dd_pct": 23.75
+        },
+        "2024": {
+          "trades": 133,
+          "net_pnl_usd": 37.51,
+          "pf": 1.15,
+          "max_dd_pct": 11.33
+        },
+        "2025": {
+          "trades": 161,
+          "net_pnl_usd": 52.52,
+          "pf": 1.17,
+          "max_dd_pct": 7.49
+        },
+        "2026": {
+          "trades": 118,
+          "net_pnl_usd": 40.67,
+          "pf": 1.17,
+          "max_dd_pct": 12.43
+        }
+      },
+      "winning_years": "4/5"
+    }
+  ],
+  "part_c_u6_cross_check": [
+    {
+      "label": "U6K2_1Slot_R1.0",
+      "capital": 100.0,
+      "slots": 1,
+      "slot2_mode": "FREE",
+      "risk_pct": 1.0,
+      "floor_usd": 80.0,
+      "trades": 568,
+      "trades_per_week": 2.18,
+      "win_rate_pct": 39.3,
+      "end_equity": 156.35,
+      "net_pnl_usd": 56.35,
+      "return_pct": 56.35,
+      "cagr_pct": 9.35,
+      "profit_factor": 1.14,
+      "net_over_dd": 2.15,
+      "max_dd_pct": 26.22,
+      "max_dd_mtm_pct": 26.99,
+      "losing_streak": 9,
+      "fee_usd": 18.62,
+      "funding_usd": 6.51,
+      "win_months": "31/59",
+      "is_pf": 1.1,
+      "oos_pf": 1.25,
+      "oos_net_pnl": 27.28,
+      "oos_dd_pct": 7.91,
+      "floor_hit": false,
+      "floor_net_usd": 56.35,
+      "overlap2_pct": 0.0,
+      "same_side2_pct": 0.0,
+      "same_day_double_sl": 13,
+      "same_bar_double_sl": 0,
+      "risk_rejects": 48,
+      "margin_rejects": 0,
+      "per_symbol": {
+        "ADA": {
+          "trades": 99,
+          "win_rate_pct": 47.5,
+          "net_pnl_usd": 37.14
+        },
+        "AVAX": {
+          "trades": 110,
+          "win_rate_pct": 34.5,
+          "net_pnl_usd": -10.89
+        },
+        "BNB": {
+          "trades": 40,
+          "win_rate_pct": 40.0,
+          "net_pnl_usd": 3.13
+        },
+        "ETH": {
+          "trades": 123,
+          "win_rate_pct": 40.7,
+          "net_pnl_usd": 16.31
+        },
+        "LINK": {
+          "trades": 71,
+          "win_rate_pct": 33.8,
+          "net_pnl_usd": 6.16
+        },
+        "SOL": {
+          "trades": 125,
+          "win_rate_pct": 38.4,
+          "net_pnl_usd": 4.51
+        }
+      },
+      "annual": {
+        "2022": {
+          "trades": 111,
+          "net_pnl_usd": 7.7,
+          "pf": 1.11,
+          "max_dd_pct": 10.69
+        },
+        "2023": {
+          "trades": 126,
+          "net_pnl_usd": -14.33,
+          "pf": 0.81,
+          "max_dd_pct": 26.46
+        },
+        "2024": {
+          "trades": 110,
+          "net_pnl_usd": 23.23,
+          "pf": 1.34,
+          "max_dd_pct": 10.05
+        },
+        "2025": {
+          "trades": 127,
+          "net_pnl_usd": 10.51,
+          "pf": 1.13,
+          "max_dd_pct": 10.13
+        },
+        "2026": {
+          "trades": 94,
+          "net_pnl_usd": 18.26,
+          "pf": 1.31,
+          "max_dd_pct": 7.81
+        }
+      },
+      "winning_years": "4/5"
+    },
+    {
+      "label": "U6K2_1Slot_R2.0",
+      "capital": 100.0,
+      "slots": 1,
+      "slot2_mode": "FREE",
+      "risk_pct": 2.0,
+      "floor_usd": 65.0,
+      "trades": 578,
+      "trades_per_week": 2.22,
+      "win_rate_pct": 39.8,
+      "end_equity": 233.45,
+      "net_pnl_usd": 133.45,
+      "return_pct": 133.45,
+      "cagr_pct": 18.48,
+      "profit_factor": 1.14,
+      "net_over_dd": 2.82,
+      "max_dd_pct": 47.26,
+      "max_dd_mtm_pct": 48.15,
+      "losing_streak": 9,
+      "fee_usd": 43.75,
+      "funding_usd": 15.39,
+      "win_months": "30/59",
+      "is_pf": 1.09,
+      "oos_pf": 1.21,
+      "oos_net_pnl": 52.5,
+      "oos_dd_pct": 16.62,
+      "floor_hit": true,
+      "floor_net_usd": -36.15,
+      "overlap2_pct": 0.0,
+      "same_side2_pct": 0.0,
+      "same_day_double_sl": 13,
+      "same_bar_double_sl": 0,
+      "risk_rejects": 9,
+      "margin_rejects": 0,
+      "per_symbol": {
+        "ADA": {
+          "trades": 102,
+          "win_rate_pct": 48.0,
+          "net_pnl_usd": 98.41
+        },
+        "AVAX": {
+          "trades": 121,
+          "win_rate_pct": 36.4,
+          "net_pnl_usd": -22.73
+        },
+        "BNB": {
+          "trades": 37,
+          "win_rate_pct": 43.2,
+          "net_pnl_usd": 19.13
+        },
+        "ETH": {
+          "trades": 124,
+          "win_rate_pct": 39.5,
+          "net_pnl_usd": 30.18
+        },
+        "LINK": {
+          "trades": 71,
+          "win_rate_pct": 33.8,
+          "net_pnl_usd": 8.32
+        },
+        "SOL": {
+          "trades": 123,
+          "win_rate_pct": 39.0,
+          "net_pnl_usd": 0.12
+        }
+      },
+      "annual": {
+        "2022": {
+          "trades": 115,
+          "net_pnl_usd": 18.85,
+          "pf": 1.13,
+          "max_dd_pct": 22.45
+        },
+        "2023": {
+          "trades": 127,
+          "net_pnl_usd": -24.57,
+          "pf": 0.82,
+          "max_dd_pct": 47.62
+        },
+        "2024": {
+          "trades": 111,
+          "net_pnl_usd": 40.03,
+          "pf": 1.25,
+          "max_dd_pct": 19.44
+        },
+        "2025": {
+          "trades": 131,
+          "net_pnl_usd": 22.37,
+          "pf": 1.12,
+          "max_dd_pct": 19.52
+        },
+        "2026": {
+          "trades": 93,
+          "net_pnl_usd": 40.34,
+          "pf": 1.3,
+          "max_dd_pct": 15.49
+        }
+      },
+      "winning_years": "4/5"
+    },
+    {
+      "label": "U6K2_2Slot_Free_R1.0",
+      "capital": 100.0,
+      "slots": 2,
+      "slot2_mode": "FREE",
+      "risk_pct": 1.0,
+      "floor_usd": 80.0,
+      "trades": 750,
+      "trades_per_week": 2.88,
+      "win_rate_pct": 37.9,
+      "end_equity": 128.29,
+      "net_pnl_usd": 28.29,
+      "return_pct": 28.29,
+      "cagr_pct": 5.11,
+      "profit_factor": 1.05,
+      "net_over_dd": 1.01,
+      "max_dd_pct": 27.89,
+      "max_dd_mtm_pct": 28.66,
+      "losing_streak": 11,
+      "fee_usd": 23.73,
+      "funding_usd": 8.3,
+      "win_months": "30/59",
+      "is_pf": 1.04,
+      "oos_pf": 1.09,
+      "oos_net_pnl": 14.13,
+      "oos_dd_pct": 14.4,
+      "floor_hit": false,
+      "floor_net_usd": 28.29,
+      "overlap2_pct": 6.5,
+      "same_side2_pct": 6.36,
+      "same_day_double_sl": 65,
+      "same_bar_double_sl": 23,
+      "risk_rejects": 84,
+      "margin_rejects": 0,
+      "per_symbol": {
+        "ADA": {
+          "trades": 143,
+          "win_rate_pct": 46.2,
+          "net_pnl_usd": 34.16
+        },
+        "AVAX": {
+          "trades": 157,
+          "win_rate_pct": 33.8,
+          "net_pnl_usd": -9.93
+        },
+        "BNB": {
+          "trades": 52,
+          "win_rate_pct": 42.3,
+          "net_pnl_usd": 5.08
+        },
+        "ETH": {
+          "trades": 142,
+          "win_rate_pct": 38.0,
+          "net_pnl_usd": 4.5
+        },
+        "LINK": {
+          "trades": 104,
+          "win_rate_pct": 33.7,
+          "net_pnl_usd": 4.34
+        },
+        "SOL": {
+          "trades": 152,
+          "win_rate_pct": 35.5,
+          "net_pnl_usd": -9.85
+        }
+      },
+      "annual": {
+        "2022": {
+          "trades": 143,
+          "net_pnl_usd": 11.34,
+          "pf": 1.13,
+          "max_dd_pct": 12.87
+        },
+        "2023": {
+          "trades": 156,
+          "net_pnl_usd": -16.01,
+          "pf": 0.83,
+          "max_dd_pct": 26.6
+        },
+        "2024": {
+          "trades": 148,
+          "net_pnl_usd": 20.57,
+          "pf": 1.21,
+          "max_dd_pct": 11.0
+        },
+        "2025": {
+          "trades": 166,
+          "net_pnl_usd": 0.67,
+          "pf": 1.01,
+          "max_dd_pct": 14.32
+        },
+        "2026": {
+          "trades": 131,
+          "net_pnl_usd": 10.09,
+          "pf": 1.11,
+          "max_dd_pct": 14.36
+        }
+      },
+      "winning_years": "4/5"
+    },
+    {
+      "label": "U6K2_2Slot_Split_R0.5",
+      "capital": 100.0,
+      "slots": 2,
+      "slot2_mode": "FREE",
+      "risk_pct": 0.5,
+      "floor_usd": 80.0,
+      "trades": 580,
+      "trades_per_week": 2.22,
+      "win_rate_pct": 38.8,
+      "end_equity": 116.37,
+      "net_pnl_usd": 16.37,
+      "return_pct": 16.37,
+      "cagr_pct": 3.08,
+      "profit_factor": 1.08,
+      "net_over_dd": 1.54,
+      "max_dd_pct": 10.62,
+      "max_dd_mtm_pct": 11.08,
+      "losing_streak": 11,
+      "fee_usd": 9.99,
+      "funding_usd": 3.42,
+      "win_months": "27/58",
+      "is_pf": 1.08,
+      "oos_pf": 1.11,
+      "oos_net_pnl": 6.75,
+      "oos_dd_pct": 5.63,
+      "floor_hit": false,
+      "floor_net_usd": 16.37,
+      "overlap2_pct": 4.37,
+      "same_side2_pct": 4.24,
+      "same_day_double_sl": 45,
+      "same_bar_double_sl": 13,
+      "risk_rejects": 629,
+      "margin_rejects": 0,
+      "per_symbol": {
+        "ADA": {
+          "trades": 128,
+          "win_rate_pct": 46.1,
+          "net_pnl_usd": 14.31
+        },
+        "AVAX": {
+          "trades": 109,
+          "win_rate_pct": 35.8,
+          "net_pnl_usd": -3.86
+        },
+        "BNB": {
+          "trades": 52,
+          "win_rate_pct": 38.5,
+          "net_pnl_usd": -0.12
+        },
+        "ETH": {
+          "trades": 115,
+          "win_rate_pct": 39.1,
+          "net_pnl_usd": 4.97
+        },
+        "LINK": {
+          "trades": 60,
+          "win_rate_pct": 38.3,
+          "net_pnl_usd": 5.87
+        },
+        "SOL": {
+          "trades": 116,
+          "win_rate_pct": 33.6,
+          "net_pnl_usd": -4.8
+        }
+      },
+      "annual": {
+        "2022": {
+          "trades": 92,
+          "net_pnl_usd": 8.04,
+          "pf": 1.3,
+          "max_dd_pct": 5.41
+        },
+        "2023": {
+          "trades": 129,
+          "net_pnl_usd": -3.35,
+          "pf": 0.92,
+          "max_dd_pct": 10.93
+        },
+        "2024": {
+          "trades": 94,
+          "net_pnl_usd": 8.0,
+          "pf": 1.28,
+          "max_dd_pct": 4.25
+        },
+        "2025": {
+          "trades": 124,
+          "net_pnl_usd": 2.18,
+          "pf": 1.06,
+          "max_dd_pct": 5.44
+        },
+        "2026": {
+          "trades": 113,
+          "net_pnl_usd": 1.25,
+          "pf": 1.03,
+          "max_dd_pct": 5.49
+        }
+      },
+      "winning_years": "4/5"
+    },
+    {
+      "label": "U6K2_2Slot_RunUnl_R1.0",
+      "capital": 100.0,
+      "slots": 2,
+      "slot2_mode": "RUNNER_UNLOCK",
+      "risk_pct": 1.0,
+      "floor_usd": 80.0,
+      "trades": 609,
+      "trades_per_week": 2.34,
+      "win_rate_pct": 38.6,
+      "end_equity": 154.82,
+      "net_pnl_usd": 54.82,
+      "return_pct": 54.82,
+      "cagr_pct": 9.14,
+      "profit_factor": 1.14,
+      "net_over_dd": 2.27,
+      "max_dd_pct": 24.19,
+      "max_dd_mtm_pct": 24.97,
+      "losing_streak": 9,
+      "fee_usd": 19.23,
+      "funding_usd": 6.63,
+      "win_months": "34/59",
+      "is_pf": 1.05,
+      "oos_pf": 1.3,
+      "oos_net_pnl": 35.36,
+      "oos_dd_pct": 7.86,
+      "floor_hit": true,
+      "floor_net_usd": -20.8,
+      "overlap2_pct": 1.07,
+      "same_side2_pct": 1.02,
+      "same_day_double_sl": 13,
+      "same_bar_double_sl": 0,
+      "risk_rejects": 56,
+      "margin_rejects": 0,
+      "per_symbol": {
+        "ADA": {
+          "trades": 108,
+          "win_rate_pct": 48.1,
+          "net_pnl_usd": 39.28
+        },
+        "AVAX": {
+          "trades": 120,
+          "win_rate_pct": 34.2,
+          "net_pnl_usd": -4.73
+        },
+        "BNB": {
+          "trades": 43,
+          "win_rate_pct": 41.9,
+          "net_pnl_usd": 5.65
+        },
+        "ETH": {
+          "trades": 132,
+          "win_rate_pct": 37.9,
+          "net_pnl_usd": 4.28
+        },
+        "LINK": {
+          "trades": 77,
+          "win_rate_pct": 31.2,
+          "net_pnl_usd": -1.19
+        },
+        "SOL": {
+          "trades": 129,
+          "win_rate_pct": 38.8,
+          "net_pnl_usd": 11.52
+        }
+      },
+      "annual": {
+        "2022": {
+          "trades": 117,
+          "net_pnl_usd": 0.3,
+          "pf": 1.0,
+          "max_dd_pct": 13.64
+        },
+        "2023": {
+          "trades": 138,
+          "net_pnl_usd": -5.8,
+          "pf": 0.93,
+          "max_dd_pct": 24.19
+        },
+        "2024": {
+          "trades": 119,
+          "net_pnl_usd": 12.83,
+          "pf": 1.17,
+          "max_dd_pct": 10.06
+        },
+        "2025": {
+          "trades": 135,
+          "net_pnl_usd": 13.98,
+          "pf": 1.17,
+          "max_dd_pct": 10.1
+        },
+        "2026": {
+          "trades": 100,
+          "net_pnl_usd": 20.66,
+          "pf": 1.32,
+          "max_dd_pct": 7.77
+        }
+      },
+      "winning_years": "4/5"
+    },
+    {
+      "label": "U6K2_2Slot_OppOrBE_R1.0",
+      "capital": 100.0,
+      "slots": 2,
+      "slot2_mode": "OPPOSITE_OR_BE",
+      "risk_pct": 1.0,
+      "floor_usd": 80.0,
+      "trades": 611,
+      "trades_per_week": 2.34,
+      "win_rate_pct": 38.5,
+      "end_equity": 146.33,
+      "net_pnl_usd": 46.33,
+      "return_pct": 46.33,
+      "cagr_pct": 7.91,
+      "profit_factor": 1.12,
+      "net_over_dd": 1.85,
+      "max_dd_pct": 25.03,
+      "max_dd_mtm_pct": 25.8,
+      "losing_streak": 9,
+      "fee_usd": 18.65,
+      "funding_usd": 6.41,
+      "win_months": "32/59",
+      "is_pf": 1.03,
+      "oos_pf": 1.31,
+      "oos_net_pnl": 37.37,
+      "oos_dd_pct": 7.81,
+      "floor_hit": true,
+      "floor_net_usd": -20.84,
+      "overlap2_pct": 1.14,
+      "same_side2_pct": 1.0,
+      "same_day_double_sl": 14,
+      "same_bar_double_sl": 0,
+      "risk_rejects": 61,
+      "margin_rejects": 0,
+      "per_symbol": {
+        "ADA": {
+          "trades": 109,
+          "win_rate_pct": 48.6,
+          "net_pnl_usd": 39.4
+        },
+        "AVAX": {
+          "trades": 120,
+          "win_rate_pct": 33.3,
+          "net_pnl_usd": -9.05
+        },
+        "BNB": {
+          "trades": 44,
+          "win_rate_pct": 40.9,
+          "net_pnl_usd": 3.76
+        },
+        "ETH": {
+          "trades": 132,
+          "win_rate_pct": 37.9,
+          "net_pnl_usd": 4.04
+        },
+        "LINK": {
+          "trades": 78,
+          "win_rate_pct": 32.1,
+          "net_pnl_usd": -0.28
+        },
+        "SOL": {
+          "trades": 128,
+          "win_rate_pct": 38.3,
+          "net_pnl_usd": 8.45
+        }
+      },
+      "annual": {
+        "2022": {
+          "trades": 117,
+          "net_pnl_usd": 0.3,
+          "pf": 1.0,
+          "max_dd_pct": 13.64
+        },
+        "2023": {
+          "trades": 139,
+          "net_pnl_usd": -8.97,
+          "pf": 0.9,
+          "max_dd_pct": 25.03
+        },
+        "2024": {
+          "trades": 119,
+          "net_pnl_usd": 12.79,
+          "pf": 1.17,
+          "max_dd_pct": 10.06
+        },
+        "2025": {
+          "trades": 136,
+          "net_pnl_usd": 16.11,
+          "pf": 1.2,
+          "max_dd_pct": 10.1
+        },
+        "2026": {
+          "trades": 100,
+          "net_pnl_usd": 20.66,
+          "pf": 1.32,
+          "max_dd_pct": 7.77
+        }
+      },
+      "winning_years": "4/5"
+    },
+    {
+      "label": "U6K3_1Slot_R1.0",
+      "capital": 100.0,
+      "slots": 1,
+      "slot2_mode": "FREE",
+      "risk_pct": 1.0,
+      "floor_usd": 80.0,
+      "trades": 634,
+      "trades_per_week": 2.43,
+      "win_rate_pct": 39.4,
+      "end_equity": 164.5,
+      "net_pnl_usd": 64.5,
+      "return_pct": 64.5,
+      "cagr_pct": 10.47,
+      "profit_factor": 1.14,
+      "net_over_dd": 3.07,
+      "max_dd_pct": 21.04,
+      "max_dd_mtm_pct": 21.87,
+      "losing_streak": 11,
+      "fee_usd": 20.99,
+      "funding_usd": 7.58,
+      "win_months": "31/59",
+      "is_pf": 1.08,
+      "oos_pf": 1.26,
+      "oos_net_pnl": 32.67,
+      "oos_dd_pct": 11.14,
+      "floor_hit": false,
+      "floor_net_usd": 64.5,
+      "overlap2_pct": 0.0,
+      "same_side2_pct": 0.0,
+      "same_day_double_sl": 22,
+      "same_bar_double_sl": 0,
+      "risk_rejects": 51,
+      "margin_rejects": 0,
+      "per_symbol": {
+        "ADA": {
+          "trades": 111,
+          "win_rate_pct": 46.8,
+          "net_pnl_usd": 46.61
+        },
+        "AVAX": {
+          "trades": 104,
+          "win_rate_pct": 35.6,
+          "net_pnl_usd": -10.52
+        },
+        "BNB": {
+          "trades": 46,
+          "win_rate_pct": 43.5,
+          "net_pnl_usd": 10.33
+        },
+        "ETH": {
+          "trades": 146,
+          "win_rate_pct": 39.7,
+          "net_pnl_usd": 9.35
+        },
+        "LINK": {
+          "trades": 87,
+          "win_rate_pct": 31.0,
+          "net_pnl_usd": -7.49
+        },
+        "SOL": {
+          "trades": 140,
+          "win_rate_pct": 40.0,
+          "net_pnl_usd": 16.21
+        }
+      },
+      "annual": {
+        "2022": {
+          "trades": 114,
+          "net_pnl_usd": 3.77,
+          "pf": 1.05,
+          "max_dd_pct": 10.88
+        },
+        "2023": {
+          "trades": 152,
+          "net_pnl_usd": -11.13,
+          "pf": 0.88,
+          "max_dd_pct": 22.15
+        },
+        "2024": {
+          "trades": 127,
+          "net_pnl_usd": 18.39,
+          "pf": 1.23,
+          "max_dd_pct": 9.87
+        },
+        "2025": {
+          "trades": 135,
+          "net_pnl_usd": 15.95,
+          "pf": 1.18,
+          "max_dd_pct": 9.97
+        },
+        "2026": {
+          "trades": 110,
+          "net_pnl_usd": 20.7,
+          "pf": 1.29,
+          "max_dd_pct": 10.97
+        }
+      },
+      "winning_years": "4/5"
+    },
+    {
+      "label": "U6K3_2Slot_Free_R1.0",
+      "capital": 100.0,
+      "slots": 2,
+      "slot2_mode": "FREE",
+      "risk_pct": 1.0,
+      "floor_usd": 80.0,
+      "trades": 910,
+      "trades_per_week": 3.49,
+      "win_rate_pct": 39.8,
+      "end_equity": 198.09,
+      "net_pnl_usd": 98.09,
+      "return_pct": 98.09,
+      "cagr_pct": 14.65,
+      "profit_factor": 1.12,
+      "net_over_dd": 3.98,
+      "max_dd_pct": 24.66,
+      "max_dd_mtm_pct": 25.11,
+      "losing_streak": 13,
+      "fee_usd": 37.08,
+      "funding_usd": 13.19,
+      "win_months": "35/59",
+      "is_pf": 1.1,
+      "oos_pf": 1.16,
+      "oos_net_pnl": 34.07,
+      "oos_dd_pct": 22.87,
+      "floor_hit": false,
+      "floor_net_usd": 98.09,
+      "overlap2_pct": 10.54,
+      "same_side2_pct": 10.35,
+      "same_day_double_sl": 107,
+      "same_bar_double_sl": 41,
+      "risk_rejects": 65,
+      "margin_rejects": 0,
+      "per_symbol": {
+        "ADA": {
+          "trades": 179,
+          "win_rate_pct": 45.8,
+          "net_pnl_usd": 62.0
+        },
+        "AVAX": {
+          "trades": 162,
+          "win_rate_pct": 40.7,
+          "net_pnl_usd": 17.86
+        },
+        "BNB": {
+          "trades": 74,
+          "win_rate_pct": 44.6,
+          "net_pnl_usd": 20.57
+        },
+        "ETH": {
+          "trades": 172,
+          "win_rate_pct": 37.2,
+          "net_pnl_usd": -2.14
+        },
+        "LINK": {
+          "trades": 135,
+          "win_rate_pct": 32.6,
+          "net_pnl_usd": -8.52
+        },
+        "SOL": {
+          "trades": 188,
+          "win_rate_pct": 38.8,
+          "net_pnl_usd": 8.32
+        }
+      },
+      "annual": {
+        "2022": {
+          "trades": 160,
+          "net_pnl_usd": 16.49,
+          "pf": 1.17,
+          "max_dd_pct": 14.31
+        },
+        "2023": {
+          "trades": 211,
+          "net_pnl_usd": 3.72,
+          "pf": 1.03,
+          "max_dd_pct": 24.96
+        },
+        "2024": {
+          "trades": 178,
+          "net_pnl_usd": 29.2,
+          "pf": 1.24,
+          "max_dd_pct": 9.97
+        },
+        "2025": {
+          "trades": 193,
+          "net_pnl_usd": 10.16,
+          "pf": 1.09,
+          "max_dd_pct": 17.77
+        },
+        "2026": {
+          "trades": 167,
+          "net_pnl_usd": 4.55,
+          "pf": 1.04,
+          "max_dd_pct": 22.9
+        }
+      },
+      "winning_years": "5/5"
+    },
+    {
+      "label": "U6K3_2Slot_RunUnl_R1.0",
+      "capital": 100.0,
+      "slots": 2,
+      "slot2_mode": "RUNNER_UNLOCK",
+      "risk_pct": 1.0,
+      "floor_usd": 80.0,
+      "trades": 702,
+      "trades_per_week": 2.69,
+      "win_rate_pct": 39.5,
+      "end_equity": 164.12,
+      "net_pnl_usd": 64.12,
+      "return_pct": 64.12,
+      "cagr_pct": 10.42,
+      "profit_factor": 1.13,
+      "net_over_dd": 2.82,
+      "max_dd_pct": 22.76,
+      "max_dd_mtm_pct": 23.57,
+      "losing_streak": 11,
+      "fee_usd": 24.12,
+      "funding_usd": 8.37,
+      "win_months": "35/59",
+      "is_pf": 1.07,
+      "oos_pf": 1.25,
+      "oos_net_pnl": 37.53,
+      "oos_dd_pct": 12.84,
+      "floor_hit": false,
+      "floor_net_usd": 64.12,
+      "overlap2_pct": 1.54,
+      "same_side2_pct": 1.5,
+      "same_day_double_sl": 25,
+      "same_bar_double_sl": 0,
+      "risk_rejects": 54,
+      "margin_rejects": 0,
+      "per_symbol": {
+        "ADA": {
+          "trades": 126,
+          "win_rate_pct": 47.6,
+          "net_pnl_usd": 50.86
+        },
+        "AVAX": {
+          "trades": 120,
+          "win_rate_pct": 36.7,
+          "net_pnl_usd": -7.56
+        },
+        "BNB": {
+          "trades": 48,
+          "win_rate_pct": 45.8,
+          "net_pnl_usd": 14.47
+        },
+        "ETH": {
+          "trades": 158,
+          "win_rate_pct": 36.1,
+          "net_pnl_usd": -11.1
+        },
+        "LINK": {
+          "trades": 100,
+          "win_rate_pct": 34.0,
+          "net_pnl_usd": -3.03
+        },
+        "SOL": {
+          "trades": 150,
+          "win_rate_pct": 40.0,
+          "net_pnl_usd": 20.48
+        }
+      },
+      "annual": {
+        "2022": {
+          "trades": 122,
+          "net_pnl_usd": 4.83,
+          "pf": 1.06,
+          "max_dd_pct": 10.03
+        },
+        "2023": {
+          "trades": 169,
+          "net_pnl_usd": 2.04,
+          "pf": 1.02,
+          "max_dd_pct": 23.44
+        },
+        "2024": {
+          "trades": 141,
+          "net_pnl_usd": 8.93,
+          "pf": 1.1,
+          "max_dd_pct": 11.89
+        },
+        "2025": {
+          "trades": 146,
+          "net_pnl_usd": 18.74,
+          "pf": 1.2,
+          "max_dd_pct": 9.73
+        },
+        "2026": {
+          "trades": 127,
+          "net_pnl_usd": 16.99,
+          "pf": 1.21,
+          "max_dd_pct": 12.79
+        }
+      },
+      "winning_years": "5/5"
+    },
+    {
+      "label": "U6K3_300_1Slot_R1.0",
+      "capital": 300.0,
+      "slots": 1,
+      "slot2_mode": "FREE",
+      "risk_pct": 1.0,
+      "floor_usd": 240.0,
+      "trades": 639,
+      "trades_per_week": 2.45,
+      "win_rate_pct": 39.7,
+      "end_equity": 495.63,
+      "net_pnl_usd": 195.63,
+      "return_pct": 65.21,
+      "cagr_pct": 10.56,
+      "profit_factor": 1.14,
+      "net_over_dd": 2.99,
+      "max_dd_pct": 21.84,
+      "max_dd_mtm_pct": 22.67,
+      "losing_streak": 11,
+      "fee_usd": 64.03,
+      "funding_usd": 23.22,
+      "win_months": "30/59",
+      "is_pf": 1.07,
+      "oos_pf": 1.28,
+      "oos_net_pnl": 110.15,
+      "oos_dd_pct": 11.3,
+      "floor_hit": false,
+      "floor_net_usd": 195.63,
+      "overlap2_pct": 0.0,
+      "same_side2_pct": 0.0,
+      "same_day_double_sl": 25,
+      "same_bar_double_sl": 0,
+      "risk_rejects": 1,
+      "margin_rejects": 0,
+      "per_symbol": {
+        "ADA": {
+          "trades": 111,
+          "win_rate_pct": 46.8,
+          "net_pnl_usd": 142.83
+        },
+        "AVAX": {
+          "trades": 120,
+          "win_rate_pct": 37.5,
+          "net_pnl_usd": -26.55
+        },
+        "BNB": {
+          "trades": 45,
+          "win_rate_pct": 44.4,
+          "net_pnl_usd": 40.12
+        },
+        "ETH": {
+          "trades": 143,
+          "win_rate_pct": 39.9,
+          "net_pnl_usd": 22.43
+        },
+        "LINK": {
+          "trades": 83,
+          "win_rate_pct": 28.9,
+          "net_pnl_usd": -40.15
+        },
+        "SOL": {
+          "trades": 137,
+          "win_rate_pct": 40.9,
+          "net_pnl_usd": 56.95
+        }
+      },
+      "annual": {
+        "2022": {
+          "trades": 120,
+          "net_pnl_usd": 9.11,
+          "pf": 1.04,
+          "max_dd_pct": 10.42
+        },
+        "2023": {
+          "trades": 155,
+          "net_pnl_usd": -26.08,
+          "pf": 0.91,
+          "max_dd_pct": 22.05
+        },
+        "2024": {
+          "trades": 125,
+          "net_pnl_usd": 38.74,
+          "pf": 1.16,
+          "max_dd_pct": 10.1
+        },
+        "2025": {
+          "trades": 134,
+          "net_pnl_usd": 72.33,
+          "pf": 1.26,
+          "max_dd_pct": 9.06
+        },
+        "2026": {
+          "trades": 110,
+          "net_pnl_usd": 61.98,
+          "pf": 1.29,
+          "max_dd_pct": 11.26
+        }
+      },
+      "winning_years": "4/5"
+    },
+    {
+      "label": "U6K3_300_2Slot_Free_R1.0",
+      "capital": 300.0,
+      "slots": 2,
+      "slot2_mode": "FREE",
+      "risk_pct": 1.0,
+      "floor_usd": 240.0,
+      "trades": 915,
+      "trades_per_week": 3.51,
+      "win_rate_pct": 40.2,
+      "end_equity": 656.56,
+      "net_pnl_usd": 356.56,
+      "return_pct": 118.85,
+      "cagr_pct": 16.96,
+      "profit_factor": 1.14,
+      "net_over_dd": 4.75,
+      "max_dd_pct": 25.02,
+      "max_dd_mtm_pct": 25.47,
+      "losing_streak": 13,
+      "fee_usd": 120.0,
+      "funding_usd": 43.18,
+      "win_months": "34/59",
+      "is_pf": 1.11,
+      "oos_pf": 1.19,
+      "oos_net_pnl": 120.83,
+      "oos_dd_pct": 22.95,
+      "floor_hit": false,
+      "floor_net_usd": 356.56,
+      "overlap2_pct": 11.11,
+      "same_side2_pct": 10.92,
+      "same_day_double_sl": 105,
+      "same_bar_double_sl": 40,
+      "risk_rejects": 4,
+      "margin_rejects": 0,
+      "per_symbol": {
+        "ADA": {
+          "trades": 173,
+          "win_rate_pct": 46.2,
+          "net_pnl_usd": 201.57
+        },
+        "AVAX": {
+          "trades": 181,
+          "win_rate_pct": 41.4,
+          "net_pnl_usd": 70.1
+        },
+        "BNB": {
+          "trades": 73,
+          "win_rate_pct": 45.2,
+          "net_pnl_usd": 80.99
+        },
+        "ETH": {
+          "trades": 174,
+          "win_rate_pct": 37.9,
+          "net_pnl_usd": -0.76
+        },
+        "LINK": {
+          "trades": 132,
+          "win_rate_pct": 31.8,
+          "net_pnl_usd": -41.15
+        },
+        "SOL": {
+          "trades": 182,
+          "win_rate_pct": 39.6,
+          "net_pnl_usd": 45.81
+        }
+      },
+      "annual": {
+        "2022": {
+          "trades": 166,
+          "net_pnl_usd": 73.85,
+          "pf": 1.24,
+          "max_dd_pct": 14.21
+        },
+        "2023": {
+          "trades": 222,
+          "net_pnl_usd": -11.56,
+          "pf": 0.97,
+          "max_dd_pct": 24.97
+        },
+        "2024": {
+          "trades": 176,
+          "net_pnl_usd": 83.76,
+          "pf": 1.23,
+          "max_dd_pct": 9.57
+        },
+        "2025": {
+          "trades": 191,
+          "net_pnl_usd": 70.88,
+          "pf": 1.19,
+          "max_dd_pct": 16.21
+        },
+        "2026": {
+          "trades": 165,
+          "net_pnl_usd": 17.2,
+          "pf": 1.05,
+          "max_dd_pct": 22.93
+        }
+      },
+      "winning_years": "4/5"
+    },
+    {
+      "label": "U6K3_300_2Slot_RunUnl_R1.0",
+      "capital": 300.0,
+      "slots": 2,
+      "slot2_mode": "RUNNER_UNLOCK",
+      "risk_pct": 1.0,
+      "floor_usd": 240.0,
+      "trades": 712,
+      "trades_per_week": 2.73,
+      "win_rate_pct": 39.7,
+      "end_equity": 517.65,
+      "net_pnl_usd": 217.65,
+      "return_pct": 72.55,
+      "cagr_pct": 11.53,
+      "profit_factor": 1.14,
+      "net_over_dd": 3.31,
+      "max_dd_pct": 21.93,
+      "max_dd_mtm_pct": 22.75,
+      "losing_streak": 11,
+      "fee_usd": 73.8,
+      "funding_usd": 25.5,
+      "win_months": "34/59",
+      "is_pf": 1.07,
+      "oos_pf": 1.26,
+      "oos_net_pnl": 119.46,
+      "oos_dd_pct": 13.0,
+      "floor_hit": false,
+      "floor_net_usd": 217.65,
+      "overlap2_pct": 1.64,
+      "same_side2_pct": 1.59,
+      "same_day_double_sl": 29,
+      "same_bar_double_sl": 0,
+      "risk_rejects": 1,
+      "margin_rejects": 0,
+      "per_symbol": {
+        "ADA": {
+          "trades": 125,
+          "win_rate_pct": 48.8,
+          "net_pnl_usd": 170.84
+        },
+        "AVAX": {
+          "trades": 142,
+          "win_rate_pct": 39.4,
+          "net_pnl_usd": 8.79
+        },
+        "BNB": {
+          "trades": 46,
+          "win_rate_pct": 45.7,
+          "net_pnl_usd": 49.53
+        },
+        "ETH": {
+          "trades": 161,
+          "win_rate_pct": 35.4,
+          "net_pnl_usd": -43.69
+        },
+        "LINK": {
+          "trades": 91,
+          "win_rate_pct": 31.9,
+          "net_pnl_usd": -29.44
+        },
+        "SOL": {
+          "trades": 147,
+          "win_rate_pct": 40.1,
+          "net_pnl_usd": 61.64
+        }
+      },
+      "annual": {
+        "2022": {
+          "trades": 125,
+          "net_pnl_usd": -6.74,
+          "pf": 0.97,
+          "max_dd_pct": 11.55
+        },
+        "2023": {
+          "trades": 173,
+          "net_pnl_usd": 21.86,
+          "pf": 1.07,
+          "max_dd_pct": 21.82
+        },
+        "2024": {
+          "trades": 138,
+          "net_pnl_usd": 18.13,
+          "pf": 1.07,
+          "max_dd_pct": 11.07
+        },
+        "2025": {
+          "trades": 152,
+          "net_pnl_usd": 74.23,
+          "pf": 1.24,
+          "max_dd_pct": 9.96
+        },
+        "2026": {
+          "trades": 127,
+          "net_pnl_usd": 54.28,
+          "pf": 1.21,
+          "max_dd_pct": 13.04
+        }
+      },
+      "winning_years": "4/5"
+    }
+  ],
+  "runtime_sec": 70.96
+}

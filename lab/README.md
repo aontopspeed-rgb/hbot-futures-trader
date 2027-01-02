@@ -10,7 +10,8 @@
 - `macro_calendar.py` — ดึงและแคชปฏิทินข่าวแดงสหรัฐฯ ทางการ `2022–2026` จาก `federalreserve.gov` (`FOMC: 40`) และ `bls.gov` (`CPI: 59`, `NFP: 59`)
 - `exp011_symbol_cooldown_macro_blackout.py` — สคริปต์วิจัย `EXP-011` พร้อม `LabFastBacktester` (ตรวจ `EXACT_MATCH` กับ `WalkForwardBacktester` 100%) ทดสอบ Per-Symbol Cooldown, Macro Calendar Blackout, และ Stress Test `Risk 1.0%/1.5%/2.0%`
 - `exp012_tradfi_study.py` — สคริปต์วิจัย `EXP-012` ทดสอบ Binance `TradFi` Perpetuals (`TRADIFI_PERPETUAL` 10 สัญญา), Weekend/US Session Guards (`G0/G1/G2`), และพอร์ตผสม `Crypto + TradFi`
-- `results/` — คลังผลเทสสรุปถาวรและปฏิทินทางการที่นำขึ้น Git (`exp009_summary.json`, `exp010_summary.json`, `exp011_summary.json`, `exp012_tradfi_summary.json`, `us_macro_calendar_2022_2026.json`) เพื่อแชร์ครบข้าม Mac Local ↔ Cloud
+- `exp014_multislot_study.py` — สคริปต์วิจัย `EXP-014` (`MultiSlotFastBacktester` ตรวจ `EXACT_MATCH` กับ `WalkForwardBacktester` 100%) ทดสอบ `1-Slot` vs `2-Slot` (`FREE`, `RUNNER_UNLOCK`, `OPPOSITE_OR_BE`) และ Stage 2 `$300` (`U8_NoADA` vs `+BTC`) บน `5Y fapi`
+- `results/` — คลังผลเทสสรุปถาวรและปฏิทินทางการที่นำขึ้น Git (`exp009_summary.json`, `exp010_summary.json`, `exp011_summary.json`, `exp012_tradfi_summary.json`, `exp014_multislot_summary.json`, `us_macro_calendar_2022_2026.json`) เพื่อแชร์ครบข้าม Mac Local ↔ Cloud
 
 ## วิธีใช้งาน (Mac Local หรือ Cloud)
 
@@ -37,6 +38,9 @@ PYTHONUNBUFFERED=1 bot/.venv/bin/python -m lab.exp011_symbol_cooldown_macro_blac
 
 # รัน EXP-012 ทดสอบ TradFi Perpetuals 10 สัญญา + Hybrid Crypto/TradFi
 PYTHONUNBUFFERED=1 bot/.venv/bin/python -m lab.exp012_tradfi_study
+
+# รัน EXP-014 ทดสอบ Multi-Slot (1-Slot vs 2-Slot) และ Stage 2 $300 (+BTC)
+PYTHONUNBUFFERED=1 bot/.venv/bin/python -m lab.exp014_multislot_study
 ```
 
 > **หมายเหตุ:** ไฟล์แคชเก็บไว้ใน `bot/data/cache/` และผลลัพธ์ JSON ดิบเก็บใน `lab/output/` (ทั้งคู่ถูก `.gitignore`) ส่วนผลสรุปถาวรและปฏิทินทางการเก็บใน `lab/results/` (ขึ้น Git เพื่อให้ทั้ง Mac Local และ Cloud ใช้งานร่วมกันได้) — หลังจบการทดลองแต่ละรอบให้สรุปผลลง [EXPERIMENTS.md](../EXPERIMENTS.md) เสมอ
