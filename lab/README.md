@@ -15,7 +15,11 @@
 - `exp016_r20_live_stress_and_usdc.py` — สคริปต์วิจัย `EXP-016` รัน 5,000-run Monte Carlo Bootstrap (`R1.0%–2.5%`, `$100/$300`), Execution Friction Shocks (NoBNB, Slip `3–8 bps`, `GTX` Penetration & Random Miss), และเทียบสเปกสด `USDC-M` vs `USDT-M` (`U7_USDC` vs `U8_USDT`)
 - `exp017_usdc_live_microstructure_and_real_klines.py` — สคริปต์วิจัย `EXP-017` ดึง Orderbook Depth สด, Funding จริง `500` รอบ และกราฟ **`USDC-M` จริง `2.63` ปี (`2024-05 → 2027-01`)** เทียบกับ `USDT` ทั้งแบบ LiveSlip และ NoPromoFee
 - `exp018_exit_ratio0_stress_study.py` — สคริปต์วิจัย `EXP-018` ผ่าตัดทดสอบ **`TP1 Ratio 0%` (`BE + 100% Trail`)** vs **`45%`** ข้าม `15` ชุด (`U8/U7_USDC/U6/U12/REAL_USDC`), Jackknife `Ex-Top-5`, Round-Trip Pain, BE-Trigger Plateau, Friction Shocks และ Monte Carlo 5,000 รอบ
-- `results/` — คลังผลเทสสรุปถาวรและปฏิทินทางการที่นำขึ้น Git (`exp009_summary.json`, `exp010_summary.json`, `exp011_summary.json`, `exp012_tradfi_summary.json`, `exp014_multislot_summary.json`, `exp015_summary.json`, `exp016_summary.json`, `exp017_usdc_real_summary.json`, `exp018_exit_ratio0_summary.json`, `us_macro_calendar_2022_2026.json`) เพื่อแชร์ครบข้าม Mac Local ↔ Cloud
+- `exp019_drawdown_risk_throttle.py` — สคริปต์วิจัย `EXP-019` ทดสอบระบบลดไซส์กัน DD (`DD10/12 Half`, `Gradual`, `Streak2 Half`, `VolTarget`, `EqSMA20`) vs `Flat Risk` ข้าม `6` ชุด (`5Y fapi`)
+- `exp020_real_5y_funding_study.py` — สคริปต์วิจัย `EXP-020` ดึงและจำลอง **Funding Rate จริง 5 ปี (`44,043` รอบ `8h`)** แยกฝั่งจ่าย/รับ (`LONG` vs `SHORT`) + ตัวกรองตลาด Crowded (`1.5–8.0 bps`)
+- `exp021_ranking_btc_regime_hygiene.py` — สคริปต์วิจัย `EXP-021` เทียบ `6` สูตรจัดอันดับ `Top-2`, ตัวช่วยอ่านทิศ `BTC` (`DirAlign / NoDeadChop / PanicHalf`), Post-SL Same-Symbol Cooldown (`4h–12h`) และสถิติราย Session `24/7`
+- `CARBON_REVIEW_PACKAGE.md` — **แฟ้มสรุปรวมงานวิจัย `EXP-001`–`EXP-021` สำหรับส่งให้ `Gemini Carbon (High)` ทำ Adversarial Review & `AUDIT-002`** ก่อนขึ้น Stage 1 (`$100`)
+- `results/` — คลังผลเทสสรุปถาวรและปฏิทินทางการที่นำขึ้น Git (`exp009_summary.json`, `exp010_summary.json`, `exp011_summary.json`, `exp012_tradfi_summary.json`, `exp014_multislot_summary.json`, `exp015_summary.json`, `exp016_summary.json`, `exp017_usdc_real_summary.json`, `exp018_exit_ratio0_summary.json`, `exp019_risk_throttle_summary.json`, `exp020_real_funding_summary.json`, `exp021_ranking_btc_hygiene_summary.json`, `us_macro_calendar_2022_2026.json`) เพื่อแชร์ครบข้าม Mac Local ↔ Cloud
 
 ## วิธีใช้งาน (Mac Local หรือ Cloud)
 
@@ -57,6 +61,15 @@ PYTHONUNBUFFERED=1 bot/.venv/bin/python -m lab.exp017_usdc_live_microstructure_a
 
 # รัน EXP-018 ผ่าตัดทดสอบ TP1 Ratio 0% (BE+100% Trail) vs Live 45%
 PYTHONUNBUFFERED=1 bot/.venv/bin/python -m lab.exp018_exit_ratio0_stress_study
+
+# รัน EXP-019 ทดสอบ Anti-DD Risk Throttling & Volatility Targeting
+PYTHONUNBUFFERED=1 bot/.venv/bin/python -m lab.exp019_drawdown_risk_throttle
+
+# รัน EXP-020 ทดสอบ Funding Rate จริง 5 ปี (44,043 รอบ) & Crowded Filter
+PYTHONUNBUFFERED=1 bot/.venv/bin/python -m lab.exp020_real_5y_funding_study
+
+# รัน EXP-021 ทดสอบสูตรจัดอันดับ Top-2, BTC Weathervane & Signal Hygiene
+PYTHONUNBUFFERED=1 bot/.venv/bin/python -m lab.exp021_ranking_btc_regime_hygiene
 ```
 
 > **หมายเหตุ:** ไฟล์แคชเก็บไว้ใน `bot/data/cache/` และผลลัพธ์ JSON ดิบเก็บใน `lab/output/` (ทั้งคู่ถูก `.gitignore`) ส่วนผลสรุปถาวรและปฏิทินทางการเก็บใน `lab/results/` (ขึ้น Git เพื่อให้ทั้ง Mac Local และ Cloud ใช้งานร่วมกันได้) — หลังจบการทดลองแต่ละรอบให้สรุปผลลง [EXPERIMENTS.md](../EXPERIMENTS.md) เสมอ

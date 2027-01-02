@@ -28,6 +28,9 @@
 | **`EXP-016`** | 2027-01-02 | Live Stress Test (`R1.0%–2.5%` Monte Carlo 5,000 รอบ), Friction Shocks & Live Binance `USDC-M` Specs (`5Y fapi`) | รอดทุก Friction Shock (แม้ Slip `8 bps`) \| **`R2.5%` ไม่คุ้ม** (`P95 DD 45.4%`) \| **`U7_USDC R1.5%` (`+$216.36, PF 1.24, DD 19.6%`)** ทำกำไรเกือบเท่า `USDT R2.0%` (`+$229.67`) แต่ **`DD` ต่ำกว่าเกือบ `10%`!** | ✅ **PASS (`Cap 2.0%` + `U7_USDC` Option)** |
 | **`EXP-017`** | 2027-01-02 | Live Binance `USDC-M` Orderbook Depth, 167d Real Funding & **2.63Y REAL `USDC` Klines** (`2024-05 → 2027-01`) | Orderbook ลึกเกินพอร์ต `3x–300x` (`Imp$250 <= 2.3 bps`), Funding แทบเท่า `USDT`, ไร้ Scam-Wick \| บนกราฟ **`USDC` จริง `100%`**: **`U7_USDC R1.5% +$156.66`** (LiveSlip **`+$152.21`**, ตัดโปร `0%` Maker ยัง **`+$140.38`**) ชนะ `U8_USDT R2.0%` (`+$140.11`)! | ✅ **PASS (VERIFIED REAL `USDC-M` EDGE)** |
 | **`EXP-018`** | 2027-01-02 | Structural Exit Audit: **`TP1 Ratio 0%`** (`BE + 100% Trail`) vs **`45%`** Partial Close (`15` ชุด + Jackknife + MC 5,000) | **`Ratio 0%` ชนะ `45%` ครบ `15/15` ชุด** (รวม `U6/U12/REAL_USDC`, รอดตัด Top-5 ไม้ฟลุก, RT pain แค่ `6–9` ไม้/5 ปี, ชนะทั้ง `2023/2025` ปีฝืด!) แต่ `MC P95 DD` สูงกว่า `+1–2%` & โค้ด live ต้องแก้ `binance.py` ก่อนใช้ | ✅ **STRONG CANDIDATE (รอ `AUDIT-002` ก่อน Stage 1)** |
+| **`EXP-019`** | 2027-01-02 | Anti-DD Risk Throttling (6 แบบ: `DD10/12 Half`, `Gradual`, `Streak2 Half`, `VolTarget`, `EqSMA20`) (`5Y fapi`) | **`B0_Flat` ชนะเกือบทุกชุดขาด!** ลดไซส์กลาง DD ติด **"Recovery Trap"** (`U8 R2.0`: `+$229.7 → +$42–66`, `U7_USDC R1.5`: `+$216.4 → +$95–194`) และ `VolTarget` ทำ DD แย่ลง | ❌ **REJECT ALL THROTTLES (คง Flat Risk)** |
+| **`EXP-020`** | 2027-01-02 | **REAL 5Y Historical Funding (`44,043` รอบ `2022–2026`)** แยกฝั่งจ่าย/รับ + Causal Crowded-Trade Filter | **Funding จริงถูกกว่าที่เราตั้งเผื่อ `2x`!** (`U8 R1.0 +$71.4→+$75.2`, **`U7_USDC R1.5 +$216.4→+$232.8 PF 1.26`**, `$300 +$647.9→+$694.6`) \| Crowded Filter `1.5–3bps` แย่ลง, `5bps` ข้ามแค่ `11–12` ไม้ (`n` น้อยเกิน) | ✅ **CONFIRMED SAFETY CUSHION** / ❌ **NO FILTER** |
+| **`EXP-021`** | 2027-01-02 | `Top-2` Ranking Formula (`6` สูตร), `BTC` Macro Weathervane, Post-SL Same-Symbol Cooldown & Session Anatomy (`5Y`) | **สูตร Live `|Spread|×ADX` ชนะสูตรอื่น `~2x`!** \| `SymSL 4–12h` & `BTC DirAlign` แพ้หมด \| ทุก Session (`Asia/EU/US/LateUS`) บวกหมด (`PF 1.07–1.36`) \| `BTC ADX>=15` ช่วยนิดหน่อย (`+$71.4→+$78.9`, `+$216.4→+$244.4`) | ✅ **LOCK LIVE RANK & 24/7** / ⏸ **WATCH `BTC ADX>=15`** |
 
 ---
 
@@ -696,17 +699,80 @@
 
 ---
 
+## `EXP-019` — Anti-Drawdown Risk Throttling, Streak Control & Volatility Targeting (`5Y fapi`)
+- **วันที่:** 2027-01-02 | **คำตัดสิน:** ❌ **REJECT ALL THROTTLES (คง Flat Risk — ระบบลดไซส์กลาง DD ติด "Recovery Trap" ทำลาย `Ret/DD`!)**
+- **สมมติฐาน:** การลดไซส์อัตโนมัติ (`0.5x`) เมื่อพอร์ตย่อลง `-10%/-12%`, หลังแพ้ติด `2` ไม้, เมื่อ Equity ต่ำกว่า `SMA20`, หรือการปรับไซส์ตาม `ATR%` (`VolTarget`) จะช่วยหั่น MaxDD โดยยังรักษากำไรได้ดีหรือไม่
+- **กติกาเทส:** รันด้วย [lab/exp019_drawdown_risk_throttle.py](lab/exp019_drawdown_risk_throttle.py) (**Parity Check: `EXACT_MATCH` `608t, +$71.40, PF 1.16, DD 13.72%`**), ทดสอบ `7` โหมดข้าม `6` ชุด (`U8 $100 R1.0/2.0`, `U7_USDC $100 R1.5`, `U8/U7_USDC $300 R1.5`, และ Cross-Universe `U6`), ไฟล์ผลถาวร: [lab/results/exp019_risk_throttle_summary.json](lab/results/exp019_risk_throttle_summary.json)
+
+| โหมดจัดการไซส์ | `U8 $100 R1.0%` (`Net / DD / Ret/DD`) | `U8 $100 R2.0%` (`Net / DD / Ret/DD`) | **`U7_USDC $100 R1.5%`** (`Net / DD / Ret/DD`) | `U8 $300 R1.5%` (`Net / DD / Ret/DD`) |
+|---|---:|---:|---:|---:|
+| **`B0_Flat` *(Live — คงเดิม!)*** | **`+$71.40 / 13.7% / 5.20`** (`5/5`) | **`+$229.67 / 29.0% / 7.91`** (`5/5`) | **`+$216.36 / 19.6% / 11.06`** (`5/5`) | **`+$469.20 / 21.8% / 7.17`** (`5/5`) |
+| `T1_DD10_Half` (`DD>=10%→0.5x`) | `+$50.72 / 11.3% / 4.51` (`4/5`) | `+$65.94 / 19.9% / 3.31` (`3/5`) | `+$97.95 / 16.4% / 5.98` (`5/5`) | `+$134.29 / 15.7% / 2.85` (`4/5`) |
+| `T2_DD12_Half` (`DD>=12%→0.5x`) | `+$49.86 / 14.2% / 3.50` (`4/5`) | `+$42.25 / 20.9% / 2.02` (`3/5`) | `+$94.69 / 18.5% / 5.13` (`5/5`) | `+$77.50 / 16.9% / 1.53` (`3/5`) |
+| `T3_DD_Gradual` (`0.75x/0.5x`) | `+$37.54 / 12.4% / 3.04` (`4/5`) | `+$81.45 / 22.6% / 3.60` (`4/5`) | `+$127.06 / 19.4% / 6.56` (`4/5`) | `+$268.21 / 20.0% / 4.46` (`4/5`) |
+| `T4_Streak2_Half` (`แพ้2→0.5x`) | `+$45.67 / 12.6% / 3.62` (`4/5`) | `+$121.88 / 27.4% / 4.45` (`5/5`) | `+$160.22 / 17.8% / 9.02` (`5/5`) | `+$284.74 / 20.8% / 4.57` (`5/5`) |
+| `T5_VolTarget` (`ATR% Inverse`) | `+$44.47 / 19.0% / 2.34` (`4/5`) | `+$104.80 / 33.0% / 3.18` (`5/5`) | `+$193.53 / 22.9% / 8.44` (`5/5`) | `+$381.07 / 24.2% / 5.24` (`5/5`) |
+| `T6_EqSMA20_Half` (`<SMA20→0.5x`) | `+$44.23 / 9.1% / 4.85` (`4/5`) | `+$185.04 / 18.8% / 9.85` (`5/5`) | `+$124.40 / 14.9% / 8.33` (`4/5`) | `+$351.69 / 15.1% / 7.76` (`5/5`) |
+
+- **บทเรียน `EXP-019`:** ลดไซส์กลาง Drawdown ทำให้บอทติดอยู่ในโหมดครึ่งไซส์ถึง `300–516` ไม้ (ต้องชนะ `2` เท่ากว่าจะฟื้นจากหลุม = **Recovery Trap**!) ส่วน `VolTarget` ทำ DD แย่ลงทุกชุดเพราะ Position Sizer ของเราปรับไซส์ตาม `SL = 1.8x ATR` ให้อยู่แล้ว — **วิธีคุม DD ที่ดีที่สุดคือเลือก Flat Risk% ที่พอดีตั้งแต่ต้น (`1.0%–1.5%`)!**
+
+---
+
+## `EXP-020` — Real 5-Year Historical Funding Rates (`44,043` Settlements) & Crowded-Trade Filter (`5Y fapi`)
+- **วันที่:** 2027-01-02 | **คำตัดสิน:** ✅ **CONFIRMED REAL-FUNDING SAFETY CUSHION (`2x` ถูกกว่าที่ตั้งเผื่อ!)** / ❌ **NO FUNDING FILTER (`n` น้อยเกิน)**
+- **สมมติฐาน:** ผลเทส `EXP-001`–`EXP-018` คิดต้นทุน Funding แบบเหมาจ่าย `-1.0 bps / 8h` ทุกไม้ทั้ง `LONG` และ `SHORT` — ในความจริงเมื่อดึง **Funding Rate จริงย้อนหลัง 5 ปีเต็ม (`44,043` รอบ `8h` จาก Binance `fapi`, `2022–2026`)** ฝั่งที่ตรงข้ามตลาดจะ **ได้เงิน Funding คืน** ผลจริงเป็นอย่างไร และการกรองตลาด Crowded ช่วยได้ไหม?
+- **กติกาเทส:** รันด้วย [lab/exp020_real_5y_funding_study.py](lab/exp020_real_5y_funding_study.py) (**Parity Check: `EXACT_MATCH` `608t, +$71.40`**), ไฟล์ผลถาวร: [lab/results/exp020_real_funding_summary.json](lab/results/exp020_real_funding_summary.json)
+
+### ตาราง A: Flat Conservative (`-1 bps/8h` สองฝั่ง) vs **REAL Signed 5Y Funding (`44,043` รอบจริง)**
+
+| ชุดทดสอบ | Flat (`Net / FundCost`) | **REAL Signed Funding (`Net / PF / DD`)** | Funding จริงสุทธิ `[ฝั่ง LONG / ฝั่ง SHORT]` | กำไรแฝงเพิ่ม (`ΔNet`) |
+|---|---:|---:|---|---:|
+| `U8_USDT $100 R1.0%` | `+$71.40` (`$7.84`) | **`+$75.21`** (`PF 1.17, DD 13.7%`) | `$3.76` `[L: $2.75 / S: $1.02]` | **`+$3.81`** |
+| `U8_USDT $100 R1.5%` | `+$106.12` (`$12.29`) | **`+$114.12`** (`PF 1.16, DD 24.7%`) | `$5.77` `[L: $4.22 / S: $1.55]` | **`+$8.00`** |
+| `U8_USDT $100 R2.0%` | `+$229.67` (`$20.37`) | **`+$243.01`** (`PF 1.21, DD 29.1%`) | `$10.14` `[L: $6.99 / S: $3.15]` | **`+$13.34`** |
+| **`U7_USDC $100 R1.5%`** | `+$216.36` (`$16.08`) | **`+$232.76`** (`PF 1.26, DD 19.2%`) | **`$6.24`** `[L: $5.66 / S: $0.58]` | **`+$16.40`** |
+| `U8_USDT $300 R1.0%` | `+$275.46` (`$25.54`) | **`+$298.23`** (`PF 1.20, DD 14.5%`) | `$12.51` `[L: $8.99 / S: $3.52]` | **`+$22.77`** |
+| `U8_USDT $300 R1.5%` | `+$469.20` (`$43.97`) | **`+$502.90`** (`PF 1.20, DD 21.6%`) | `$21.01` `[L: $14.82 / S: $6.19]` | **`+$33.70`** |
+| **`U7_USDC $300 R1.5%`** | `+$647.94` (`$48.27`) | **`+$694.61`** (`PF 1.25, DD 19.3%`) | **`$18.69`** `[L: $16.96 / S: $1.73]` | **`+$46.67`** |
+
+- **ผล Part B (Crowded-Trade Filter):** `Block_1.5bps` และ `Block_3.0bps` **ลดกำไรทุกชุด** (ตัดไม้เทรนด์แรงทิ้ง) ส่วน `Block_5.0bps` บวกเพิ่มนิดเดียว (`+$75.2→+$79.5`, `+$232.8→+$242.8`) จากการข้ามแค่ **`11–12` ไม้ใน 5 ปี** (`n` น้อยเกินกว่าจะสรุปได้ทางสถิติ) → **ไม่เพิ่ม Filter!**
+- **บทเรียน `EXP-020`:** Backtest ทั้งหมดของเรามี **Safety Cushion ด้าน Funding แฝงอยู่จริง `+$4` ถึง `+$47`** (ค่า Funding จริงต่ำกว่าสมมติฐานถึง **50%–61%**) และสังเกตเห็นความจริงเชิงลึกว่าแม้ฝั่ง `SHORT` จะจ่ายถูกกว่า `LONG` มาก แต่ยังติดลบสุทธินิดหน่อยเพราะ CTA มักเข้า `SHORT` ตอนตลาดขาลงแรงที่ Funding พลิกเป็นลบ!
+
+---
+
+## `EXP-021` — `Top-2` Ranking Formula, `BTC` Macro Weathervane & Signal Hygiene (`5Y fapi`)
+- **วันที่:** 2027-01-02 | **คำตัดสิน:** ✅ **LOCK LIVE RANKING (`|Spread|×ADX`), `SymSL=0h` & 24/7 SESSIONS** / ⏸ **WATCHLIST (`BTC ADX>=15` ส่งให้ Carbon พิจารณา)**
+- **กติกาเทส:** รันด้วย [lab/exp021_ranking_btc_regime_hygiene.py](lab/exp021_ranking_btc_regime_hygiene.py) (**Parity Check: `EXACT_MATCH` `608t, +$71.40, PF 1.16, DD 13.72%`**), ไฟล์ผลถาวร: [lab/results/exp021_ranking_btc_hygiene_summary.json](lab/results/exp021_ranking_btc_hygiene_summary.json)
+
+### ตาราง A: เปรียบเทียบสูตรจัดอันดับ `Top-2` (`5Y fapi`)
+
+| สูตรจัดอันดับ `Top-2` | `U8 $100 R1.0%` (`Net / PF / DD / +Yrs`) | `U7_USDC $100 R1.5%` (`Net / PF / DD`) | `U6 $100 R1.0%` (`Net / PF`) | คำตัดสิน |
+|---|---:|---:|---:|---|
+| **`R0_Live` (`\|Spread\| × ADX`)** | **`+$71.40 / 1.16 / 13.7% / 5/5`** | **`+$216.36 / 1.24 / 19.6%`** | `+$56.69 / 1.14` | **ชนะสูตรอื่น `~2x`! (ล็อกถาวร)** |
+| `R1_ADX_1d` *(ADX อย่างเดียว)* | `+$35.84 / 1.08 / 21.4% / 2/5` | `+$119.28 / 1.14 / 25.1%` | `+$33.80 / 1.08` | ❌ แพ้ขาด |
+| `R2_AbsSpread_1d` *(Spread อย่างเดียว)* | `+$33.59 / 1.08 / 18.2% / 3/5` | `+$129.07 / 1.14 / 23.2%` | `+$33.87 / 1.09` | ❌ แพ้ขาด |
+| `R3_Spread_Over_Vol` | `+$20.61 / 1.05 / 23.1% / 3/5` | `+$99.59 / 1.13 / 31.2%` | `+$44.46 / 1.11` | ❌ แพ้ขาด |
+| `R4_VolAdj_Mom14d` *(TSMOM)* | `+$51.85 / 1.10 / 20.2% / 4/5` | `+$77.49 / 1.11 / 34.0%` | `+$80.12 / 1.18` | ❌ แพ้บน `U8/U7_USDC` |
+
+### ตาราง B & C: `BTC` Weathervane Overlay, Post-SL Cooldown & Session Anatomy
+- **`BTC` Weathervane (`Read-Only BTC`):**
+  - `M0_None` *(Live)*: `U8 +$71.40 (DD 13.7%)` | `U7_USDC +$216.36 (DD 19.6%)`
+  - `M1_BTC_DirAlign` *(ห้ามสวนเทรนด์ BTC)*: **❌ REJECT** — ตัดทิ้ง `503` สัญญาณ กำไรหด (`+$65.45` / `+$185.17`) DD พุ่ง (`17.5%` / `22.5%`) เหลือ `3/5` ปี!
+  - `M3_BTC_PanicHalf`: **❌ REJECT** — แพ้บน `U8` (`+$65.50`)
+  - **`M2_BTC_NoDeadChop` (`BTC ADX 1d >= 15`):** บวกเพิ่มทั้งสองชุด (`U8 +$78.93 PF 1.18 DD 13.3% 5/5`, `U7_USDC +$244.43 PF 1.27 DD 19.4%`) โดยลดไม้ไปเพียง `24` ไม้ — *จดไว้ให้ **`Gemini Carbon (High)`** ประเมินว่าคุ้มเพิ่มการดึงข้อมูล `BTC` เข้า `runner.py` หรือไม่ (แนวโน้ม KISS อาจยังไม่ต้องใส่)*
+- **Same-Symbol Post-SL Cooldown (`4h / 8h / 12h`):** **❌ REJECT ALL!** แย่ลงทุกช่วง (`U8` DD พุ่ง `13.7% → 17.8–19.4%`, `U7_USDC` ร่วง `+$216.4 → +$157.8–$210.6` DD พุ่ง `24%–26%`)
+- **Session Anatomy (`U8 $100 R1.0%` 5Y):** ทุกช่วงเวลาของโลก **ทำกำไรบวกทั้งหมด!** `Asia 00–07 UTC`: `184t, +$13.89 (PF 1.10)` | `Europe 08–13 UTC`: `134t, +$24.41 (PF 1.27)` | `US Open 14–19 UTC`: `204t, +$10.53 (PF 1.07)` | `Late US 20–23 UTC`: `86t, +$22.57 (PF 1.36)` → **คงรัน 24/7 ห้ามบล็อกชั่วโมง!**
+
+---
+
 ## คิวทดลองถัดไป (Experiment Backlog)
 
 | ID | สถานะ | โจทย์ที่รอทดสอบ |
 |---|---|---|
 | **`EXP-013`** | ⏳ Queued | **Live Stage 0 Demo vs Backtest Audit** (หลังครบ 5–10 ไม้จริง): เทียบอัตราแมตช์ `GTX` (ระวัง Adverse Selection จาก `EXP-016`), ไส้เทียน Futures จริง, Slippage และ Fee จาก `userTrades` |
-| **`EXP-014`** | ✅ **Done** | **True Multi-Slot (`MAX_OPEN_POSITIONS=2` vs `1`) & Stage 2 `$300` (`+BTC`)** — คง `1-Slot` + `U8_NoADA` (ตัด `BTC` ออกจาก Stage 2!) |
-| **`EXP-015`** | ✅ **Done** | **Strategy/Direction Anatomy, Exit Plateau & Integer-Lot Split (`5Y fapi`)** — คง `Combined + 1.8R / 45% / 2.3x ATR / TS=0h` |
-| **`EXP-016`** | ✅ **Done** | **5,000-Run Monte Carlo Stress (`R1.0%–2.5%`), Friction Shocks & Live `USDC-M` Specs** — ตัด `R2.5%`, ล็อกเพดาน Stage 1 `<= 2.0%`, พบ `U7_USDC R1.5%` |
-| **`EXP-017`** | ✅ **Done** | **Live Binance `USDC-M` Orderbook/Funding & `2.63Y` REAL `USDC` Klines** — ยืนยัน `U7_USDC` ชนะ `USDT` จริงทุกขั้น แม้ใส่ LiveSlip และตัดโปร `0%` Maker! |
-| **`EXP-018`** | ✅ **Done** | **Structural Exit Audit: `TP1 Ratio 0%` vs `45%`** — ชนะ `15/15` ชุด + รอด Jackknife `Ex-Top-5` + ปีฝืด; จดเป็นตัวเลือกอัปเกรด Stage 1+ (ต้องแก้ `binance.py` + `AUDIT-002`) |
-| **`EXP-019`** | ⏳ Future | **Re-Test `TradFi` (`XAG, CL, NVDA`) เมื่อมีประวัติ `>= 18 เดือน`** (ต่อยอดจาก `EXP-012`) |
+| **`EXP-014`–`021`** | ✅ **Done** | **ชุดวิจัยเต็มระบบ 8 งาน (`EXP-014`..`EXP-021`) เสร็จครบและเก็บผลถาวรแล้ว!** ดูแฟ้มสรุปส่งตรวจ **[lab/CARBON_REVIEW_PACKAGE.md](lab/CARBON_REVIEW_PACKAGE.md)** |
+| **`AUDIT-002`** | ⏳ Ready | **ส่งแฟ้ม [lab/CARBON_REVIEW_PACKAGE.md](lab/CARBON_REVIEW_PACKAGE.md) ให้ `Gemini Carbon (High)` ตรวจวิจารณ์สรุป (Red-Team Research + Pre-Stage-1 Code Audit)** |
+| **`EXP-022`** | ⏳ Future | **Re-Test `TradFi` (`XAG, CL, NVDA`) เมื่อมีประวัติ `>= 18 เดือน`** (ต่อยอดจาก `EXP-012`) |
 
 ---
 

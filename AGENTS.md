@@ -11,7 +11,7 @@ This repository runs a 24/7 automated Binance USDⓈ-M Futures trading bot (`hbo
   - `PROJECT_NOTES.md` (current live state, 3-stage roadmap, resource inventory, checklist)
   - `BOT_LOGIC.md` (one-page summary of live Round 3 CTA entry/exit/risk/order rules)
   - `SYSTEM_FLOW.md` (architecture & execution flow)
-  - `EXPERIMENTS.md` (Quant Research Lab log: `EXP-001`..`EXP-018+` with full IS/OOS benchmarks & verdicts)
+  - `EXPERIMENTS.md` (Quant Research Lab log: `EXP-001`..`EXP-021+` with full IS/OOS benchmarks & verdicts; pre-Stage-1 Carbon dossier in `lab/CARBON_REVIEW_PACKAGE.md`)
   - `BUG_LOG.md` (past bugs, lessons learned, rejected strategies)
   - `CARBON_AUDIT_LOG.md` (permanent `Gemini Carbon (High)` adversarial audit certificates & pre-live checklists)
 - **Mandatory Doc-Sync After Any Change (กฎอัปเดตเอกสารทุกครั้งหลังแก้/จูน):** Whenever strategy logic, parameters, `.env` settings, architecture, or bugs are changed or tuned, ALWAYS update the corresponding Markdown file(s) in the same session and push to `main` so docs never drift from live code:

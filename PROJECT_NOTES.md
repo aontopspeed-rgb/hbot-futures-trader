@@ -32,7 +32,7 @@
 
 ## 2. ผลจำลองจริง 365 วันบน Binance USDⓈ-M Futures (2026-01-01 → 2027-01-01)
 
-> **สมุดแล็บฉบับเต็มทุกรอบ (`EXP-001`–`EXP-018` + Backlog):** ดู **[EXPERIMENTS.md](EXPERIMENTS.md)**
+> **สมุดแล็บฉบับเต็มทุกรอบ (`EXP-001`–`EXP-021` + แฟ้มส่ง Carbon `AUDIT-002`):** ดู **[EXPERIMENTS.md](EXPERIMENTS.md)** และ **[lab/CARBON_REVIEW_PACKAGE.md](lab/CARBON_REVIEW_PACKAGE.md)**
 
 จำลองด้วย `round3_combined` (`h1_pullback_cta` + `h1_donchian_48`), สเปกเหรียญจริงจาก `fapi.binance.com` (`BTC: stepSize 0.001 / minNotional \$50`, `ETH: 0.001 / \$20`, `SOL: 0.01 / \$5`), และค่า Fee `USDT-M` (หักส่วนลด BNB `10%`: **`0.018%` Maker / `0.045%` Taker**):
 
@@ -90,10 +90,10 @@
 | **`5Y`** (`2022–2026`) | `511` | `$79.32` | `-$20.68` | `0.93` | `29.21%` | `10` | **ชน** | `-$20.11` |
 
 > [!WARNING]
-> **ข้อค้นพบสำคัญจากงานวิจัย `EXP-008`–`EXP-018` (เก็บผลถาวรครบใน [lab/results/](lab/README.md)):**
+> **ข้อค้นพบสำคัญจากงานวิจัย `EXP-008`–`EXP-021` (เก็บผลถาวรครบใน [lab/results/](lab/README.md) & แฟ้มสรุปส่ง Carbon [lab/CARBON_REVIEW_PACKAGE.md](lab/CARBON_REVIEW_PACKAGE.md)):**
 > - **คริปโต 5 ปี (`2022–2026`, `fapi`):** ผลสวยของ `ETH,SOL,BNB` มาจากปี `2026` ปีเดียว (`4Y/5Y` ชน Floor ทุกความเสี่ยง!) แต่ **`U8_NoADA_K2 + M5a` (`Donchian ADX>=22` + `PortCD 24h`)** ทำกำไร **`5/5` ปีบวก** ทั้งที่ `Risk 1.0%` (`+$71.40, DD 13.7%`), `1.5%` (`+$106.12, DD 25.2%`), และ `2.0%` (`+$229.67, DD 29.0%`)
-> - **ตัดทิ้งได้ (ไม่คุ้ม — `EXP-010/011/014`):** `PAXGUSDT` ทองคำ (`-$22.92`), **Per-Symbol Cooldown**, **Macro Calendar Blackout (`FOMC/CPI/NFP`)**, **`2-Slot FREE`** (`same-bar double SL` `27–49` ครั้ง, แพ้ `1-Slot` ขาด), และ **การใส่ `BTC` ใน Stage 2 `$300`** (`$300 U8_NoADA 1-Slot`: **`+$275.46, +91.8%, PF 1.19, DD 14.6%, 5/5 yrs`** ชนะ `+BTC` ที่ **`+$132.27` & ชน Floor** ขาดกว่า `2x`!)
-> - **ยืนยันค่า Live, `USDC-M` จริง & โครงสร้างจุดออก (`EXP-015`–`EXP-018`):** `Combined` ชนะรันเดี่ยว `2x–4x`, ค่า Live (`1.8R / 45% / 2.3x ATR / TS=0h`) รอดทุก Friction Shock; **`EXP-017` ยืนยันบน Orderbook สด + กราฟ `USDC` จริง `2.63 ปี`** ว่า **`U7_USDC R1.5%`** ชนะ `USDT` ขาดทุกขั้น (แม้ใส่ LiveSlip และตัดโปร `0%` Maker); และ **`EXP-018`** พบ **`TP1 Ratio 0%` (`BE + 100% Trail`)** ชนะ `45%` ครบ `15/15` ชุด + รอดตัดไม้ฟลุก `Ex-Top-5` *(จดเป็นตัวเลือกอัปเกรด Stage 1+ หลังแก้ `binance.py` + `AUDIT-002`)*
+> - **ตัดทิ้งถาวร (ไม่คุ้ม — `EXP-010/011/014/019/020/021`):** `PAXGUSDT`, Per-Symbol / Post-SL Cooldown, Macro Blackout, `2-Slot FREE`, ใส่ `BTC` ใน Stage 2 `$300` (`U8_NoADA` ชนะ `+BTC` กว่า `2x`), Anti-DD Risk Throttles ทั้ง 6 แบบ (ติด Recovery Trap), Crowded Funding Filter, `BTC DirAlign`, สูตรจัดอันดับอื่น (Live `|Spread|×ADX` ชนะ `~2x`), และการบล็อก Session (ทุก Session บวกหมด!)
+> - **ยืนยันค่า Live, `USDC-M` จริง, Funding จริง & โครงสร้างจุดออก (`EXP-015`–`EXP-021`):** `Combined` ชนะรันเดี่ยว `2x–4x`, รอดทุก Friction Shock; **`EXP-017` ยืนยันบน Orderbook สด + กราฟ `USDC` จริง `2.63 ปี`** ว่า **`U7_USDC R1.5%`** ชนะ `USDT` ขาดทุกขั้น; **`EXP-020`** (`44,043` รอบ Funding จริง) ยืนยันว่า Funding จริงถูกกว่าที่ตั้งเผื่อ **`2x`** (`U7_USDC R1.5%` พุ่ง `+$232.76, PF 1.26`); และ **`EXP-018`** พบ **`TP1 Ratio 0%`** ชนะ `45%` ครบ `15/15` ชุด + รอดตัดไม้ฟลุก *(รอ **`Gemini Carbon (High)`** วิจารณ์ชี้ขาดใน `AUDIT-002`)*
 > - **`TradFi` (`EXP-012`, `2026` `7–12 เดือน`):** `G1_NoSatSun` ชนะชัดเจน, สหสัมพันธ์รายเดือนกับคริปโตต่ำมาก (**`corr = +0.145`**), ตัวเด่นคือ **`XAG (+$15.62)` / `NVDA (+$18.41)` / `CL (+$14.46 G2)`** — *ยังเป็น Watchlist รอประวัติ `>= 18 เดือน`*
 > - **อัปเกรดขึ้น Stage 0 Demo เรียบร้อยแล้ว (`2027-01-02`):** ผ่าน `Gemini Carbon (High)` Post-Deploy Audit (`AUDIT-001`, `BUG-016` + `BUG-017a..f`) + Unit Tests `52/52` + บังคับ `AI_MODE=RULE_ONLY` + Parity 100% กับ `EXP-011` (`608t`, `+$71.40`, `PF 1.16`, `MaxDD 13.72%`) — เริ่มเก็บ `5–10` ไม้จริงจาก **`U8_NoADA + Top-2 + M5a`** (`Risk 1.0%`) บน Demo เพื่อตรวจ `userTrades` (`EXP-013`) ก่อนขึ้น Stage 1!
 
